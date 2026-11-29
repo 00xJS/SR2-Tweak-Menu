@@ -25,10 +25,15 @@ with people who didn't agree to it.
   `SR1MovingAttacks=0` in `juiced.ini`.
 - To build it: Visual Studio 2022 with **Desktop development with C++**.
 
-## Build and install
+## Install
 
-There's no prebuilt download yet. Build it from a Developer Command Prompt or
-a normal one (`build.bat` finds Visual Studio):
+Download the zip from the
+[latest release](https://github.com/00xJS/SR2-Tweak-Menu/releases/latest),
+unzip it, close the game and run `install.bat`. The host is already built, so
+Visual Studio isn't needed.
+
+To build it yourself instead, run these from a Developer Command Prompt or a
+normal one (`build.bat` finds Visual Studio):
 
 ```bat
 host\build.bat
