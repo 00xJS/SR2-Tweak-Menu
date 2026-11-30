@@ -138,7 +138,7 @@ function V.setup(features)
     -- SR1's Draw Distance, on SR2's draw distance (f32 0x00E98988, the
     -- value the low-detail render mode shortens): the game's own times a step.
     { id = "draw_distance", label = "Draw Distance", kind = "value", needs = "none", default = 1, min = 1, max = #DRAW_STEPS, step = 1,
-      fmt = function(n) return DRAW_STEPS[n][1] end,
+      fmt = function(n) local step = DRAW_STEPS[n] return step and step[1] or "?" end,
       help = "How far away buildings, props and scenery still show before they fade out. Default is the game's own.",
       update = function()
         if F.items.render_mode and F.items.render_mode.v == 2 then return end   -- (low detail sets its own)

@@ -47,7 +47,12 @@ function S.all()
     local chunk = load(text, "saved_presets", "t", {})
     local ok, t = pcall(chunk or error)
     if ok and type(t) == "table" then data = t
-    else wml.log("saved_presets.lua couldn't be read; starting with no presets") end
+    else
+      -- The next write would replace the file: keep what's there, so looks,
+      -- presets and the cash safe can be got back by hand.
+      os.remove(S.FILE .. ".bad"); os.rename(S.FILE, S.FILE .. ".bad")
+      wml.log("saved_presets.lua couldn't be read; kept as saved_presets.lua.bad, starting with no presets")
+    end
   end
   return data
 end

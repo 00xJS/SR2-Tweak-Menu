@@ -63,7 +63,7 @@ end
 
 -- ---------------------------------------------------------------- helpers for the tabs
 F.fmt1 = function(v) return string.format("%.1f", v) end
-F.fmtint = function(v) return string.format("%d", v) end
+F.fmtint = function(v) return string.format("%d", math.floor(v + 0.5)) end   -- (%d raises on 87.5, which mod.ini can hold)
 F.fmtx = function(v) return string.format("x%.1f", v) end
 
 -- Phone cheats by name (data/cheats.lua: { index, "Name", "Category", "action", code = number }).
@@ -415,7 +415,11 @@ function F.load_tweaks()
     if it and not it.nosave then
       local before = it.v
       if it.kind == "toggle" then it.v = v == "true"
-      elseif it.kind == "value" then it.v = tonumber(v) or it.v
+      elseif it.kind == "value" then
+        -- (held to the row's range, as Left/Right hold it: a value from another version or a hand edit could
+        -- otherwise be one the row's text or update can't take)
+        local n = tonumber(v)
+        if n then it.v = math.max(it.min or n, math.min(it.max or n, n)) end
       elseif it.kind == "choice" then local n = tonumber(v) if n and it.options[n] then it.v = n end end
       if it.change and it.v ~= before then pending_change[id] = true end
     end

@@ -87,7 +87,8 @@ static void logf(const char *fmt, ...)
 }
 
 // ------------------------------------------------------------------ memory
-static int in_mailbox(uint32_t a, uint32_t n) { return a >= MAILBOX && a + n <= MAILBOX + MAILBOX_SIZE; }
+// (written so an address near 0xFFFFFFFF can't wrap round and pass: n is 1, 2 or 4)
+static int in_mailbox(uint32_t a, uint32_t n) { return a >= MAILBOX && a - MAILBOX <= MAILBOX_SIZE - n; }
 
 // Reads and writes outside the mailbox go to the game's memory; a bad
 // address becomes a Lua error instead of a crash.
