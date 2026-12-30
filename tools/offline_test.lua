@@ -58,6 +58,7 @@ wml = {
   take_key = function(k, on) taken[k] = on end, force_key = function() end,
   on_frame = function(fn) frames[#frames + 1] = fn end,
   hook = function() error("no hooks") end,
+  snow = function(what) if what == "white" or what == "flakes" then return true end return 0 end,
   script = function(code)
     calls[#calls + 1] = "script: " .. code
     return true, (code:find("tweak_out(true)", 1, true)

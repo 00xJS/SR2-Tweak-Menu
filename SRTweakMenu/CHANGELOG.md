@@ -1,3 +1,9 @@
+# Next
+
+New
+
+- **Christmas snow** (World): snow falls on a white Stilwater, made as on Saints Row 1. **Snowfall** sets how much, **Snow only in the air** leaves the ground as it is.
+
 # 1.0
 
 Fixed

@@ -85,4 +85,5 @@ return function(F, G)
     world_cheat("super_saints", "Super Saints", "Super Saints", "Your homies are much tougher"),
     world_cheat("bushwick", "Bushwick Bill", "Bushwick Bill", "Bushwick Bill's cheat"),
   })
+  F.add_rows("World", "weather", require("snow").rows(F))
 end
