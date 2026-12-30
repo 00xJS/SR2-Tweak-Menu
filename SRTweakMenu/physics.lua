@@ -130,33 +130,49 @@ local function vehicle(p)
   if veh == 0 or read_u32(veh + 0x44) ~= h then return nil end
   return veh
 end
--- The component the model paints `slot_name` ("Body Color1" primary, "Body Color2" secondary) with.
-local function paint_component(veh, slot_name)
-  local info = read_u32(veh + 0x84E4)
-  if info == 0 or read_u8(info + 0x7C) ~= 1 then return nil end
-  local T = read_u32(info + 0x78)
-  if T == 0 then return nil end
-  local st = wml.callx(PAINT_SLOT, { ecx = wml.buffer(11, slot_name) })
-  if st == 0 then return nil end
-  local n, arr = read_u32(T), read_u32(T + 4)
-  if n > 200 then return nil end
-  for i = 0, n - 1 do
-    if read_u32(arr + i * 16) == st then return read_u32(arr + i * 16 + 8) end
+-- The component the model paints `slot_name` ("Body Color1" primary, "Body Color2" secondary) with. Not every model has
+-- its paint under those names or in the slot's first component: then the model's own paint slots (kind + 8 = 1) are
+-- taken in their order. Returns nil and why if there is none.
+local function takes_paint(entry)
+  local comps, n = read_u32(entry + 8), read_u8(entry + 0xC)
+  if comps == 0 then return nil end
+  for k = 0, math.min(n, 128) - 1 do
+    if read_u8(comps + k * 0x38 + 0x10) ~= 0 then return comps + k * 0x38 end
   end
 end
--- Some variants of a model (rusty ones) have nothing that takes paint.
-function P.paintable(veh)
-  if read_u8(veh + 0x84D8) ~= 1 or read_u32(veh + 0x84D4) == 0 then return false end
-  local comp = paint_component(veh, "Body Color1")
-  return comp ~= nil and read_u8(comp + 0x10) ~= 0
+local function paint_component(veh, slot_name)
+  local info = read_u32(veh + 0x84E4)
+  local T = info ~= 0 and read_u32(info + 0x78) or 0
+  if T == 0 or read_u8(info + 0x7C) ~= 1 then return nil, "This vehicle's paint isn't loaded: try again in a moment" end
+  local n, arr = read_u32(T), read_u32(T + 4)
+  if n > 200 or arr == 0 then return nil, "This vehicle takes no paint" end
+  local st = wml.callx(PAINT_SLOT, { ecx = wml.buffer(11, slot_name) })
+  if st ~= 0 then
+    for i = 0, n - 1 do
+      if read_u32(arr + i * 16) == st then
+        local comp = takes_paint(arr + i * 16)
+        if comp then return comp end
+      end
+    end
+  end
+  local list = {}
+  for i = 0, n - 1 do
+    local kind = read_u32(arr + i * 16)
+    local comp = kind ~= 0 and read_u32(kind + 8) == 1 and takes_paint(arr + i * 16)
+    if comp then list[#list + 1] = comp end
+  end
+  local comp = list[slot_name == "Body Color2" and 2 or 1]
+  if comp then return comp end
+  return nil, #list > 0 and "This vehicle has only one color" or "This vehicle takes no paint"
 end
+function P.paintable(veh) return paint_component(veh, "Body Color1") end   -- (nil and why, for tests)
 local function paint(p, slot_name, colour)
   local veh = vehicle(p)
   if not veh then return "Get in a vehicle first" end
   if read_u8(veh + 0x84D8) ~= 1 then return "Only cars can be painted" end
   local inst = read_u32(veh + 0x84D4)
-  local comp = paint_component(veh, slot_name)
-  if inst == 0 or not comp or read_u8(comp + 0x10) == 0 then return "This vehicle can't take that colour" end
+  local comp, why = paint_component(veh, slot_name)
+  if inst == 0 or not comp then return why or "This vehicle takes no paint" end
   local col = wml.callx(PAINT_COLOUR, { eax = wml.buffer(12, colour) })
   if col == 0 then return "The game doesn't know " .. colour end
   wml.call(PAINT_INSTALL, inst, comp, 0)

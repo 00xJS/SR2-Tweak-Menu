@@ -3,7 +3,7 @@
 Fixed
 
 - **Bouncy cars** only softened the springs, so nothing bounced. Now every car on its wheels hops, yours too. Bounce strength sets how high.
-- **Spawn vehicle** sometimes gave you a rusty variant that takes no paint. It now picks one that does, where the model has one.
+- **Paint vehicle** and **Secondary color** said no to some ordinary cars, such as the Zimos and the Bootlegger. They look for the car's own paint slots now.
 
 # 0.6.2
 

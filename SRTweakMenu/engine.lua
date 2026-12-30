@@ -115,7 +115,6 @@ local function sync_vehicles(p)
   end
 end
 
-local no_paint = {}
 -- Spawns `name` (an xtbl name) in front of the player and puts them in it.
 local function spawn_vehicle(name)
   local p = G.player(); if p == 0 then return "Load a game first" end
@@ -123,17 +122,9 @@ local function spawn_vehicle(name)
   if read_u32(VEH.FREE) == 0 then return "Too many vehicles about: try again elsewhere" end
   local idx = wml.callx(VEH.BY_NAME, { ecx = wml.buffer(0, name) })
   if idx == 0xFFFFFFFF then return "The game doesn't know " .. name end
-  -- (the game picks a variant by chance: a rusty one that takes no paint is swapped for another, a few times at most)
-  local PHYS, v = require("physics"), 0
-  for try = 1, 6 do
-    wml.call(VEH.SPAWN, idx)
-    v = wml.callx(VEH.PTR, { ecx = read_u32(VEH.LAST) })
-    if v == 0 then return "The vehicle didn't spawn" end
-    if no_paint[name] or read_u8(v + 0x84D8) ~= 1 or PHYS.paintable(v) then break end
-    if try == 6 then no_paint[name] = true break end      -- (a model that never does)
-    if read_u32(VEH.FREE) == 0 then break end
-    wml.callx(VEH.DELETE, { ecx = v }, 0)
-  end
+  wml.call(VEH.SPAWN, idx)
+  local v = wml.callx(VEH.PTR, { ecx = read_u32(VEH.LAST) })
+  if v == 0 then return "The vehicle didn't spawn" end
   spawned_vehicles[#spawned_vehicles + 1] = {
     handle = read_u32(VEH.LAST), vehicle = v,
     instance = read_u32(v + 0x84D4), info = read_u32(v + 0x84E4) }
