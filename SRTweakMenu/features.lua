@@ -167,7 +167,10 @@ do
 end
 
 -- ---------------------------------------------------------------- updates
-do
+-- HUD styles and their weapon wheels: left out until they work on the plain game. There they hide its health ring, and it
+-- doesn't come back before the next start. true brings the rows back for testing.
+local HUD_STYLES = false
+if HUD_STYLES then
   local ok, err = pcall(function()
     local HUD = require('hud_skins')
     HUD.setup(F)

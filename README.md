@@ -85,7 +85,7 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 | Weapons | Infinite ammo, no reload, rapid fire, one-hit kill, heavy knockback, perfect aim, no melee lock-on, reload in cars; **Aiming** (Fine Aim zoom, spread and turn speed); **Limited Weapons** (one big gun at a time, a stash, swap); **Special ammo** (rocket ammo, fire ammo, money gun, explosive melee); give any weapon, give every weapon, give item, remove weapon, refill all ammo |
 | Vehicles | Vehicle god mode, repair; **Toughness** (tank mode, bulletproof glass and tires, no explosion fling, Locked Cars), **Handling** (extra grip, nitrous everywhere, top speed, bouncy and less stiff cars), **Look** (customize the car in the menu, **Vehicle Presets** (4 slots per model), paint from all 548 of the game's colours), **Driving camera**; spawn any of 118 vehicles, remove spawned vehicles, garage, destroy |
 | World | Weather, no fog, time of day, freeze time, clear / restore streets; **People** (spawn anyone, crowds, everybody drunk / posing, ragdoll all, kill everyone, gangs without guns), **Drops** (cash, money rain, weapons, cash drop chance), **Districts** (hand any district to a gang, reveal the map) |
-| Visual | Hide HUD, map arrow, letterbox, filter, render mode, saturation, bloom; **HUD Style** (SR22, Default+, GTA x Saints Row, E3 2005, with matching weapon wheels); **Camera** (field of view, first-person view, turn speed, side offset, height), **Free camera** (fly it or hold the shot, freeze world) |
+| Visual | Hide HUD, map arrow, letterbox, filter, render mode, saturation, bloom; **Camera** (field of view, first-person view, turn speed, side offset, height), **Free camera** (fly it or hold the shot, freeze world) |
 | Teleport | Districts, cribs, crib garages, every store chain, mission starts, strongholds; teleport to waypoint |
 | Emotes | **Poses**, **Actions** (taunts, gang signs, dances), **Voice Lines**, stage a scene, stop, repeat |
 | Settings | All tweaks, show active tweaks, save / forget tweaks, Menu UI (text or game look), **Run self-test**, **Export / Import settings**, **Hotkeys**; **Game & saving** (skip intro, load last save, quick save, pause cutscenes, no tutorial popups) |
@@ -151,7 +151,7 @@ keeps its own values in a `TWEAK` table made with `rawset`.
 | `presets.lua`, `looks.lua` | Saved looks and vehicle presets (`saved_presets.lua`) |
 | `favorites.lua` | The Favorites tab and hotkeys |
 | `healthcheck.lua`, `backup.lua` | Run self-test; export and import |
-| `gameui.lua`, `hud_skins.lua`, `hud_wheel.lua` | The game look; HUD styles and weapon wheels |
+| `gameui.lua`, `hud_skins.lua`, `hud_wheel.lua` | The game look; HUD styles and weapon wheels (switched off for now) |
 | `game.lua` | SR2's addresses and calls |
 | `data/*.lua` | Lists built from the game's own tables: weapons, vehicles, characters, cheats, places, emotes, poses and movement styles |
 | `main.lua` | Drives it all every frame |

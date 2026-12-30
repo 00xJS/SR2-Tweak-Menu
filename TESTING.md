@@ -179,7 +179,7 @@ You don't have to do it all in one go. Sections 1 and 2 matter most.
   sticks (or I/J/K/L and Z/X) orbit and zoom, the car doesn't creep.
 
 **HUD**
-- [ ] Visual > HUD Style: SR22, Default+, GTA x Saints Row and E3 2005 each
+- [ ] (switched off for now, `HUD_STYLES` in features.lua) Visual > HUD Style: SR22, Default+, GTA x Saints Row and E3 2005 each
   draw correctly, with matching weapon wheels. They survive a reload, a store
   and the pause menu.
 
