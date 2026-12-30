@@ -35,7 +35,7 @@ local TABS = {
   { "Models", { keep = true, add = { "missing_moves", "loose_parts" } } },
   { "Weapons", {
     "infinite_ammo", "no_reload", "fire", "one_hit", "harder_hits", "perfect_aim", "no_melee_lock", "car_reload",
-    page("weapons_special", "Special ammo", "Rocket and fire ammo, the money gun and explosive punches.",
+    page("weapons_special", "Special ammo", "Rocket and fire ammo, the money gun and explosive melee.",
       { "rocket_ammo", "fire_ammo", "money_gun", "money_gun_cash", "explosive_punch", "punch_blast" }),
     page("weapons_aiming", "Aiming & switching", "Aim style (Precise Aim, Fine Aim) and its camera, the aim button, turning while aiming, and weapon switch.",
       { "aim_style", "aim_camera_page", "fine_aim_zoom", "fine_aim_spread", "aim_button", "precise_turning", "precise_aim_turn",

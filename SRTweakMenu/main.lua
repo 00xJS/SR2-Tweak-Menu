@@ -80,6 +80,9 @@ local function hold_player(on) control_guard.update(on) end
 local told_source
 local leaks_told = 0
 local map_hidden = false
+-- (the HUD's functions live in its own document: a plain look in the globals doesn't find them)
+local MAP_CALL = 'local f, g = rawget(_G, "%s"), rawget(_G, "_GetAnyGlobalSilent") '
+  .. 'if not f and g then local ok, v = pcall(g, "%s") if ok then f = v end end if type(f) == "function" then f() end'
 local fitting_state
 local function fitting_pose(p, name)
   local actor = p ~= 0 and wml.read_u32(p + 0x44) or 0
@@ -170,11 +173,11 @@ wml.on_frame(function()
   -- the HUD can bring it back by itself).
   local open = MENU.is_open()
   if open and (not map_hidden or tick % 30 == 0) then
-    G.vint('local f = rawget(_G, "hud_hide_map") if f then f() end')
+    G.vint(MAP_CALL:format("hud_hide_map", "hud_hide_map"))
     map_hidden = true
   elseif not open and map_hidden then
     map_hidden = false
-    G.vint('local f = rawget(_G, "hud_show_map") if f then f() end')
+    G.vint(MAP_CALL:format("hud_show_map", "hud_show_map"))
   end
   -- The host's hard lock: a held-back button that was still down after the
   -- game's input update had every action dropped with it. Said when the menu
@@ -186,33 +189,6 @@ wml.on_frame(function()
         leaks - leaks_told, hooks or 0))
       leaks_told = leaks
     end
-  end
-  -- Evidence, once at the first menu open: which of the HUD script's globals
-  -- the menu's interface code can see. "Hud_player_status missing" said it
-  -- can't see hud.lua's tables; this shows whether it sees none of hud.lua
-  -- (separate environment per document) or only some.
-  if open and not was_open and not F.hud_env_logged then
-    F.hud_env_logged = true
-    local r = table.pack(pcall(G.vint, [[
-      local names = { "Hud_player_status", "Hud_weapon_status", "hud_hide_map", "hud_hide", "Sui_hud_enable",
-        "Sui_hud_modern_layout", "vint_document_find", "getfenv", "vint_set_global", "TWK_HUD" }
-      for i = 1, 10 do tweak_out(names[i] .. "=" .. rawget(_G, "type")(rawget(_G, names[i]))) end
-      -- Where hud.lua's environment is: any global table holding Hud_player_status,
-      -- and what getfenv gives for a few levels.
-      local nx, ty, ge = rawget(_G, "next"), rawget(_G, "type"), rawget(_G, "getfenv")
-      local k, v = nx(_G)
-      while k do
-        if ty(v) == "table" and v ~= _G and rawget(v, "Hud_player_status") then tweak_out("env_in_global:" .. rawget(_G, "tostring")(k)) end
-        k, v = nx(_G, k)
-      end
-      for lvl = 0, 3 do
-        local ok, e = rawget(_G, "pcall")(ge, lvl)
-        tweak_out("getfenv" .. lvl .. "=" .. (ok and (e == _G and "_G" or (ty(e) == "table" and (rawget(e, "Hud_player_status") and "HUD_ENV" or "other")) or "?") or "err"))
-      end
-    ]]))
-    local parts = {}
-    for i = 3, r.n do parts[#parts + 1] = tostring(r[i]) end
-    wml.log("interface globals: " .. (r[1] and table.concat(parts, " ") or ("check failed: " .. tostring(r[2]))))
   end
   local emotes_open = open and MENU.tab_name() == "Emotes"
   local block_all, hide = MENU.game_input(was_open)

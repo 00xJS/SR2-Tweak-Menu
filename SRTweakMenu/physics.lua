@@ -23,6 +23,10 @@ local function jump_frame()
   if F.enabled then
     j = (F.items.jump_height.v or 0.85) / 0.85
     if F.items.jump.v then j = j * (F.items.jump_boost.v or 1) end
+    -- The game jumps to a set height whatever the gravity, so the Gravity row has to raise (or lower) it: the same
+    -- push against half the pull goes twice as high. Not on top of the low gravity cheat, which sets its own.
+    local g = F.items.gravity and F.items.gravity.v or 1
+    if g > 0 and not F.on("low_gravity") then j = j / g end
   end
   if math.abs(j - 1.0) > 1e-3 then write_f32(JUMP, j); jump_written = true
   elseif jump_written then
@@ -42,34 +46,50 @@ local function each_car(fn)
     end
   end
 end
--- Kept values per key: address -> original float.
+-- The places a row changes in one car. Bouncy: the springs' damping, cut so the road throws cars up. Less stiff: spin
+-- damping (normal, in collisions) and the chassis' angular damping.
+local PLACES = {
+  bouncy_cars = function(inst, add)
+    local S = read_u32(inst + 0x34); if S == 0 then return end
+    local arr, n = read_u32(S + 0x14), read_u32(S + 0x18)
+    if arr == 0 or n > 16 then return end
+    for i = 0, n - 1 do add(arr + i * 12 + 4); add(arr + i * 12 + 8) end
+  end,
+  soft_spin = function(inst, add)
+    local D = read_u32(inst + 0x44)
+    if D ~= 0 then add(D + 0x08); add(D + 0x0C) end
+    local C = read_u32(inst + 0x18)
+    if C ~= 0 then add(C + 0x188) end
+  end,
+}
+-- Kept per key: address -> { the game's value, what we wrote }. Cars come and go, and the game uses a gone car's memory
+-- for other things: only places a car on the road holds right now, and that still have our value, are ever put back.
 local kept = {}
-local function scale(key, addr, factor)
-  local k = kept[key] or {}
-  kept[key] = k
-  if k[addr] == nil then k[addr] = read_f32(addr) end
-  write_f32(addr, k[addr] * factor)
+local function live(key)
+  local at = {}
+  each_car(function(_, inst) PLACES[key](inst, function(addr) at[addr] = true end) end)
+  return at
+end
+local function scale(key, factor)
+  local old, new = kept[key] or {}, {}
+  for addr in pairs(live(key)) do
+    local now, e = read_f32(addr), old[addr]
+    if not (e and e[2] == now) then
+      write_f32(addr, now * factor)
+      e = { now, read_f32(addr) }
+    end
+    new[addr] = e
+  end
+  kept[key] = new   -- (cars that are gone are forgotten)
 end
 local function restore(key)
-  for addr, v in pairs(kept[key] or {}) do pcall(write_f32, addr, v) end
+  local old = kept[key]
   kept[key] = nil
-end
--- Bouncy: the springs' damping cut, so the road throws cars up.
-local function bounce(inst, k)
-  local S = read_u32(inst + 0x34); if S == 0 then return end
-  local arr, n = read_u32(S + 0x14), read_u32(S + 0x18)
-  if arr == 0 or n > 16 then return end
-  for i = 0, n - 1 do
-    local e = arr + i * 12
-    scale("bouncy_cars", e + 4, k); scale("bouncy_cars", e + 8, k)
+  if not old then return end
+  for addr in pairs(live(key)) do
+    local e = old[addr]
+    if e and read_f32(addr) == e[2] then write_f32(addr, e[1]) end
   end
-end
--- Less stiff: spin damping (normal, in collisions) and the chassis' angular damping.
-local function spin(inst, k)
-  local D = read_u32(inst + 0x44)
-  if D ~= 0 then scale("soft_spin", D + 0x08, k); scale("soft_spin", D + 0x0C, k) end
-  local C = read_u32(inst + 0x18)
-  if C ~= 0 then scale("soft_spin", C + 0x188, k) end
 end
 
 -- ---------------------------------------------------------------- paint
@@ -137,8 +157,7 @@ function P.setup(features)
       help = "Every car on the road bounces along like it's on springs. Experimental.",
       update = function()
         if F.tick % 30 ~= 0 then return end
-        local k = 4 / (F.items.bounce_strength.v or 25)
-        each_car(function(veh, inst) bounce(inst, k) end)
+        scale("bouncy_cars", 4 / (F.items.bounce_strength.v or 25))
       end,
       off = function() restore("bouncy_cars") end },
     { id = "bounce_strength", label = "Bounce strength", kind = "value", needs = "none", default = 25, min = 5, max = 60, step = 5,
@@ -149,8 +168,7 @@ function P.setup(features)
       help = "Cars turn, slide and spin more freely: their spin damping is cut. Experimental.",
       update = function()
         if F.tick % 30 ~= 0 then return end
-        local k = F.items.spin_damping.v or 0.5
-        each_car(function(veh, inst) spin(inst, k) end)
+        scale("soft_spin", F.items.spin_damping.v or 0.5)
       end,
       off = function() restore("soft_spin") end },
     { id = "spin_damping", label = "Spin damping", kind = "value", needs = "none", default = 0.5, min = 0.1, max = 0.9, step = 0.1,

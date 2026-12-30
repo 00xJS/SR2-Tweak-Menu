@@ -27,20 +27,6 @@ local AREAS = 5   -- head hair, mustache, beard, sideburns, eyebrows (0-4)
 -- The customization slots kept: 6-37 (tie to piercings), 41 suit, 44 and
 -- 48-72 tattoos. (0-4 hair is the barber's; 5 eyelashes, 38-40 eyes,
 -- stubble, teeth, 42-43 privacy bars, 45-47 make-up and 73+ are left alone.)
-local CLOTH_CAPTURE = [[
-local out, n = {}, 0
-for s = 6, 72 do
-  if s <= 37 or s == 41 or s == 44 or s >= 48 then
-    local slot, item, _, _, _, var, _, _, nc, c0, _, _, _, c1, _, _, _, c2,
-      _, _, _, _, wear, _, _, _, logo, _, _, logoc = pcu_get_slot_info(s)
-    if slot and slot >= 0 and item then
-      n = n + 1
-      out[n] = string.format("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d", s, item, var or 0, nc or 0,
-        c0 or -1, c1 or -1, c2 or -1, wear or 0, logo or -1, logoc or -1)
-    end
-  end
-end
-tweak_out(n, table.concat(out, ";"))]]
 -- The item table: 0x78-byte records from 0x029E8CD0 (count at 0x025288D8), the name at +8.
 local ITEMS, ITEM_SIZE, ITEM_COUNT = 0x029E8CD0, 0x78, 0x025288D8
 local function item_name(index)
@@ -56,19 +42,24 @@ local function item_index(entry)
     if item_name(i) == entry.name then return i end
   end
 end
+-- One slot at a time, put together here: the interface state has no string and
+-- no table library. pcu_get_slot_info gives 1 slot, 2 item, 6 variant,
+-- 9 how many colours, 10 / 14 / 18 the colours, 23 wear option, 27 logo, 30 its colour.
 local function capture_clothes()
-  local ok, n, packed = G.vint(CLOTH_CAPTURE)
-  if not ok or type(n) ~= "number" or type(packed) ~= "string" then return nil end
-  local clothes = {}
-  for e in packed:gmatch("[^;]+") do
-    local t = {}
-    for v in e:gmatch("-?%d+") do t[#t + 1] = math.tointeger(tonumber(v)) end
-    if #t == 10 then
-      t.name = item_name(t[2])
-      clothes[#clothes + 1] = t
+  local clothes, read = {}, false
+  for s = 6, 72 do
+    if s <= 37 or s == 41 or s == 44 or s >= 48 then
+      local r = table.pack(G.vint(("tweak_out(pcu_get_slot_info(%d))"):format(s)))
+      if r[1] then read = true end
+      local function v(i, default) return type(r[i + 1]) == "number" and math.tointeger(r[i + 1]) or default end
+      local slot, item = v(1, -1), v(2, -1)
+      if r[1] and slot >= 0 and item >= 0 then
+        clothes[#clothes + 1] = { s, item, v(6, 0), v(9, 0), v(10, -1), v(14, -1), v(18, -1), v(23, 0), v(27, -1), v(30, -1),
+          name = item_name(item) }
+      end
     end
   end
-  return clothes
+  return read and clothes or nil   -- (nil: couldn't be read, so loading keeps what you wear)
 end
 local job, last
 
@@ -102,7 +93,7 @@ function L.capture(p)
   return look
 end
 
--- Steps answer "same" (nothing to change), "changed", or "retry".
+-- Steps answer "same" (nothing to change), "changed", "worn" (clothing changed), "missing" or "retry".
 local function steps(p, look)
   local list = {}
   local function add(step) list[#list + 1] = step end
@@ -156,23 +147,25 @@ local function steps(p, look)
   if type(look.clothes) == "table" then
     add(function()
       local ok = G.vint("pcu_wear_current_clothing() pcu_clear_preview_slot() pcu_remove_clothing() tweak_out(true)")
-      return ok and "changed" or "retry"
+      return ok and "worn" or "retry"
     end)
     local function opt(v) return v >= 0 and tostring(v) or "nil" end
-    for _, t in ipairs(look.clothes) do
+    -- (twice: a belt can be refused until the trousers are on; the second round finds the rest "same")
+    for round = 1, 2 do for _, t in ipairs(look.clothes) do
       add(function()
         local index = item_index(t)
-        if not index then return "missing" end
+        if not index then return round == 1 and "same" or "missing" end
         local _, slot_now, item_now = G.vint(("tweak_out(pcu_get_slot_info(%d))"):format(t[1]))
         if slot_now == t[1] and item_now == index then return "same" end
-        local ok = G.vint(("pcu_set_slot_info(%d, %d, %d, %d, %s, %s, %s, %d, %d, %d, false) tweak_out(true)")
+        -- (setting a slot is only a preview, and the next one throws it away: wear each piece at once)
+        local ok = G.vint(("pcu_set_slot_info(%d, %d, %d, %d, %s, %s, %s, %d, %d, %d, false) pcu_wear_current_clothing() tweak_out(true)")
           :format(t[1], index, t[3], t[4], opt(t[5]), opt(t[6]), opt(t[7]), t[8], t[9], t[10]))
         if not ok then return "retry" end
         _, slot_now, item_now = G.vint(("tweak_out(pcu_get_slot_info(%d))"):format(t[1]))
         -- (the game refuses an item quietly: one this body can't wear, say)
-        return item_now == index and "changed" or "missing"
+        return item_now == index and "worn" or (round == 1 and "same" or "missing")
       end)
-    end
+    end end
     add(function() G.vint("pcu_wear_current_clothing()") return "same" end)
   end
   return list
@@ -205,6 +198,7 @@ function L.update(p)
     return
   end
   job.waited = 0
+  if job.rest and job.rest > 0 then job.rest = job.rest - 1 return end
   local changes, looked = 0, 0
   while job.at <= #job.steps and changes < 6 and looked < 40 do
     local result = job.steps[job.at]()
@@ -216,6 +210,10 @@ function L.update(p)
     end
     job.at, job.tries = job.at + 1, 0
     if result == "missing" then job.skipped = job.skipped + 1 end
+    if result == "worn" then   -- (a piece of clothing: a few updates before the next, so its streaming has begun)
+      job.changed, job.rest = job.changed + 1, 5
+      return
+    end
     if result == "changed" then
       job.changed, changes = job.changed + 1, changes + 1
       if not body.ready() then return end

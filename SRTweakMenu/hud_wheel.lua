@@ -33,7 +33,9 @@ local function lookup(k,preferred)
   if ok and value~=nil then return value,'native-global-resolver' end
  end
  if type(ug)=='table' then local value=rawget(ug,k);if value~=nil then return value,'native-UGGlobals' end end
+ local walked=0
  if type(dynamic)=='table' then for name,scope in pairs(dynamic) do
+  walked=walked+1 if walked>4000 then break end
   if type(scope)=='table' then local value=rawget(scope,k);if value~=nil then return value,'document:'..tostring(name) end end
  end end
  return nil,'missing:'..k
@@ -259,10 +261,12 @@ function W.setup(F,G)
  local function restore()
   bridge("local Q=rawget(_G,'TWK_WHEEL') if Q and Q.restore then Q.restore() end")
  end
+ local idle=0 -- (as hud_skins.lua: nothing of ours on screen, so a restore now and then is enough)
  local function update(p)
   local row=F.items and F.items.hud_style
   local style=F.enabled and row and row.v or 2
-  if not profiles[style] or not p or p==0 or G.in_cutscene() or (F.on and F.on('hide_hud')) then restore() return end
+  if not profiles[style] or not p or p==0 or G.in_cutscene() or (F.on and F.on('hide_hud')) then idle=idle+1 if idle<=3 or idle%60==0 then restore() end return end
+  idle=0
   if not initialized then
    local ok,why=bridge(W.LIB)
    if not ok then restore() if why~=last_error then wml.log('Wheel style initialization failed: '..tostring(why)) last_error=why end return end

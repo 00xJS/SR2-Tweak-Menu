@@ -9,9 +9,9 @@ the game's mission-script functions, its phone cheats and its engine. The
 menu can be drawn as plain text or in the game's own look (its menu art,
 fonts and sounds).
 
-**Status: preview (0.6.0).** Every row passes the offline test, but most
-haven't been played in the game yet, so expect rough edges. Everything new in
-0.4 to 0.6 is untested in game (see `SRTweakMenu/CHANGELOG.md`). Settings >
+**Status: preview (0.6.2).** Every row passes the offline test, but most
+haven't been played in the game yet, so expect rough edges. What was fixed and
+tried in game is in `SRTweakMenu/CHANGELOG.md`. Settings >
 Run self-test checks what it can in your game and writes a report. `TESTING.md` is the checklist for playing it through. Some SR1
 rows have no SR2 version (see the end). Bug reports are welcome in Issues.
 
@@ -54,11 +54,15 @@ the `TweakMenu` folder and `Mods\SRTweakMenu`.
 
 ## Controls
 
-As in SR1: **F5** opens the menu, **Up/Down** move, **Left/Right** adjust or
-browse a list, **Enter** selects or opens a page, **PgUp/PgDn** change tab,
-**Backspace** goes back or closes. On a controller, hold **RB** and press
-**D-pad Down**; **A** selects, **B** goes back, **LB/RB** change tab. While
-the menu is open the game sees neither its keys nor the controller.
+| | Keyboard | Xbox | PlayStation |
+|---|---|---|---|
+| Open or close | F5 | RB + D-pad Down | R1 + D-pad Down |
+| Move, change | Arrows | D-pad | D-pad |
+| Select | Enter | A | Cross |
+| Change tab | Page Up, Page Down | LB, RB | L1, R1 |
+| Back | Backspace | B | Circle |
+
+While the menu is open the game sees neither its keys nor the controller.
 
 - **Favorites.** **F** (or **Y** on a controller) on a row pins it to the
   Favorites tab, the last tab (one PgUp from Player). The same button
@@ -80,7 +84,7 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 | Models | Play as any character, live; restore your character |
 | Weapons | Infinite ammo, no reload, rapid fire, one-hit kill, heavy knockback, perfect aim, no melee lock-on, reload in cars; **Aiming** (Fine Aim zoom, spread and turn speed); **Limited Weapons** (one big gun at a time, a stash, swap); **Special ammo** (rocket ammo, fire ammo, money gun, explosive melee); give any weapon, give every weapon, give item, remove weapon, refill all ammo |
 | Vehicles | Vehicle god mode, repair; **Toughness** (tank mode, bulletproof glass and tires, no explosion fling, Locked Cars), **Handling** (extra grip, nitrous everywhere, top speed, bouncy and less stiff cars), **Look** (customize the car in the menu, **Vehicle Presets** (4 slots per model), paint from all 548 of the game's colours), **Driving camera**; spawn any of 118 vehicles, remove spawned vehicles, garage, destroy |
-| World | Weather, no fog, time of day, freeze time, clear / restore streets; **People** (spawn anyone, crowds, everybody dance / pose, ragdoll all, kill everyone, gangs without guns), **Drops** (cash, money rain, weapons, cash drop chance), **Districts** (hand any district to a gang, reveal the map) |
+| World | Weather, no fog, time of day, freeze time, clear / restore streets; **People** (spawn anyone, crowds, everybody drunk / posing, ragdoll all, kill everyone, gangs without guns), **Drops** (cash, money rain, weapons, cash drop chance), **Districts** (hand any district to a gang, reveal the map) |
 | Visual | Hide HUD, map arrow, letterbox, filter, render mode, saturation, bloom; **HUD Style** (SR22, Default+, GTA x Saints Row, E3 2005, with matching weapon wheels); **Camera** (field of view, first-person view, turn speed, side offset, height), **Free camera** (fly it or hold the shot, freeze world) |
 | Teleport | Districts, cribs, crib garages, every store chain, mission starts, strongholds; teleport to waypoint |
 | Emotes | **Poses**, **Actions** (taunts, gang signs, dances), **Voice Lines**, stage a scene, stop, repeat |
@@ -114,7 +118,8 @@ kept walk, the weapon stash and the cash safe (`saved_presets.lua`), the export
   hooks on those calls and chains to them; without it, it hooks the game
   directly.
 - **The controller.** The host wraps the game's controller read, so the
-  menu can keep buttons from the game while it is open.
+  menu can keep buttons from the game while it is open. The menu hasn't been
+  played through with a real controller yet: please report what doesn't work.
 
 **Extra `wml` calls for SR2**
 

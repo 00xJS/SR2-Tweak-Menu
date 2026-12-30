@@ -39,6 +39,9 @@ end
 
 local LIB=[==[
 local VERSION=5
+-- (the interface state may have no math library)
+local math=rawget(_G,'math') or {max=function(a,b) if a>b then return a end return b end,
+ min=function(a,b) if a<b then return a end return b end,abs=function(a) if a<0 then return -a end return a end}
 local H=rawget(_G,'TWK_HUD')
 local function length(t) local n=0 while t[n+1]~=nil do n=n+1 end return n end
 -- Stock system_lib.lua routes document globals through _DynamicGlobals.
@@ -57,7 +60,9 @@ local function lookup(k,preferred)
   if ok and value~=nil then return value,'native-global-resolver' end
  end
  if type(ug)=='table' then local value=rawget(ug,k);if value~=nil then return value,'native-UGGlobals' end end
+ local walked=0
  if type(dynamic)=='table' then for name,scope in pairs(dynamic) do
+  walked=walked+1 if walked>4000 then break end
   if type(scope)=='table' then local value=rawget(scope,k);if value~=nil then return value,'document:'..tostring(name) end end
  end end
  return nil,'missing:'..k
@@ -324,6 +329,9 @@ end
 ]==])
 end
 H.restore=restore
+-- Nothing of ours on screen: a few restores in a row, then one a second (each is a script the game compiles).
+local idle=0
+local function rest() idle=idle+1 if idle<=3 or idle%60==0 then restore() end end
 local function update(p)
   local it=F and F.items.hud_style
   local style=F and F.enabled and it and it.v or 2
@@ -333,10 +341,11 @@ local function update(p)
     if not ok or type(count)~='number' then restore() return end
     hidden=count>0
   end
-  if style==2 then restore() report('native','Default+') return end
-  if not p or p==0 then restore() report('waiting','player not loaded') return end
-  if hidden or (F.on and F.on('hide_hud')) then restore() report('suspended','native Hide HUD policy') return end
-  if G.in_cutscene() then restore() report('suspended','cutscene') return end
+  if style==2 then rest() report('native','Default+') return end
+  if not p or p==0 then rest() report('waiting','player not loaded') return end
+  if hidden or (F.on and F.on('hide_hud')) then rest() report('suspended','native Hide HUD policy') return end
+  if G.in_cutscene() then rest() report('suspended','cutscene') return end
+  idle=0
   local ok,have=vint("local H=rawget(_G,'TWK_HUD') tweak_out(H and H.version==5)")
   if not ok then restore() report('blocked','native VINT bridge unavailable') return end
   if not have then

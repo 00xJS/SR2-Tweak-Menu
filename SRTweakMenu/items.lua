@@ -65,7 +65,7 @@ local function money_gun(p, dollars, shots)
     local it = spawn_cash(p, x, y, z, dollars, false)
     if it ~= 0 then
       local body = read_u32(it + 0x7C)
-      if body ~= 0 then wml.callx(0x006FC9E0, { ecx = body }, vec3(9, fx * 25, fy * 25 + 2, fz * 25)) end
+      if body ~= 0 then wml.callx(0x006FC9E0, { ecx = body }, vec3(9, fx * 9, fy * 9 + 3, fz * 9)) end
     end
   end
 end

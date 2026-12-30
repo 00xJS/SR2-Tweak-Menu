@@ -77,7 +77,8 @@ local function arm(o)
   -- and npc_unholster_best_weapon, operating on this human's own inventory.
   wml.callx(0x00559890, { ecx = weapon }, o + 0x10C4, 1, 0, 1)
   wml.callx(0x00A34140, { edx = wml.read_u32(weapon + 0x3C) }, o, 999)
-  wml.call(0x0055A930, o + 0x10C4, 0xB, 1, 0)
+  -- (callx, not call: this one takes its arguments off the stack itself, and call did it again: a crash every time)
+  wml.callx(0x0055A930, {}, o + 0x10C4, 0xB, 1, 0)
   return true
 end
 local function join(p,o)

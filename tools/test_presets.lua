@@ -79,14 +79,8 @@ wml = {
   read_string = function(a) return ITEM_NAMES[(a - 0x50000000) // 0x100] or "" end,
   vint = function(code)
     if code:find("pcu_is_streaming_done", 1, true) then return true, true end
-    if code:find("for s = 6, 72 do", 1, true) then
-      local out = {}
-      for s = 6, 72 do
-        local w = worn[s]
-        if w then out[#out + 1] = string.format("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d", s, w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8], w[9]) end
-      end
-      return true, #out, table.concat(out, ";")
-    end
+    -- (the real interface state has neither library)
+    if code:find("%f[%w_]string%.") or code:find("%f[%w_]table%.") then return false end
     if code:find("pcu_remove_clothing()", 1, true) then
       for s in pairs(worn) do if s < 44 then worn[s] = nil end end
       return true, true
@@ -95,13 +89,19 @@ wml = {
     if q then
       local w = worn[tonumber(q)]
       if not w then return true, -1 end
-      return true, tonumber(q), w[1]
+      local r = {}
+      for i = 1, 30 do r[i] = false end
+      r[1], r[2], r[6], r[9], r[23], r[27], r[30] = tonumber(q), w[1], w[2], w[3], w[7], w[8], w[9]
+      for i = 1, 3 do if w[3 + i] >= 0 then r[6 + 4 * i] = w[3 + i] end end
+      return true, table.unpack(r, 1, 30)
     end
     local args = code:match("^pcu_set_slot_info%(([^)]*)%)")
     if args then
       local t = {}
       for v in args:gmatch("[^,%s]+") do t[#t + 1] = v end
       local function n(v) return v == "nil" and -1 or tonumber(v) end
+      -- (only a preview until pcu_wear_current_clothing, and the next one replaces it)
+      if not code:find("pcu_wear_current_clothing()", 1, true) then return true, true end
       worn[tonumber(t[1])] = { n(t[2]), n(t[3]), n(t[4]), n(t[5]), n(t[6]), n(t[7]), n(t[8]), n(t[9]), n(t[10]) }
       return true, true
     end
@@ -164,7 +164,7 @@ assert(row(page, "Save to this slot").run():find("Press again"))   -- a filled s
 page.rows[1].v = 2; page.rows[1].change()
 page.rows[1].v = 1; page.rows[1].change()
 assert(row(page, "Load this slot").run():find("Applying"))
-for _ = 1, 50 do looks.update(P) end
+for _ = 1, 200 do looks.update(P) end
 assert(looks.status() == "DONE", looks.status())
 assert(math.abs(morphs["global gender/body gender"] - 0.2) < 0.001 and math.abs(morphs["nose/nose depth"] - 0.7) < 0.001
   and math.abs(morphs["jaw/7"] - 0.5) < 0.001 and math.abs(morphs["global body/old"] - 0.1) < 0.001)
@@ -177,7 +177,7 @@ assert(worn[20] == nil and worn[50] and worn[50][1] == 9, "chain off, tattoo kep
 ITEM_NAMES[3] = "something_else"
 worn[8] = nil
 row(page, "Load this slot").run()
-for _ = 1, 50 do looks.update(P) end
+for _ = 1, 200 do looks.update(P) end
 assert(worn[8] and worn[8][1] == 11, "coat found again by name at index 11")
 ITEM_NAMES[3] = "coat_leather"
 -- A fresh start reads the same look from the file.
@@ -186,7 +186,7 @@ morphs["nose/bridge width"] = 0
 page = looks.row(F).open(nil, P)
 assert(page.rows[1].options[1]:find("saved"))
 row(page, "Load this slot").run()
-for _ = 1, 50 do looks.update(P) end
+for _ = 1, 200 do looks.update(P) end
 assert(math.abs(morphs["nose/bridge width"] - 0.3) < 0.001)
 -- A new character mid-load cancels it.
 morphs["nose/bridge width"] = 0

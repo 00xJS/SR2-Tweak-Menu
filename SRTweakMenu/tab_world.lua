@@ -84,7 +84,7 @@ return function(F, G)
     world_cheat("ped_war", "Ped War", "Everybody fights", "Pedestrians fight each other"),
     world_cheat("drunk", "Drunk", "Drunk pedestrians", "People stagger about drunk"),
     world_cheat("evil_cars", "Evil Cars", "Evil cars", "Traffic tries to run you down"),
-    world_cheat("raining_peds", "Raining Peds", "Raining pedestrians", "People fall from the sky"),
+    world_cheat("raining_peds", "Raining Peds", "Raining pedestrians", "People fall from the sky all around you"),
     world_cheat("low_gravity", "Low Gravity", "Low gravity", "Everything floats"),
     world_cheat("super_saints", "Super Saints", "Super Saints", "Your homies are much tougher"),
     world_cheat("bushwick", "Bushwick Bill", "Bushwick Bill", "Bushwick Bill's cheat"),

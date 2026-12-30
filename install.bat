@@ -3,6 +3,7 @@ rem Installs SR Tweak Menu into Saints Row 2: dinput8.dll next to SR2_pc.exe (or
 rem scripts\SRTweakMenu.asi when an ASI loader is already the game's dinput8.dll),
 rem the menu's files in TweakMenu\SRTweakMenu, the HUD textures in
 rem Mods\SRTweakMenu\HUD. Your mod.ini is kept if you have one.
+rem The window stays open until a key is pressed (set SR2_NO_PAUSE=1 to skip that).
 rem Usage: install.bat ["path to Saints Row 2"]   (default: Steam's folder)
 setlocal
 set "HERE=%~dp0"
@@ -37,13 +38,17 @@ copy /y "%HERE%SRTweakMenu\assets\HUD\srt_hud.peg_pc" "%GAME%\Mods\SRTweakMenu\H
 copy /y "%HERE%SRTweakMenu\assets\HUD\srt_hud.g_peg_pc" "%GAME%\Mods\SRTweakMenu\HUD\" >nul || goto :copy_failed
 if not exist "%GAME%\TweakMenu\SRTweakMenu\mod.ini" copy "%HERE%SRTweakMenu\mod.ini" "%GAME%\TweakMenu\SRTweakMenu\" >nul
 echo Installed. Start Saints Row 2 and press F5 in game.
+if not defined SR2_NO_PAUSE pause
 exit /b 0
 :no_game
 echo Saints Row 2 not found in "%GAME%". Pass its folder: install.bat "D:\Games\Saints Row 2"
+if not defined SR2_NO_PAUSE pause
 exit /b 1
 :no_dll
 echo build\dinput8.dll is missing: run host\build.bat first.
+if not defined SR2_NO_PAUSE pause
 exit /b 1
 :copy_failed
 echo Copying failed (is the game running?).
+if not defined SR2_NO_PAUSE pause
 exit /b 1

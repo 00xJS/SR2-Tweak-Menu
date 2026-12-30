@@ -11,7 +11,7 @@ return function(F, G)
 
   -- A toggle that puts a vehicle property on whatever you drive.
   local function car_toggle(id, label, help, on_code, off_code)
-    return { id = id, label = label, kind = "toggle", needs = "vehicle", every = 60, help = help,
+    return { id = id, label = label, kind = "toggle", needs = "vehicle", every = 60, help = help .. " A vehicle you've left keeps it.",
       update = function() G.vehicle_lua(on_code) end,
       off = function() if off_code then G.vehicle_lua(off_code) end end }
   end

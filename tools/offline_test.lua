@@ -447,6 +447,144 @@ if arg[1] == "--native" then
   wr(target + 0xC0, 4, 0x400)
   frame()
   assert(bills == 8 and ignitions == 1)
+  -- The rows of 0.6.2. A clock of our own, a gun in hand, and the game's list of waiting explosions.
+  do
+    F.items.money_gun.v, F.items.fire_ammo.v = false, false
+    local real_clock, now = os.clock, 1000
+    os.clock = function() return now end
+    local function f32(a) return wml.read_f32(a) end
+    local old_call, old_vint, impacts = wml.call, wml.vint, {}
+    local gun, weapon, record, bat = 0x14000000, 0x14100000, 0x14200000, 0x14300000
+    local names = { rpg_launcher = 0x13000000, grenade = 0x13010000 }
+    local text = {}
+    local old_buffer = wml.buffer
+    wml.buffer = function(slot, t) text[old_buffer(slot)] = t return old_buffer(slot) end
+    local dropped = 0
+    wml.call = function(address, a1, ...)
+      if address == 0x00B716E0 then return names[text[a1]] or (text[a1] == "baseball_bat" and bat) or 0 end
+      if address == 0x009AC180 then dropped = dropped + 1 return 0 end
+      return old_call(address, a1, ...)
+    end
+    wml.shot_impacts = function(on) local r = on and impacts or {} impacts = {} return r end
+    wr(p + 0x44, 4, 0x1001)
+    wr(p + 0x10CC, 4, gun); wr(gun + 0xC4, 4, weapon); wr(weapon + 8, 4, record)
+    wml.write_f32(record + 0xE0, 100)
+    wr(names.rpg_launcher + 0x120, 4, 0x13500000); wr(names.grenade + 0x120, 4, 0x13600000)
+    for k = 0, 8, 4 do wml.write_f32(p + 0x14 + k, 0) end
+    local COUNT, LIST = 0x02526D08, 0x0261E418
+    -- Rocket ammo: where the bullet ended; none at the end of the gun's range, none when the game's list is nearly full
+    impacts = { 20.0, 0.0, 0.0 } frame()
+    assert(rd(COUNT, 4) == 0)
+    F.items.rocket_ammo.v = true
+    impacts = { 100.0, 0.0, 0.0 } frame()
+    assert(rd(COUNT, 4) == 0)
+    local effects, before = 0, wml.callx
+    wr(0x02527288, 4, 400) wr(0x13500048, 4, 43) wr(0x13600048, 4, 45)
+    wml.callx = function(address, regs, ...)
+      if address == 0x004171C0 then assert(regs.esi == 43 and f32(regs.edx) == 20 and f32(regs.edx + 8) == 2) end
+      if address == 0x0050E330 then effects = effects + 1 assert(rd((...) + 0x44, 4) == 0 and rd((...) + 0x4C, 1) == 1) end
+      return before(address, regs, ...)
+    end
+    impacts = { 20.0, 1.0, 2.0, 21.0, 0.0, 0.0 } frame()
+    assert(effects == 1)
+    wml.callx = before
+    assert(rd(COUNT, 4) == 1 and rd(LIST, 4) == 0x13500000 and rd(LIST + 8, 4) == 0x1001 and f32(LIST + 0x30) == 20 and f32(LIST + 0x38) == 2)
+    impacts = { 20.0, 1.0, 2.0 } frame()
+    assert(rd(COUNT, 4) == 1, "at most eight a second")
+    now = now + 1 wr(COUNT, 4, 24) impacts = { 20.0, 1.0, 2.0 } frame()
+    assert(rd(COUNT, 4) == 24)
+    F.items.rocket_ammo.v = false
+    -- Explosive melee: only with a melee weapon, one blast every half second
+    wr(COUNT, 4, 0) wr(target + 0x4C, 4, 1) wml.write_f32(target + 0x14, 3)
+    F.items.explosive_punch.v = true
+    hit_handles = { handle } frame()
+    assert(rd(COUNT, 4) == 0)
+    wr(weapon + 8, 4, bat) hit_handles = { handle } frame()
+    assert(rd(COUNT, 4) == 1 and rd(LIST, 4) == 0x13600000 and f32(LIST + 0x30) == 3)
+    hit_handles = { handle } frame()
+    assert(rd(COUNT, 4) == 1)
+    F.items.explosive_punch.v = false
+    -- No reload switches only its own flag; Infinite ammo fills up once a second and leaves the record alone
+    wr(weapon + 8, 4, record) wr(record + 0x10, 4, 0x101)
+    local filled = #calls
+    F.items.infinite_ammo.v = true for _ = 1, 121 do frame() end
+    local fills = 0
+    for i = filled + 1, #calls do if calls[i]:find("inv_item_add_ammo", 1, true) then fills = fills + 1 end end
+    assert(fills >= 2 and fills <= 3 and rd(record + 0x10, 4) == 0x101)
+    F.items.infinite_ammo.v = false
+    F.items.no_reload.v = true frame()
+    assert(rd(record + 0x10, 4) == 0x141)
+    wr(record + 0x10, 4, 0x149) -- (another flag set meanwhile stays)
+    F.items.no_reload.v = false frame()
+    assert(rd(record + 0x10, 4) == 0x109)
+    -- Soft landing and the resistances: another save's own value isn't replaced by the old one's
+    wml.write_f32(p + 0x18B4, 1.0) F.items.landing.v = true frame()
+    assert(f32(p + 0x18B4) == 0)
+    wml.write_f32(p + 0x18B4, 0.5) frame()
+    F.items.landing.v = false frame()
+    assert(f32(p + 0x18B4) == 0.5)
+    -- Gravity: after a load the old world object is left alone
+    wr(0x02527D94, 4, 0x15000000) wml.write_f32(0x15000014, -9.8) F.items.gravity.v = 0.5 frame()
+    assert(math.abs(f32(0x15000014) + 4.9) < 0.001)
+    wr(0x02527D94, 4, 0x15100000) wml.write_f32(0x15100014, -9.8) wr(0x15000014, 4, 0x12345678)
+    F.items.gravity.v = 1.0 frame()
+    assert(rd(0x15000014, 4) == 0x12345678 and math.abs(f32(0x15100014) + 9.8) < 0.001)
+    -- A row switched off with no game loaded is put back in the next one
+    wml.write_f32(0x00E8438C, 1.0) F.items.game_speed.v = 0.5 frame()
+    assert(f32(0x00E8438C) == 2)
+    wr(0x021703D4, 4, 0) frame() F.items.game_speed.v = 1.0 frame()
+    assert(f32(0x00E8438C) == 2)
+    wr(0x021703D4, 4, p) frame()
+    assert(f32(0x00E8438C) == 1)
+    -- Teleport waits for the pause menu
+    local up = true
+    wml.vint = function(code) if code:find("pause_menu", 1, true) then return true, up end return old_vint(code) end
+    wr(p + 0xD74, 4, 0) now = now + 10 for _ = 1, 16 do frame() end
+    assert(require("game").teleport_wait(p):find("pause menu"))
+    press("F5") assert(not MENU.is_open(), "not over the pause menu")
+    up = false for _ = 1, 16 do frame() end now = now + 2
+    assert(require("game").teleport_wait(p) == nil)
+    -- Teleport to the waypoint: the script's own call, with the token of its loading
+    local game, went = require("game"), nil
+    local start, move = wml.call, wml.callx
+    wml.call = function(a, ...) if a == 0x00683F40 then return 0xABCD0007 end return start(a, ...) end
+    wml.callx = function(a, regs, at, facing, ...)
+      if a == 0x009DB480 then went = { regs.ecx, f32(at), f32(at + 8), rd(facing, 4), ... } return 0 end
+      return move(a, regs, at, facing, ...)
+    end
+    wr(p + 0x20, 4, 0x3F800000)
+    game.teleport(5, 6, 7)
+    assert(went[1] == p and went[2] == 5 and went[3] == 7 and went[4] == 0x3F800000)
+    assert(went[5] == 1 and went[6] == 1 and went[7] == 0 and went[8] == 7)
+    wml.call, wml.callx = start, move
+    -- Raining pedestrians: twenty at a time at most, all gone when it's switched off or the time is up
+    local made, gone, bodies, next_handle = 0, 0, 0, 0x2010
+    local callx = wml.callx
+    wr(target + 0xD4, 4, 0x16000000)
+    wml.callx = function(address, regs, ...)
+      if address == 0x009CFCE0 then
+        assert(rd(regs.eax + 0x0C, 4) == 0x16000000 and f32(regs.eax + 0x24) == 14)
+        local o = 0x17000000 + made * 0x2000
+        made, next_handle = made + 1, next_handle + 1
+        wr(0x02149C64 + (next_handle & 0xFFF) * 16, 4, o)
+        wr(o + 0x44, 4, next_handle) wr(o + 0x4C, 4, 1) wr(o + 0xD4, 4, 0x16000000)
+        return o
+      end
+      if address == 0x009CED90 then assert(rd(regs.esi + 0x4C, 4) == 1 and regs.edi == 5) bodies = bodies + 1 return 0 end
+      if address == 0x00960240 then gone = gone + 1 wr(0x02149C64 + (rd(regs.ecx + 0x44, 4) & 0xFFF) * 16, 4, 0) return 0 end
+      return callx(address, regs, ...)
+    end
+    F.items.raining_peds.v = true
+    for _ = 1, 32 do now = now + 0.26 frame() end
+    assert(made == 20 and bodies == 20 and dropped == 20 and gone == 0)
+    for _ = 1, 20 do now = now + 0.26 frame() end
+    assert(gone > 0 and made - gone <= 20)
+    F.items.raining_peds.v = false frame()
+    assert(made == gone)
+    os.clock, wml.call, wml.vint, wml.callx, wml.buffer, wml.shot_impacts = real_clock, old_call, old_vint, callx, old_buffer, nil
+    wr(p + 0x10CC, 4, 0)
+    wr(target + 0xD4, 4, 0)
+  end
   -- Hide HUD hides the hud document only; the engine-wide hud_hide (which
   -- also hid the menu's hud_msg and forced the text look) is never used.
   F.items.hide_hud.v = true

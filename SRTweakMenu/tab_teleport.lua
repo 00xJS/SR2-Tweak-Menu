@@ -22,6 +22,8 @@ return function(F, G)
       destinations[#destinations + 1] = { label = pl[2], kind = "action",
         help = "Accept to teleport to " .. pl[2] .. ".",
         run = function()
+          local wait = G.teleport_wait(G.player())
+          if wait then return wait end
           if pl.x then G.teleport(pl.x, pl.y, pl.z) else G.lua('teleport("#PLAYER#", %s)', pl[1]) end
           return "Teleported to " .. pl[2]
         end }
@@ -39,6 +41,8 @@ return function(F, G)
     run = function()
       local x, y, z = G.waypoint()
       if not x then return "Set a waypoint on the map first" end
+      local wait = G.teleport_wait(G.player())
+      if wait then return wait end
       G.teleport(x, y, z)
       return "Teleported to the waypoint"
     end }
@@ -47,7 +51,10 @@ return function(F, G)
     update = function()
       local x, y, z = G.waypoint()
       local key = x and string.format("%.1f,%.1f,%.1f", x, y, z)
-      if key and key ~= last_wp and last_wp ~= nil then G.teleport(x, y, z) end
+      if key and key ~= last_wp and last_wp ~= nil then
+        if G.teleport_wait(G.player()) then return end   -- (tried again shortly)
+        G.teleport(x, y, z)
+      end
       last_wp = key or false
     end,
     off = function() last_wp = nil end }
