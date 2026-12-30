@@ -3,6 +3,7 @@
 Fixed
 
 - **Bouncy cars** only softened the springs, so nothing bounced. Now every car on its wheels hops, yours too. Bounce strength sets how high.
+- **Spawn vehicle** sometimes gave you a rusty variant that takes no paint. It now picks one that does, where the model has one.
 
 # 0.6.2
 

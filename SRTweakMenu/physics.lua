@@ -144,6 +144,12 @@ local function paint_component(veh, slot_name)
     if read_u32(arr + i * 16) == st then return read_u32(arr + i * 16 + 8) end
   end
 end
+-- Some variants of a model (rusty ones) have nothing that takes paint.
+function P.paintable(veh)
+  if read_u8(veh + 0x84D8) ~= 1 or read_u32(veh + 0x84D4) == 0 then return false end
+  local comp = paint_component(veh, "Body Color1")
+  return comp ~= nil and read_u8(comp + 0x10) ~= 0
+end
 local function paint(p, slot_name, colour)
   local veh = vehicle(p)
   if not veh then return "Get in a vehicle first" end
