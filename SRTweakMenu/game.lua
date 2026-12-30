@@ -18,8 +18,8 @@ G.GAMEMODE     = 0x00E8B210  -- s8: -1 in single player and co-op story
 G.IN_CUTSCENE  = 0x02527D14  -- u8
 G.WAYPOINT_SET = 0x01F7A418  -- u32: non-zero while a map waypoint is set
 G.WAYPOINT_POS = 0x029B9CD0  -- 3 floats: the waypoint
-G.TELEPORT_POS = 0x027B305A  -- 3 floats (unaligned): where G.TELEPORT puts the player
-G.TELEPORT     = 0x009D3C50  -- cdecl, no arguments: moves the player (or their car) there
+G.TELEPORT_START = 0x00683F40  -- cdecl (4, 0) -> u16: the token of this teleport, for its loading
+G.TELEPORT       = 0x009DB480  -- ecx = player, (vec3 *, matrix *, 1, 1, 0, token): moves them (or their car) there
 
 -- Offsets in an object (the player is one).
 G.P = {
@@ -122,12 +122,52 @@ function G.cheat_set(number, on)
   return G.cheat_on(slot)
 end
 
--- Puts the player (and the car they're in) at x, y, z.
+-- Puts the player (and the car they're in) at x, y, z, facing as they do: the same calls, with the same arguments, as
+-- the script's teleport(player, navpoint) makes (0x00A473F1, 0x00A47497), so the place is loaded the same way.
 function G.teleport(x, y, z)
-  wml.write_f32(G.TELEPORT_POS, x)
-  wml.write_f32(G.TELEPORT_POS + 4, y)
-  wml.write_f32(G.TELEPORT_POS + 8, z)
-  wml.call(G.TELEPORT)
+  local p = G.player()
+  if p == 0 then return end
+  local token = wml.call(G.TELEPORT_START, 4, 0) & 0xFFFF
+  local b = wml.buffer(11)
+  wml.write_f32(b, x); wml.write_f32(b + 4, y); wml.write_f32(b + 8, z)
+  for i = 0, 8 do wml.write_u32(b + 0x10 + i * 4, read_u32(p + 0x20 + i * 4)) end
+  wml.callx(G.TELEPORT, { ecx = p }, b, b + 0x10, 1, 1, 0, token)
+end
+
+-- Why a teleport has to wait (nil: go ahead). The game's teleport takes your vehicle along: with a wreck that is
+-- already gone, or while you're dead or down, it can crash the game.
+local teleported_at = -10
+-- The pause menu (and its map): a teleport while it's up, or in the moment after, leaves the picture black, because the
+-- game isn't loading the new place. Looked at four times a second (main.lua's frame, by features' after_updates).
+local paused_at = -10
+-- (each has a document of its own that is only there while it's up, whatever its "visible" says: seen in the game)
+local PAUSED = 'local up = false local function look(name) local ok, d = pcall(vint_document_find, name) '
+  .. 'if ok and type(d) == "number" and d ~= 0 and d ~= -1 then up = true end end '
+  .. 'look("pause_menu") look("pause_map") tweak_out(up)'
+function G.paused()
+  local ok, up = G.vint(PAUSED)
+  if ok and up == true then paused_at = os.clock() return true end
+  return false
+end
+function G.pause_watch(p, tick)
+  if p == 0 or tick % 15 ~= 0 then return end
+  G.paused()
+end
+function G.teleport_wait(p)
+  if p == 0 then return "Load a single-player game first" end
+  if G.in_cutscene() then return "Wait until the cutscene is over" end
+  if os.clock() - teleported_at < 3 then return "Wait a moment: the last teleport is still loading" end
+  if G.paused() or os.clock() - paused_at < 1.5 then return "Close the map or pause menu first, then wait a second" end
+  local h = G.vehicle_handle(p)
+  if h then
+    local veh = read_u32(0x02149C64 + (h & 0xFFF) * 16)
+    if veh == 0 or read_u32(veh + 0x44) ~= h or read_u32(veh + 0x8C28) == 0 or read_u32(veh + 0x8C28) >= 0x80000000 then
+      return "Get out of the wreck first"
+    end
+  end
+  local ok, ready = G.lua("tweak_out(not character_is_dead(LOCAL_PLAYER) and not character_is_ragdolled(LOCAL_PLAYER))")
+  if ok and ready == false then return "Wait until you're on your feet" end
+  teleported_at = os.clock()
 end
 
 -- The waypoint set on the map, or nil.

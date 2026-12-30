@@ -31,6 +31,33 @@ local function release(key)
   for addr, v in pairs(h) do pcall(WRITE[v[1]], addr, v[2]) end
   held[key] = nil
 end
+-- hold_bit: one bit of a u32 that other rows change too; releasing it leaves the other bits as they are now.
+local held_bits = {}
+local function hold_bit(key, addr, mask)
+  local now = read_u32(addr)
+  if held_bits[key] == nil then held_bits[key] = { addr, mask, (now & mask) ~= 0 } end
+  if (now & mask) == 0 then write_u32(addr, now | mask) end
+end
+local function release_bit(key)
+  local h = held_bits[key]
+  held_bits[key] = nil
+  if h and not h[3] then pcall(function() write_u32(h[1], read_u32(h[1]) & ~h[2] & 0xFFFFFFFF) end) end
+end
+-- hold_live: a value of the player's that the game sets again itself (a save loaded, a cheat): what it set last is
+-- what goes back, never the value of an older save.
+local live = {}
+local function hold_live(key, addr, value)
+  local now, h = read_f32(addr), live[key]
+  if not h or h.addr ~= addr then h = { addr = addr, own = now } live[key] = h
+  elseif math.abs(now - h.value) > 1e-6 then h.own = now end
+  write_f32(addr, value)
+  h.value = read_f32(addr)
+end
+local function release_live(key)
+  local h = live[key]
+  live[key] = nil
+  if h and math.abs(read_f32(h.addr) - h.value) <= 1e-6 then write_f32(h.addr, h.own) end
+end
 local function original(key, addr)
   local h = held[key]
   return h and h[addr] and h[addr][2]
@@ -74,20 +101,64 @@ local function gun_row(id, label, help, edit)
     end,
     off = function() release(id); on_rec = nil end }
 end
+-- The same for one flag of the record's (+0x10).
+local function gun_flag_row(id, label, help, mask)
+  local on_rec
+  return { id = id, label = label, kind = "toggle", help = help,
+    update = function(ctx, p)
+      local rec = held_weapon(p)
+      if rec ~= on_rec then release_bit(id); on_rec = rec; if rec then hold_bit(id, rec + 0x10, mask) end end
+    end,
+    off = function() release_bit(id); on_rec = nil end }
+end
 
 -- A weapon's record by its weapons.xtbl name (0x00B716E0, cdecl).
 local function weapon_record(name)
   local r = wml.call(0x00B716E0, wml.buffer(13, name))
   return r ~= 0 and r or nil
 end
--- The explosion a weapon's shots make: its record's explosion pointer set to
--- another weapon's (a rocket's, a grenade's, a molotov's). Experimental.
-local function blast_row(id, label, help, source, melee)
-  return gun_row(id, label, help, function(rec, it)
-    local src = weapon_record(type(source) == "function" and source() or source)
-    if not src then return end
-    hold(id, rec + 0x120, "u32", read_u32(src + 0x120))
-  end)
+-- An explosion at x, y, z, of the kind the named weapon makes: put into the game's own list of waiting explosions, as
+-- its explosion_create does (0x00A46E61). The game sets it off in its next update: damage, flash and burn mark. What
+-- you see and hear (fireball, smoke, bang) is the explosion's effect (info + 0x48), started on its own, as
+-- explosion_create does just before (0x00A46AAA to 0x00A46B77).
+local function blast_effect(info, x, y, z)
+  local effect = read_u32(info + 0x48)
+  if effect >= read_u32(0x02527288) then return end   -- (none: -1)
+  local setup, b = wml.buffer(10, string.rep("\0", 256)), wml.buffer(11, string.rep("\0", 256))
+  write_f32(b, x); write_f32(b + 4, y); write_f32(b + 8, z)
+  for i = 0, 2 do write_u32(b + 0x10 + i * 4, read_u32(0x00EC5AFC + i * 4)) end   -- (the default direction's third row)
+  wml.callx(0x00BE4C80, {}, b + 0x20, b + 0x10, 0x00EC5ACC)
+  wml.callx(0x004171C0, { ecx = b + 0x20, edx = b, esi = effect }, setup)
+  write_u32(setup + 0x44, 0); write_u8(setup + 0x4C, 1)
+  wml.callx(0x0050E330, {}, setup)
+end
+local BLASTS, BLAST_LIST, BLAST_SIZE, BLAST_MAX = 0x02526D08, 0x0261E418, 0x1D8, 32
+local function blast(p, name, x, y, z)
+  if x ~= x or y ~= y or z ~= z then return false end
+  local rec, n = weapon_record(name), read_u32(BLASTS)
+  local info = rec and read_u32(rec + 0x120) or 0
+  if info == 0 or n >= BLAST_MAX - 8 then return false end   -- (room is left for the game's own)
+  local e = BLAST_LIST + n * BLAST_SIZE
+  write_u32(e, info); write_u32(e + 0x04, 0); write_u32(e + 0x08, read_u32(p + 0x44))
+  for i = 0, 8 do write_u32(e + 0x0C + i * 4, read_u32(0x00EC5AE4 + i * 4)) end   -- (which way it faces: the game's default)
+  write_f32(e + 0x30, x); write_f32(e + 0x34, y); write_f32(e + 0x38, z)
+  write_u32(e + 0x3C, 0); write_u8(e + 0x40, 0); write_u8(e + 0x41, 0)
+  write_u32(e + 0x1D0, 0); write_u8(e + 0x1D5, 0)
+  write_u32(BLASTS, n + 1)
+  blast_effect(info, x, y, z)
+  return true
+end
+-- The records of the melee weapons, looked up once.
+local melee_records
+local function is_melee(rec)
+  if not melee_records then
+    melee_records = {}
+    for _, w in ipairs(F.data("weapons")) do
+      local r = w.melee and weapon_record(w[1])
+      if r then melee_records[r] = true end
+    end
+  end
+  return melee_records[rec] == true
 end
 
 -- ---------------------------------------------------------------- vehicles
@@ -102,15 +173,20 @@ local VEH_SET_HP = 0x00ABB6B0         -- thiscall ecx = vehicle, (i32 hp), ret 4
 local VEH_INVULNERABLE = 0x00AB91C0   -- stdcall (vehicle, bool), ret 8
 local VEH_HEAVY = 0x00AB9BE0          -- stdcall (vehicle, bool), ret 8
 local function repair(veh) wml.callx(VEH_SET_HP, { ecx = veh }, read_u32(veh + 0x8C24)) end
+-- Is the vehicle at this address still the one with this handle? (Its memory gets used again once it's gone.)
+local function same_vehicle(veh, h)
+  return read_u32(0x02149C64 + (h & 0xFFF) * 16) == veh and read_u32(veh + 0x44) == h
+end
 -- A per-vehicle switch: on for the car you're in, off again for every car it
--- was put on.
+-- was put on that's still about.
 local function car_switch(id, fn)
   local cars = {}
   return function(ctx, p)
     local veh = vehicle(p)
-    if veh and not cars[veh] then cars[veh] = true; wml.callx(fn, {}, veh, 1) end
+    local h = veh and read_u32(veh + 0x44)
+    if veh and cars[veh] ~= h then cars[veh] = h; wml.callx(fn, {}, veh, 1) end
   end, function()
-    for veh in pairs(cars) do pcall(wml.callx, fn, {}, veh, 0) end
+    for veh, h in pairs(cars) do if same_vehicle(veh, h) then pcall(wml.callx, fn, {}, veh, 0) end end
     cars = {}
   end
 end
@@ -201,8 +277,8 @@ function M.setup(features)
       off = function() release("fall_damage") end },
     { id = "landing", label = "Soft landing", kind = "toggle", v = S("soft_landing", false),
       help = "Falls never hurt or stagger you.",
-      update = function(ctx, p) hold("landing", p + 0x18B4, "f32", 0.0); hold("landing", 0x02797400, "f32", 100) end,
-      off = function() release("landing") end },
+      update = function(ctx, p) hold_live("landing", p + 0x18B4, 0.0); hold("landing", 0x02797400, "f32", 100) end,
+      off = function() release_live("landing"); release("landing") end },
     { id = "sprint_preset", label = "Sprint", kind = "value", needs = "none", default = 1, min = 1, max = #SPRINT_PRESETS, step = 1,
       v = S("sprint_preset", 1), fmt = function(v) return SPRINT_PRESETS[v] and SPRINT_PRESETS[v][1] or "?" end,
       help = "How long you can sprint: the game's own (10 s), Multiplayer (3 s), Pimp (2 s) or Short (1 s). Infinite sprint overrides it.",
@@ -226,18 +302,28 @@ function M.setup(features)
   })
 
   F.add_rows("Weapons", nil, {
-    gun_row("infinite_ammo", "Infinite ammo", "The gun in your hand never runs out (and everyone's of the same kind).",
-      function(rec) hold("infinite_ammo", rec + 0x10, "u32", read_u32(rec + 0x10) | 0x08) end),
-    gun_row("no_reload", "No reload", "The gun in your hand never needs reloading (and everyone's of the same kind).",
-      function(rec) hold("no_reload", rec + 0x10, "u32", read_u32(rec + 0x10) | 0x40) end),
+    -- (the record's flag 0x08 doesn't do it, tried in the game: the spare ammo is filled up again once a second)
+    { id = "infinite_ammo", label = "Infinite ammo", kind = "toggle", every = 60,
+      help = "The gun in your hand never runs out of spare ammo. You still reload: No reload takes that away too.",
+      update = function()
+        G.lua('local w = inv_item_get_equipped_item(LOCAL_PLAYER) if w and w ~= "" then inv_item_add_ammo(LOCAL_PLAYER, w, 9999) end')
+      end },
+    gun_flag_row("no_reload", "No reload", "The gun in your hand never needs reloading and uses up no ammo (and everyone's of the same kind).",
+      0x40),
     gun_row("fire", "Rapid fire", "The gun in your hand fires as fast as it can (everyone's of the same kind too).",
       function(rec) hold("fire", rec + 0xEE, "u16", 30) end),
     gun_row("one_hit", "One-hit kill", "The gun in your hand kills people in one hit (everyone's of the same kind too).",
       function(rec) hold("one_hit", rec + 0x108, "f32", 100000); hold("one_hit", rec + 0x114, "f32", 100000) end),
     gun_row("harder_hits", "Heavy knockback", "Shots knock people down and throw them further.",
       function(rec) hold("harder_hits", rec + 0x228, "f32", read_f32(rec + 0x228) * 8) end),
-    blast_row("rocket_ammo", "Rocket ammo", "The gun in your hand blows up what it hits, like a rocket. Experimental. The blast can hurt you up close.",
-      "rpg_launcher"),
+    { id = "rocket_ammo", label = "Rocket ammo", kind = "toggle",
+      help = "Your bullets blow up what they hit, like a rocket. Up close the blast hurts you and throws you over, and Explosion-proof only stops the damage.",
+      change = function()
+        if F.items.rocket_ammo.v and (not wml.shot_impacts or wml.shot_impacts(false) == nil) then
+          F.items.rocket_ammo.v = false
+          return "Native bullet events are unavailable in this game build"
+        end
+      end },
     { id = "fire_ammo", label = "Fire ammo", kind = "toggle",
       help = "People damaged by your weapon catch fire.",
       change = function()
@@ -246,11 +332,17 @@ function M.setup(features)
           return "Native weapon damage events are unavailable in this game build"
         end
       end },
-    blast_row("explosive_punch", "Explosive melee", "Hits with the melee weapon in your hand blow up whoever or whatever you hit. Experimental.",
-      function() return PUNCH_BLAST[F.items.punch_blast.v][1] end),
+    { id = "explosive_punch", label = "Explosive melee", kind = "toggle",
+      help = "Hits with a melee weapon (a bat, a knife...) blow people up. You stand close: switch Explosion-proof on too. The bigger blasts still throw you over.",
+      change = function()
+        if F.items.explosive_punch.v and (not wml.fire_hits or wml.fire_hits(false) == nil) then
+          F.items.explosive_punch.v = false
+          return "Native weapon damage events are unavailable in this game build"
+        end
+      end },
     { id = "punch_blast", label = "Melee blast", kind = "choice", needs = "none", options = { "Small", "Grenade", "Rocket", "Huge" }, v = 2,
       hidden = function() return not F.items.explosive_punch.v end,
-      help = "How big the explosive melee blast is (from the next weapon you switch to)." },
+      help = "How big the explosive melee blast is." },
   })
 
   local god_on, god_off = car_switch("veh_god", VEH_INVULNERABLE)
@@ -280,10 +372,10 @@ function M.setup(features)
       help = "The top speed of the vehicle you drive, in mph (0 = the game's own). Above 100 the engine may not get there.",
       update = function(ctx, p, v, it)
         local veh = vehicle(p)
-        if veh then speed_cars[veh] = true; write_f32(veh + 0x9540, it.v * 0.44704) end
+        if veh then speed_cars[veh] = read_u32(veh + 0x44); write_f32(veh + 0x9540, it.v * 0.44704) end
       end,
       off = function()
-        for veh in pairs(speed_cars) do pcall(write_f32, veh + 0x9540, -1.0) end
+        for veh, h in pairs(speed_cars) do if same_vehicle(veh, h) then pcall(write_f32, veh + 0x9540, -1.0) end end
         speed_cars = {}
       end },
     { id = "acceleration", label = "Acceleration", kind = "value", needs = "none", default = 1.0, min = 1.0, max = 4.0, step = 0.25, fmt = fmtx,
@@ -325,9 +417,14 @@ function M.setup(features)
       help = "How hard everything falls (x1 = the game's own; the low gravity cheat is x0.25). You jump higher with less.",
       update = function(ctx, p, v, it)
         local g = read_u32(0x02527D94)
+        -- (another world object after a load: the old one's memory isn't ours any more)
+        if held.gravity and (g == 0 or not held.gravity[g + 0x14]) then held.gravity = nil end
         if g ~= 0 then hold("gravity", g + 0x14, "f32", -9.8 * it.v) end
       end,
-      off = function() release("gravity") end },
+      off = function()
+        local g = read_u32(0x02527D94)
+        if g ~= 0 and held.gravity and held.gravity[g + 0x14] then release("gravity") else held.gravity = nil end
+      end },
     { id = "game_speed", label = "Game speed", kind = "value", needs = "none", default = 1.0, min = 0.1, max = 2.0, step = 0.1, fmt = fmtx,
       help = "Slow motion (below x1) or fast forward, for the whole world.",
       update = function(ctx, p, v, it) hold("game_speed", 0x00E8438C, "f32", 1.0 / it.v) end,
@@ -380,8 +477,8 @@ function M.setup(features)
   local function resist_row(id, label, src, what)
     return { id = id, label = label, kind = "toggle",
       help = what .. " can't hurt you. Saving while it's on keeps it in that save until you switch it off.",
-      update = function(ctx, p) hold(id, p + 0x188C + 4 * src, "f32", 0.0) end,
-      off = function() release(id) end }
+      update = function(ctx, p) hold_live(id, p + 0x188C + 4 * src, 0.0) end,
+      off = function() release_live(id) end }
   end
   F.add_rows("Settings", nil, {
     resist_row("reward_bulletproof", "Bulletproof", 0, "Bullets"),
@@ -389,6 +486,22 @@ function M.setup(features)
     resist_row("reward_crashproof", "Crash-proof", 2, "Being hit by vehicles"),
     resist_row("reward_fireproof", "Fireproof", 3, "Fire"),
   })
+  -- Rocket ammo: a rocket's explosion where a bullet ended, at most eight a second. A bullet that hit nothing ends at
+  -- the gun's range (record + 0xE0): no blast there.
+  local last_blast, rocket = -1, S("rocket_ammo_blast", "rpg_launcher")
+  F.after_updates[#F.after_updates + 1] = function(p)
+    if not wml.shot_impacts then return end
+    local enabled = p ~= 0 and F.on("rocket_ammo") and not F.menu_open()
+    local at = wml.shot_impacts(enabled) or {}
+    if not enabled or #at < 3 or os.clock() - last_blast < 0.12 then return end
+    local rec = held_weapon(p)
+    if not rec then return end
+    local x, y, z = at[1], at[2], at[3]
+    local dx, dy, dz = x - read_f32(p + 0x14), y - read_f32(p + 0x18), z - read_f32(p + 0x1C)
+    local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if d ~= d or d > 150 or d > read_f32(rec + 0xE0) - 2 then return end
+    if blast(p, rocket, x, y, z) then last_blast = os.clock() end
+  end
   -- Fire ammo uses the same configured damage per second and burn update
   -- as native fire. 0x98E2A0 selects these tuning values; 0x54D451 names
   -- the single-player value Fire_Damage_Per_second. The ignition argument
@@ -397,11 +510,20 @@ function M.setup(features)
     local victim = read_u32(0x02149C64 + (handle & 0xFFF) * 16)
     if victim ~= 0 and read_u32(victim + 0x44) == handle then return victim end
   end
+  local last_punch = -1
   F.after_updates[#F.after_updates + 1] = function(p)
     if not wml.fire_hits then return end
-    local enabled = p ~= 0 and F.on("fire_ammo") and not F.menu_open()
-    for _, handle in ipairs(wml.fire_hits(enabled) or {}) do
+    local playing = p ~= 0 and not F.menu_open()
+    local enabled = playing and F.on("fire_ammo")
+    local rec = playing and F.on("explosive_punch") and held_weapon(p)
+    local punch = rec and is_melee(rec)
+    for _, handle in ipairs(wml.fire_hits(enabled or punch or false) or {}) do
       local victim = lookup(handle)
+      -- Explosive melee: one blast where the person stands, then a pause (the blast itself hurts people too).
+      if punch and victim and victim ~= p and read_u32(victim + 0x4C) == 1 and os.clock() - last_punch >= 0.5 then
+        if blast(p, PUNCH_BLAST[F.items.punch_blast.v][1], read_f32(victim + 0x14), read_f32(victim + 0x18) + 0.5,
+          read_f32(victim + 0x1C)) then last_punch = os.clock() end
+      end
       if enabled and victim and victim ~= p
         and read_u32(victim + 0x4C) == 1 and read_f32(victim + 0x1124) > 0
         and (read_u32(victim + 0xC0) & 0x400) == 0 then

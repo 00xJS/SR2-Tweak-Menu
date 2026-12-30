@@ -87,7 +87,8 @@ static void logf(const char *fmt, ...)
 }
 
 // ------------------------------------------------------------------ memory
-static int in_mailbox(uint32_t a, uint32_t n) { return a >= MAILBOX && a + n <= MAILBOX + MAILBOX_SIZE; }
+// (written so an address near 0xFFFFFFFF can't wrap round and pass: n is 1, 2 or 4)
+static int in_mailbox(uint32_t a, uint32_t n) { return a >= MAILBOX && a - MAILBOX <= MAILBOX_SIZE - n; }
 
 // Reads and writes outside the mailbox go to the game's memory; a bad
 // address becomes a Lua error instead of a crash.
@@ -226,20 +227,6 @@ static void register_out(void *state)
     } __except (EXCEPTION_EXECUTE_HANDLER) { logf("couldn't add tweak_out to the game's Lua"); }
 }
 
-// Every couple of seconds (and whenever a state is new): the game can
-// rebuild its states, losing our function.
-static void keep_registered(void)
-{
-    static void *last_game, *last_vint;
-    static int countdown;
-    void *g = *(void **)LUA_STATE_PTR, *v = *(void **)VINT_STATE_PTR;
-    if (--countdown > 0 && g == last_game && v == last_vint) return;
-    countdown = 120;
-    if (g) register_out(g);
-    if (v) register_out(v);
-    last_game = g; last_vint = v;
-}
-
 static int g_last_status;
 static DWORD g_exception;
 static int game_dostring(void *state, const char *code)
@@ -263,6 +250,33 @@ static int game_dostring(void *state, const char *code)
     g_last_status = status & 0xFF;
     return 1;
 }
+// Every couple of seconds (and whenever a state is new): the game can
+// rebuild its states, losing our function. It is asked for first and only put
+// in when it's gone: putting it in again each time could leave the globals
+// table with the same name in it many times, and a loop over that table (next)
+// then never ends.
+static int has_out(void *state)
+{
+    g_out_n = 0;
+    g_last_status = 0;
+    int r = game_dostring(state, "local f = rawget(_G, 'tweak_out') if f then f(true) end");
+    int has = g_out_n > 0;
+    g_out_n = 0;
+    return r < 0 || g_last_status ? -1 : has;   // (-1: can't tell)
+}
+static void keep_registered(void)
+{
+    static void *last_game, *last_vint;
+    static int countdown;
+    void *g = *(void **)LUA_STATE_PTR, *v = *(void **)VINT_STATE_PTR;
+    if (--countdown > 0 && g == last_game && v == last_vint) return;
+    countdown = 120;
+    int has;
+    if (g && ((has = has_out(g)) == 0 || (has < 0 && g != last_game))) register_out(g);
+    if (v && ((has = has_out(v)) == 0 || (has < 0 && v != last_vint))) register_out(v);
+    last_game = g; last_vint = v;
+}
+
 // Returns: true if it finished successfully (false: missing state or Lua error), then every value the
 // code passed to tweak_out.
 static int run_in(lua_State *s, uint32_t state_ptr)
@@ -1198,6 +1212,40 @@ static __declspec(naked) void damage_thunk(void)
     }
 }
 
+// Where the player's bullets end: the discharge has just stored this bullet's end point ([esp+148h]; [esp+0Ch] = shooter).
+static volatile LONG g_impact_watch, g_impact_lock;
+static float g_impacts[16][3];
+static unsigned g_impact_count;
+static uint32_t g_impact_resume = 0x009BEEDB;
+static int g_impact_hook;
+static void __cdecl queue_impact(uint32_t shooter, const float *at)
+{
+    if (!shooter || shooter != *(uint32_t *)0x021703D4) return;
+    if (InterlockedCompareExchange(&g_impact_lock, 1, 0)) return;
+    if (g_impact_count < ARRAYSIZE(g_impacts))
+        memcpy(g_impacts[g_impact_count++], at, sizeof g_impacts[0]);
+    InterlockedExchange(&g_impact_lock, 0);
+}
+
+static __declspec(naked) void impact_thunk(void)
+{
+    __asm {
+        cmp dword ptr [g_impact_watch], 0
+        je original
+        pushad
+        lea eax, [esp + 168h]     // 20h (pushad) + 148h
+        push eax
+        push dword ptr [esp + 30h]    // 4 + 20h + 0Ch
+        call queue_impact
+        add esp, 8
+        popad
+    original:
+        add dword ptr [edi], 1
+        add eax, 1
+        jmp dword ptr [g_impact_resume]
+    }
+}
+
 static int patch_entry(uint32_t address, const uint8_t expected[6], void *hook)
 {
     uint8_t *site = (uint8_t *)address;
@@ -1218,6 +1266,8 @@ static void hook_combat(void)
     static const uint8_t damage[] = { 0x81, 0xEC, 0x4C, 0x05, 0x00, 0x00 };
     g_discharge_hook = patch_entry(0x009BE6F0, discharge, discharge_thunk);
     g_damage_hook = patch_entry(0x009847A0, damage, damage_thunk);
+    static const uint8_t impact[] = { 0x83, 0x07, 0x01, 0x83, 0xC0, 0x01 };
+    g_impact_hook = patch_entry(0x009BEED5, impact, impact_thunk);
     static const uint8_t idle[] = { 0x81, 0xEC, 0x2C, 0x05, 0x00, 0x00 };
     g_idle_hook = patch_entry(0x0096FCA0, idle, idle_thunk);
     static const uint8_t pose[] = { 0x83, 0xEC, 0x48, 0x53, 0x8B, 0x5C, 0x24, 0x50 };
@@ -1238,8 +1288,9 @@ static void hook_combat(void)
             g_pose_hook = 1;
         } else if (trampoline) VirtualFree(trampoline, 0, MEM_RELEASE);
     }
-    logf("combat events: gun discharge %s, weapon damage %s",
-        g_discharge_hook ? "ready" : "unavailable", g_damage_hook ? "ready" : "unavailable");
+    logf("combat events: gun discharge %s, weapon damage %s, bullet impact %s",
+        g_discharge_hook ? "ready" : "unavailable", g_damage_hook ? "ready" : "unavailable",
+        g_impact_hook ? "ready" : "unavailable");
     logf("preview guards: idle suppression %s, customization rest pose %s",
         g_idle_hook ? "ready" : "unavailable", g_pose_hook ? "ready" : "unavailable");
 }
@@ -1257,6 +1308,26 @@ static int l_shots(lua_State *s)
     if (!g_discharge_hook) return 0;
     InterlockedExchange(&g_shot_watch, lua_toboolean(s, 1));
     lua_pushinteger(s, InterlockedExchange(&g_shots, 0));
+    return 1;
+}
+
+// shot_impacts(on): { x, y, z, x, y, z, ... } of the player's bullets since the last call; nil without the hook.
+static int l_shot_impacts(lua_State *s)
+{
+    if (!g_impact_hook) return 0;
+    int enabled = lua_toboolean(s, 1);
+    float at[ARRAYSIZE(g_impacts)][3];
+    InterlockedExchange(&g_impact_watch, enabled);
+    if (InterlockedCompareExchange(&g_impact_lock, 1, 0)) return 0;
+    unsigned count = enabled ? g_impact_count : 0;
+    memcpy(at, g_impacts, count * sizeof at[0]);
+    g_impact_count = 0;
+    InterlockedExchange(&g_impact_lock, 0);
+    lua_createtable(s, count * 3, 0);
+    for (unsigned i = 0; i < count * 3; ++i) {
+        lua_pushnumber(s, at[i / 3][i % 3]);
+        lua_rawseti(s, -2, i + 1);
+    }
     return 1;
 }
 
@@ -1299,7 +1370,7 @@ static void start_lua(void)
         { "buffer", l_buffer }, { "read_string", l_read_string }, { "patch", l_patch },
         { "pad", l_pad }, { "pad_filter", l_pad_filter }, { "pad_inject", l_pad_inject }, { "pad_debug", l_pad_debug }, { "sticks", l_sticks }, { "pad_source", l_pad_source }, { "set_fov", l_set_fov },
         { "f2u", l_f2u }, { "u2f", l_u2f },
-        { "gun_shots", l_shots }, { "fire_hits", l_fire_hits },
+        { "gun_shots", l_shots }, { "fire_hits", l_fire_hits }, { "shot_impacts", l_shot_impacts },
         { "preview_mode", l_preview_mode },
         { "menu_capture", l_menu_capture }, { "grab_remap", l_grab_remap },
         { "gang_dots", l_gang_dots },
@@ -1471,9 +1542,30 @@ static int patch_call(uint32_t site, void *to, uint32_t *prev)
 // Juiced Patch hooks both calls from its WinMain hook; ours go on top, so
 // we wait for it (up to 20 s). Without Juiced (the game's own DFEngine.dll,
 // which lacks Juiced's API export) we hook the game straight away.
+static void start_up_patches(void);
+// Whether both calls the menu hooks are where we expect them.
+static int game_code_ready(void)
+{
+    return *(volatile uint8_t *)FRAME_CALL_SITE == 0xE8 && *(volatile uint8_t *)DRAW_CALL_SITE == 0xE8;
+}
 static DWORD WINAPI installer(LPVOID unused)
 {
     (void)unused;
+    // The Steam executable is encrypted on disk and still is when Windows loads
+    // us: wait until Steam's stub has decrypted it. (GOG's, and the one Juiced
+    // Patch makes from Steam's, are plain from the start.)
+    if (!game_code_ready()) {
+        DWORD from = GetTickCount();
+        logf("the game's code isn't readable yet (Steam's encrypted executable?); waiting");
+        while (!game_code_ready() && GetTickCount() - from < 60000) Sleep(1);
+        if (!game_code_ready()) {
+            logf("this isn't the Saints Row 2 executable the menu knows; menu off (input passes through)");
+            return 0;
+        }
+        logf("game code readable after %lu ms", (unsigned long)(GetTickCount() - from));
+        Sleep(100);   // (the stub may still be working on the code after those calls)
+        start_up_patches();
+    }
     HMODULE engine = GetModuleHandleA("DFEngine.dll");
     if (!engine || !GetProcAddress(engine, "RegisterVintLuaHookString")) {
         logf("Juiced Patch isn't installed; hooking the game directly");
@@ -1708,12 +1800,9 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID unused)
     g_ov_line = ini_int("overlay_line", g_ov_line);
     g_ov_font = ini_int("overlay_font", g_ov_font);
 
-    // Only the Steam/GOG executable has these calls where we expect them.
-    if (*(uint8_t *)FRAME_CALL_SITE != 0xE8 || *(uint8_t *)DRAW_CALL_SITE != 0xE8) {
-        logf("this isn't the Saints Row 2 executable the menu knows; menu off (input passes through)");
-        return TRUE;
-    }
-    start_up_patches();
+    // Before the game's own start code runs, unless the code is still encrypted
+    // (then installer waits for it and does this).
+    if (game_code_ready()) start_up_patches();
     HANDLE t = CreateThread(NULL, 0, installer, NULL, 0, NULL);
     if (t) CloseHandle(t);
     return TRUE;

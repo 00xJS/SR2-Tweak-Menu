@@ -1,4 +1,4 @@
-# Testing SR Tweak Menu 0.6.0 in Saints Row 2
+# Testing SR Tweak Menu 0.6.2 in Saints Row 2
 
 Almost nothing in 0.4 to 0.6 has been played yet. Every row passes the
 offline test, which runs the menu against a fake game. This list is what only

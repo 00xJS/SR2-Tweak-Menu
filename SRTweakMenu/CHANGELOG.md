@@ -1,3 +1,41 @@
+# 0.6.2
+
+Fixed
+
+- **Rocket ammo** is back, made a new way: the game's own explosion where your bullet lands.
+- **Explosive melee** did nothing. Hits with a melee weapon now set off an explosion where the person stands. You stand close, so switch Explosion-proof on too.
+- **Infinite ammo** did nothing on its own. It now keeps your spare ammo full. **No reload** is what stops reloading, and the two no longer get in each other's way.
+- **Teleport to waypoint** and **Auto-teleport to waypoint** never moved you. They use the call now that the other places on the Teleport tab use.
+- The menu no longer opens on top of the map or the pause menu.
+- **Raining pedestrians**: many more people, all around you. The phone's cheat alone drops one every few seconds. The extra ones disappear after a while.
+- **Spawn person**, the crowds and bodyguards: people whose looks weren't loaded yet were there but couldn't be seen. Now they appear after a moment.
+- **Spawn bodyguard** crashed the game. It doesn't any more.
+- Teleport waits until the map or the pause menu has been closed for a moment. Teleporting straight out of them could leave the picture black.
+- The minimap is hidden while the menu is open.
+- After loading another save, tweaks that use the phone's cheats are put on again. Before, the row said on and the cheat was off.
+- No Clip ends when you load a save.
+- Gravity leaves the memory of the old world alone after a load.
+- Everybody... starts with what works in the street. The dances are last: they only play where the game has them loaded.
+
+# 0.6.1
+
+Fixed
+
+- The menu now starts on the game as Steam delivers it. Steam's `SR2_pc.exe` is encrypted until it runs, and the menu looked at it too early and switched itself off.
+- Opening the menu for the first time could freeze the game. The menu wrote a list of the interface's names to its log at that moment, and that never ended. The list is gone.
+- The menu puts its helper into the game's Lua once, not again every two seconds.
+- With no HUD style on, the menu gives the game's interface far less to do in every frame.
+- Saved Looks keeps your clothes, jewelry and tattoos. It saved none of them before.
+- The button row at the bottom shows BKSP, because BACKSPACE ran into the word after it.
+- `install.bat` keeps its window open until you press a key, so you can read what it says.
+- A damaged `saved_presets.lua` is kept as `saved_presets.lua.bad` instead of being overwritten, so looks, vehicle presets, favorites and the cash safe aren't lost.
+- A saved value outside a row's range no longer breaks the page it's on.
+- Switching **Bouncy cars** or **Less stiff cars** off no longer breaks the game after a drive. The menu wrote into the memory of cars that were gone, and the game froze or crashed seconds later. Vehicle god mode, Tank mode and Extra top speed had the same fault.
+- **Rocket ammo** is gone for now: it did nothing. It comes back when it works.
+- **Money gun** throws its bills a few steps ahead of you. Before, they flew out of sight.
+- **Gravity** changes how high you jump. Before, only the fall changed.
+- Teleport waits while you're dead, knocked down, in a wreck or in a cutscene.
+
 # 0.6.0
 
 New, built from reading the game's code. None of it has been played yet.
@@ -68,7 +106,7 @@ Fixed
 - Custom HUDs and weapon-wheel skins read the actual HUD document namespace. Juiced modern/classic and autohide policies use the actual native settings; selected skins no longer inherit the idle health-circle fade.
 - Customization T-pose preserves the native rig bind offsets and world transform instead of zeroing bone translations, which collapsed the character.
 - Fire Ammo uses the game's configured fire damage per second. Removed the guessed percentage-of-health drain and repeated manual screams; native burning owns damage and reactions.
-- Includes the charged-punch trigger diagnostics Claude built after 0.4.10. Charged punches are still under investigation, not claimed fixed.
+- Includes the charged-punch trigger diagnostics built after 0.4.10. Charged punches are still under investigation, not claimed fixed.
 - Offline checks do not establish in-game appearance or combat behavior.
 
 # 0.4.10

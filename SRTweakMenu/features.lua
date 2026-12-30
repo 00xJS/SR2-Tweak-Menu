@@ -63,7 +63,7 @@ end
 
 -- ---------------------------------------------------------------- helpers for the tabs
 F.fmt1 = function(v) return string.format("%.1f", v) end
-F.fmtint = function(v) return string.format("%d", v) end
+F.fmtint = function(v) return string.format("%d", math.floor(v + 0.5)) end   -- (%d raises on 87.5, which mod.ini can hold)
 F.fmtx = function(v) return string.format("x%.1f", v) end
 
 -- Phone cheats by name (data/cheats.lua: { index, "Name", "Category", "action", code = number }).
@@ -214,15 +214,19 @@ function F.menu_open() return menu_open end
 local pending_change = {}
 local SETTLE = 300   -- updates after a player appears (about 5 s)
 
-local last_player, player_since = 0, 0
+local last_player, last_actor, player_since = 0, 0, 0
 function F.update(ctx)
   F.tick = F.tick + 1
   local p = G.player()
-  if p ~= last_player then
-    -- A new game (or none): what we put on the old player is gone.
-    last_player = p
+  local actor = p ~= 0 and wml.read_u32(p + 0x44) or 0
+  if p ~= last_player or actor ~= last_actor then
+    -- A new game (or none): what we put on the old player is gone, and the
+    -- phone's cheats are the save's own. What's still on is put on again
+    -- below; what was switched off meanwhile gets its `off` in the next game.
+    last_player, last_actor = p, actor
     player_since = F.tick
-    for id in pairs(was_active) do was_active[id] = nil end
+    for id in pairs(was_active) do if active(F.items[id]) then was_active[id] = nil end end
+    for id in pairs(cheat_on) do if active(F.items[id]) then cheat_on[id] = nil end end
   end
   local v = G.vehicle_handle(p) or 0
   if p ~= 0 and F.enabled and F.tick - player_since >= SETTLE and next(pending_change) then
@@ -247,14 +251,14 @@ function F.update(ctx)
         safe(it, it.update, ctx, p, v, it)
       end
       was_active[it.id] = true
-    elseif not on and (was_active[it.id] or cheat_on[it.id]) then
+    elseif not on and p ~= 0 and (was_active[it.id] or cheat_on[it.id]) then
       -- Switched off (or back to default): put things back once.
       was_active[it.id] = nil
       if it.cheat and cheat_on[it.id] then
         cheat_on[it.id] = nil
-        if p ~= 0 then safe(it, F.cheat, it.cheat, false) end
+        safe(it, F.cheat, it.cheat, false)
       end
-      if it.off and p ~= 0 then safe(it, it.off, ctx, p, v, it) end
+      if it.off then safe(it, it.off, ctx, p, v, it) end
     end
   end
   for i, fn in ipairs(F.after_updates) do safe({ id = "after_update " .. i }, fn, p) end
@@ -415,7 +419,11 @@ function F.load_tweaks()
     if it and not it.nosave then
       local before = it.v
       if it.kind == "toggle" then it.v = v == "true"
-      elseif it.kind == "value" then it.v = tonumber(v) or it.v
+      elseif it.kind == "value" then
+        -- (held to the row's range, as Left/Right hold it: a value from another version or a hand edit could
+        -- otherwise be one the row's text or update can't take)
+        local n = tonumber(v)
+        if n then it.v = math.max(it.min or n, math.min(it.max or n, n)) end
       elseif it.kind == "choice" then local n = tonumber(v) if n and it.options[n] then it.v = n end end
       if it.change and it.v ~= before then pending_change[id] = true end
     end

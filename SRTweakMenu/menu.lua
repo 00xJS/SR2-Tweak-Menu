@@ -538,7 +538,8 @@ function M.input(ctx, tick)
     or (combo_press ~= 0 and (M.pad & combo_hold) == combo_hold
       and (M.pad & combo_press) ~= 0 and (pad_prev & combo_press) == 0)
   M.hold_toggle = false
-  if toggle and not M.locked then set_open(not M.open) end
+  -- (not over the pause menu: the game's own interface has the screen and the keys there)
+  if toggle and not M.locked and (M.open or not G.paused()) then set_open(not M.open) end
   if M.open and was_open and FAV.binding then
     -- Waiting for the key to give a row (H): nothing else moves meanwhile.
     M.navigating = true
@@ -972,7 +973,7 @@ function M.build_frame(ctx)
     if FAV.can_pin(current_item()) then button("Y") tip(FAV.pinned(current_item()) and "UNPIN" or "PIN") end
   else
     key("ENTER") tx = tx + 2 * K tip(page() and "ACCEPT" or "SELECT")
-    key("BACKSPACE") tx = tx + 2 * K tip(page() and "RETURN" or "CLOSE")
+    key("BKSP") tx = tx + 2 * K tip(page() and "RETURN" or "CLOSE")
     for _, pr in ipairs(page() and page().prompts or {}) do key(pr.key) tx = tx + 2 * K tip(prompt_label(pr)) end
     if FAV.can_pin(current_item()) then key("F") tx = tx + 2 * K tip(FAV.pinned(current_item()) and "UNPIN" or "PIN") end
   end

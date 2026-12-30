@@ -39,7 +39,7 @@ end
 -- down, Shift faster.
 local NOCLIP_KEYS = { [0x00C1370F] = "\xA1\x78\xE7\x34\x02", [0x00C13745] = "\xA1\x80\xE7\x34\x02",
                       [0x00C1375B] = "\xA1\x90\xE7\x34\x02", [0x00C13776] = "\xA1\x88\xE7\x34\x02" }
-local noclip_on = false
+local noclip_on, noclip_actor = false, 0
 local function body(p)
   local a = read_u32(p + 0x570); if a == 0 then return nil end
   local b = read_u32(a + 0x08); if b == 0 then return nil end
@@ -64,6 +64,15 @@ local function set_noclip(p, on)
   wml.call(0x009ACB10, p, 0)                                    -- stop ragdoll
   local b = on and 1 or 0
   wml.callx(0x00965B50, {}, p, b); wml.callx(0x009661E0, {}, p, b); wml.callx(0x00965F40, {}, p, b)
+  noclip_actor = read_u32(p + 0x44)
+end
+-- Another game loaded while flying: the code goes back as it was, the new player walks.
+local function noclip_new_game(p)
+  noclip_on = false
+  wml.patch(0x004FAA90, "\x55")
+  for at, bytes in pairs(NOCLIP_KEYS) do wml.patch(at, bytes) end
+  wml.patch(0x00DD04F4, string.pack("<f", 1.5))
+  wml.callx(0x00965B50, {}, p, 0); wml.callx(0x009661E0, {}, p, 0); wml.callx(0x00965F40, {}, p, 0)
 end
 local function noclip_frame(p)
   local rb = body(p); if not rb then return end
@@ -83,8 +92,14 @@ end
 function E.noclip_row()
   return { id = "noclip", label = "No Clip", kind = "toggle", nosave = true,
     help = "Fly through anything: W/S forward and back, A/D sideways, Space up, E down, Shift faster.",
-    update = function(ctx, p) set_noclip(p, true) noclip_frame(p) end,
-    off = function(ctx, p) set_noclip(p, false) end }
+    update = function(ctx, p, v, it)
+      if noclip_on and read_u32(p + 0x44) ~= noclip_actor then noclip_new_game(p) it.v = false return end
+      set_noclip(p, true) noclip_frame(p)
+    end,
+    off = function(ctx, p)
+      if noclip_on and read_u32(p + 0x44) ~= noclip_actor then noclip_new_game(p) return end
+      set_noclip(p, false)
+    end }
 end
 
 -- ---------------------------------------------------------------- vehicles
@@ -139,7 +154,7 @@ function E.cheat_vehicles()
 end
 
 -- ---------------------------------------------------------------- people
-local NPC = { CHAR = 0x004A5A90, CREATE = 0x009CFCE0, FOLLOW = 0x0098EC10, DELETE = 0x00960240 }
+local NPC = { CHAR = 0x004A5A90, CREATE = 0x009CFCE0, FOLLOW = 0x0098EC10, DELETE = 0x00960240, BODY = 0x009CED90 }
 local BODYGUARDS = require("bodyguards")
 
 -- Characters for spawning: every preset the game loads (data/characters_all.lua,
@@ -157,6 +172,7 @@ end
 
 -- Creates `name` (a character preset) two metres in front of the player;
 -- `follow`: as a follower (the game allows three).
+local create_person
 local function spawn_person(name, follow)
   local p = G.player(); if p == 0 or not G.playing(p) then return nil, "Load a game first" end
   if follow then
@@ -165,13 +181,15 @@ local function spawn_person(name, follow)
   end
   local ch = wml.callx(NPC.CHAR, { ecx = wml.buffer(2, name) })
   if ch == 0 then return nil, "The game doesn't know " .. name end
+  return create_person(p, ch, follow, read_f32(p + 0x14) + read_f32(p + 0x38) * 2, read_f32(p + 0x18),
+    read_f32(p + 0x1C) + read_f32(p + 0x40) * 2)
+end
+-- The same with the preset's record, at x, y, z.
+function create_person(p, ch, follow, x, y, z)
   local s = wml.buffer(3, string.rep("\0", 0x60))
   write_u32(s + 0x00, 7); write_u32(s + 0x04, 2); write_u32(s + 0x08, 2)
   write_u32(s + 0x0C, ch); write_u32(s + 0x10, read_u32(0x033D630C))
-  local fx, fz = read_f32(p + 0x38), read_f32(p + 0x40)
-  write_f32(s + 0x20, read_f32(p + 0x14) + fx * 2)
-  write_f32(s + 0x24, read_f32(p + 0x18))
-  write_f32(s + 0x28, read_f32(p + 0x1C) + fz * 2)
+  write_f32(s + 0x20, x); write_f32(s + 0x24, y); write_f32(s + 0x28, z)
   for i = 0, 8 do write_u32(s + 0x2C + i * 4, read_u32(p + 0x20 + i * 4)) end
   write_u32(s + 0x50, read_u16(p + 0x48))
   write_u8(s + 0x55, 1); write_u8(s + 0x57, 1)
@@ -185,6 +203,9 @@ local function spawn_person(name, follow)
     end
     return nil, why
   end
+  -- (asks the game to load this person's body, as its own stories do: without it somebody whose looks weren't loaded
+  -- already stood there unseen)
+  wml.callx(NPC.BODY, { esi = h, edi = 5 })
   return h, why
 end
 
@@ -355,17 +376,52 @@ function E.drop_row()
     end }
 end
 
+-- Raining pedestrians: the phone's cheat drops one person every few seconds.
+-- While the row is on, more fall around you: copies of people who are about
+-- (their looks are loaded), four a second, twenty at a time, each gone again
+-- after ten seconds.
+local RAIN = { EVERY = 0.25, MOST = 20, STAY = 10, UP = 14, NEAR = 6, FAR = 25 }
+local rain, rain_at = {}, 0
+local function rain_drop(p)
+  local presets = {}
+  for _, o in ipairs(humans()) do
+    local leader = read_u32(o + 0x2A4)   -- (nobody's homies: they may be story characters)
+    if read_u32(o + 0xD4) ~= 0 and (leader == 0 or leader == 0xFFFFFFFF) then presets[#presets + 1] = read_u32(o + 0xD4) end
+  end
+  if #presets == 0 then return end
+  local a, r = math.random() * 2 * math.pi, RAIN.NEAR + math.random() * (RAIN.FAR - RAIN.NEAR)
+  local h = create_person(p, presets[math.random(#presets)], false,
+    read_f32(p + 0x14) + math.cos(a) * r, read_f32(p + 0x18) + RAIN.UP, read_f32(p + 0x1C) + math.sin(a) * r)
+  if not h then return end
+  rain[#rain + 1] = { read_u32(h + 0x44), os.clock() }
+  wml.call(0x009AC180, h, 6000, 0, 0, 0, 0, 1, 0)
+end
+local function rain_frame(p)
+  local now = os.clock()
+  local on = p ~= 0 and F.on("raining_peds")
+  for i = #rain, 1, -1 do
+    if not on or now - rain[i][2] > RAIN.STAY then
+      if p ~= 0 then BODYGUARDS.remove_one(p, rain[i][1]) end
+      table.remove(rain, i)
+      if on then break end   -- (one a frame)
+    end
+  end
+  if not on or now - rain_at < RAIN.EVERY or #rain >= RAIN.MOST or G.in_cutscene() then return end
+  rain_at = now
+  rain_drop(p)
+end
+
 -- Everybody...: every person around takes one of the game's animation
 -- states (looked up by name; 0x006EF510 gives -1 for one SR2 hasn't got),
 -- set with the same call No Clip uses on you. "Back to normal" clears it.
 local EVERYBODY = {
-  { { "breakdancer stand" }, "Breakdance" },
-  { { "pole stand", "stage stand" }, "Strip dance" },
   { { "drunk stand" }, "Drunk" },
   { { "cower stand", "cower stand variant 1" }, "Cower" },
   { { "protest Stand" }, "Protest" },
   { { "streaking stand" }, "Streak" },
   { { "tour Stand" }, "Tourists" },
+  { { "breakdancer stand" }, "Breakdance (only where it's loaded)" },
+  { { "pole stand", "stage stand" }, "Strip dance (only where it's loaded)" },
   { false, "Back to normal" },
 }
 -- (each person plays the state's clip as a looping track of their own - the
@@ -483,6 +539,8 @@ end
 function E.attach(features)
   F = features
   F.after_updates[#F.after_updates + 1] = BODYGUARDS.update
+  F.after_updates[#F.after_updates + 1] = rain_frame
+  F.after_updates[#F.after_updates + 1] = function(p) G.pause_watch(p, F.tick) end
   F.after_updates[#F.after_updates + 1] = function(p) sync_vehicles(p) end
 end
 return E
