@@ -1351,6 +1351,28 @@ static int l_fire_hits(lua_State *s)
 }
 
 #include "gangdots_host.h"
+#include "snow_host.h"
+// snow(what [, texture, value]): "white" (value = weight 0-1) or "flakes"
+// (value = how many) change one loaded picture and give true, or nil and why
+// not; "back" puts one (or, without a texture, all) back and "sweep" lets go
+// of those the game has dropped: both give how many.
+static int l_snow(lua_State *s)
+{
+    const char *what = luaL_checkstring(s, 1), *volatile why = NULL;
+    IDirect3DTexture9 *t = lua_isnoneornil(s, 2) ? NULL : (IDirect3DTexture9 *)(uintptr_t)check_addr(s, 2);
+    double v = luaL_optnumber(s, 3, 1);
+    volatile int n = -1, op = !strcmp(what, "white") ? 1 : !strcmp(what, "flakes") ? 2 : !strcmp(what, "back") ? 3 : !strcmp(what, "sweep") ? 4 : 0;
+    if (!op) return luaL_error(s, "snow: white, flakes, back or sweep");
+    if (op < 3 && !t) return luaL_error(s, "snow: which texture?");
+    __try {
+        if (op == 1) why = snow_white(t, (float)(v < 0 ? 0 : v > 1 ? 1 : v));
+        else if (op == 2) why = snow_flakes(t, v < 1 ? 1 : v > 5000 ? 5000 : (int)v);
+        else n = op == 3 ? snow_back(t) : snow_sweep();
+    } __except (EXCEPTION_EXECUTE_HANDLER) { why = "not a picture"; n = 0; }
+    if (op > 2) { lua_pushinteger(s, n); return 1; }
+    if (why) { lua_pushnil(s); lua_pushstring(s, why); return 2; }
+    lua_pushboolean(s, 1); return 1;
+}
 #include "gait_host.h"
 
 static void start_lua(void)
@@ -1375,6 +1397,7 @@ static void start_lua(void)
         { "menu_capture", l_menu_capture }, { "grab_remap", l_grab_remap },
         { "gang_dots", l_gang_dots },
         { "sr1_gait", l_sr1_gait },
+        { "snow", l_snow },
         { NULL, NULL }
     };
     luaL_newlib(L, api);
