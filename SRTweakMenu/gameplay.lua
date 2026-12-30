@@ -144,6 +144,12 @@ local function shot_delay(p)
   local own = original("shot_delay", rec + 0xEE) or read_u16(rec + 0xEE)
   local want = F.on("fire") and math.min(own, math.max(30, own // 8)) or F.on("no_reload") and slow and math.min(own, BETWEEN)
   if want and want ~= own then hold("shot_delay", rec + 0xEE, "u16", want) else release("shot_delay") end
+  -- One shot per click (trigger, record + 0xCC, is 0): with Rapid fire it keeps firing while you hold the button, as
+  -- the game's own machine pistol does. Not the launchers.
+  if want and not slow and F.on("fire") and (original("shot_delay", rec + 0xCC) or read_u32(rec + 0xCC)) == 0 then
+    local auto = weapon_record("tec9")
+    if auto and read_u32(auto + 0xCC) ~= 0 then hold("shot_delay", rec + 0xCC, "u32", read_u32(auto + 0xCC)) end
+  end
   return slow
 end
 -- The movement he is in (animation object at human + 0x5E0, its number at + 0x164) is a shot: 0x546 in the game's table.
@@ -366,7 +372,7 @@ function M.setup(features)
       end },
     no_reload_row(),
     { id = "fire", label = "Rapid fire", kind = "toggle",
-      help = "The gun in your hand fires as fast as it can (everyone's of the same kind too).",
+      help = "The gun in your hand fires as fast as it can. Hold the button: pistols and shotguns keep firing too (and everyone's of the same kind).",
       update = function(ctx, p) shot_delay(p) end, off = function(ctx, p) shot_delay(p) end },
     gun_row("one_hit", "One-hit kill", "The gun in your hand kills people in one hit (everyone's of the same kind too).",
       function(rec) hold("one_hit", rec + 0x108, "f32", 100000); hold("one_hit", rec + 0x114, "f32", 100000) end),
@@ -480,7 +486,7 @@ function M.setup(features)
   end
   F.add_rows("World", nil, {
     { id = "kill_all", label = "Kill Everyone", kind = "action",
-      help = "Everyone around you dies.",
+      help = "Everyone around you dies. New people come along after a few seconds, as always.",
       run = function(ctx, p)
         kill_until = os.clock() + 2      -- (and whoever turns up in the next two seconds)
         return "Killed " .. (each_npc(function(h) set_hp(h, 0) end) + kill_rest(p))

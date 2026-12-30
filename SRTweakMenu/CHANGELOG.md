@@ -5,6 +5,8 @@ Fixed
 - **Bouncy cars** only softened the springs, so nothing bounced. Now every car on its wheels hops, yours too. Bounce strength sets how high.
 - **Paint vehicle** and **Secondary color** said no to some ordinary cars, such as the Zimos and the Bootlegger. They look for the car's own paint slots now.
 - **Nitrous in every vehicle** gave nothing. Now every vehicle you drive speeds up while you hold the game's nitrous button.
+- **No reload**: rocket launchers still loaded a new rocket after every shot. Now it's rocket after rocket. All 24 guns were tried in the game: none reloads and the clip stays as it is.
+- **Rapid fire** did nothing for pistols and shotguns, because they fire once per click. They keep firing now while you hold the button. Rocket launchers stay at one rocket per click.
 - **Kill Everyone** missed most of the people about.
 - **Less stiff cars** hardly did anything. Its damping can go down to none now.
 

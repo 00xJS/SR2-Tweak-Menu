@@ -36,7 +36,7 @@ local function wr(a, n, v)
 end
 -- (mod.ini and saved tweaks are written to a scratch copy, not the repo's)
 local scratch = (os.getenv("TEMP") or ".") .. "\\sr2_tweak_menu_test"
-os.execute('mkdir "' .. scratch .. '" 2>nul')
+os.execute('mkdir "' .. scratch .. '" 2>' .. (package.config:sub(1, 1) == "\\" and "nul" or "/dev/null"))
 do
   local src = io.open(root .. "/mod.ini", "rb"); local data = src:read("a"); src:close()
   local dst = io.open(scratch .. "\\mod.ini", "wb"); dst:write(data); dst:close()
@@ -534,6 +534,12 @@ if arg[1] == "--native" then
       wr(record + 0xEE, 2, 75) F.items.no_reload.v = true frame() assert(rd(record + 0xEE, 2) == 75)
       F.items.fire.v = true frame() assert(rd(record + 0xEE, 2) == 30)
       F.items.fire.v = false F.items.no_reload.v = false frame() assert(rd(record + 0xEE, 2) == 75)
+      names.tec9 = 0x13020000 wr(names.tec9 + 0xCC, 4, 3) wr(record + 0xCC, 4, 0)
+      F.items.fire.v = true frame() assert(rd(record + 0xCC, 4) == 3)
+      F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 75)
+      F.items.fire.v = true wr(record + 0xEE, 2, 2000) wr(weapon + 8, 4, bat) frame() wr(weapon + 8, 4, record) frame()
+      assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 250, "a launcher keeps one rocket per click")
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 2000)
       wml.callx = before
     end
     -- Soft landing and the resistances: another save's own value isn't replaced by the old one's
