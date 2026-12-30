@@ -129,6 +129,50 @@ local function weapon_record(name)
   local r = wml.call(0x00B716E0, wml.buffer(13, name))
   return r ~= 0 and r or nil
 end
+-- The time between two shots (record + 0xEE, ms) belongs to two rows. Rapid fire makes it as short as the gun can take.
+-- No reload shortens it only for the guns that load after every single shot (rocket launchers, or over a second): their
+-- loading is part of the shot's own movement, not a reload, so the record's flag doesn't stop it.
+local SLOW, BETWEEN = 1000, 600
+local delay_rec, slow
+local function shot_delay(p)
+  local rec = held_weapon(p)
+  if rec ~= delay_rec then
+    release("shot_delay"); delay_rec = rec
+    slow = rec and (read_u16(rec + 0xEE) > SLOW or rec == weapon_record("rpg_launcher") or rec == weapon_record("rpg_annihilator"))
+  end
+  if not rec then return end
+  local own = original("shot_delay", rec + 0xEE) or read_u16(rec + 0xEE)
+  local want = F.on("fire") and math.min(own, math.max(30, own // 8)) or F.on("no_reload") and slow and math.min(own, BETWEEN)
+  if want and want ~= own then hold("shot_delay", rec + 0xEE, "u16", want) else release("shot_delay") end
+  return slow
+end
+-- The movement he is in (animation object at human + 0x5E0, its number at + 0x164) is a shot: 0x546 in the game's table.
+local function in_a_shot(p)
+  local anim = read_u32(p + 0x5E0)
+  local n = anim ~= 0 and read_u32(anim + 0x164) or 0xFFFFFFFF
+  return n < 0x400 and read_u32(0x00E90E44 + n * 12) == 0x546
+end
+local function no_reload_row()
+  local row = gun_flag_row("no_reload", "No reload",
+    "The gun in your hand never needs reloading and uses up no ammo (and everyone's of the same kind). Rocket launchers fire again right away.", 0x40)
+  local flag_on, flag_off, cut_for = row.update, row.off, nil
+  row.update = function(ctx, p)
+    flag_on(ctx, p)
+    if not shot_delay(p) then return end
+    -- A third of a second after the shot (weapon + 0x38: when) the rest of its movement, the loading, is ended the way
+    -- the game ends a reload when you fire (0x009C5195: stop his movement within 0.2 s).
+    local w = read_u32(read_u32(p + 0x10CC) + 0xC4)
+    local shot = read_u32(w + 0x38)
+    local ago = read_u32(0x00E843AC) - shot
+    if shot ~= cut_for and ago >= 350 and ago < 3000 then
+      cut_for = shot
+      if in_a_shot(p) then wml.callx(0x009707C0, { ecx = p }, 1, wml.f2u(0.2), 0) end
+    end
+  end
+  row.off = function(ctx, p) flag_off(ctx, p); shot_delay(p); cut_for = nil end
+  return row
+end
+
 -- An explosion at x, y, z, of the kind the named weapon makes: put into the game's own list of waiting explosions, as
 -- its explosion_create does (0x00A46E61). The game sets it off in its next update: damage, flash and burn mark. What
 -- you see and hear (fireball, smoke, bang) is the explosion's effect (info + 0x48), started on its own, as
@@ -320,10 +364,10 @@ function M.setup(features)
       update = function()
         G.lua('local w = inv_item_get_equipped_item(LOCAL_PLAYER) if w and w ~= "" then inv_item_add_ammo(LOCAL_PLAYER, w, 9999) end')
       end },
-    gun_flag_row("no_reload", "No reload", "The gun in your hand never needs reloading and uses up no ammo (and everyone's of the same kind).",
-      0x40),
-    gun_row("fire", "Rapid fire", "The gun in your hand fires as fast as it can (everyone's of the same kind too).",
-      function(rec) hold("fire", rec + 0xEE, "u16", 30) end),
+    no_reload_row(),
+    { id = "fire", label = "Rapid fire", kind = "toggle",
+      help = "The gun in your hand fires as fast as it can (everyone's of the same kind too).",
+      update = function(ctx, p) shot_delay(p) end, off = function(ctx, p) shot_delay(p) end },
     gun_row("one_hit", "One-hit kill", "The gun in your hand kills people in one hit (everyone's of the same kind too).",
       function(rec) hold("one_hit", rec + 0x108, "f32", 100000); hold("one_hit", rec + 0x114, "f32", 100000) end),
     gun_row("harder_hits", "Heavy knockback", "Shots knock people down and throw them further.",

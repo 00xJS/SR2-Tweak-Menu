@@ -511,6 +511,31 @@ if arg[1] == "--native" then
     wr(record + 0x10, 4, 0x149) -- (another flag set meanwhile stays)
     F.items.no_reload.v = false frame()
     assert(rd(record + 0x10, 4) == 0x109)
+    -- No reload with a launcher: shorter wait, and the loading after the shot is ended once; Rapid fire shares the wait
+    do
+      local stops, before = 0, wml.callx
+      wml.callx = function(address, regs, ...)
+        if address == 0x009707C0 then local a, blend, c = ... assert(regs.ecx == p and a == 1 and wml.u2f(blend) > 0.19 and c == 0) stops = stops + 1 return 0 end
+        return before(address, regs, ...)
+      end
+      wr(record + 0xEE, 2, 2400) wr(0x00E843AC, 4, 50000) wr(weapon + 0x38, 4, 50000)
+      wr(p + 0x5E0, 4, 0x14400000) wr(0x14400000 + 0x164, 4, 165) wr(0x00E90E44 + 165 * 12, 4, 0x546)
+      wr(weapon + 8, 4, bat) frame() wr(weapon + 8, 4, record)
+      F.items.no_reload.v = true frame()
+      assert(rd(record + 0xEE, 2) == 600 and stops == 0)
+      wr(0x00E843AC, 4, 50360) frame() frame()
+      assert(stops == 1)
+      wr(0x00E843AC, 4, 51000) wr(weapon + 0x38, 4, 51000) wr(0x14400000 + 0x164, 4, 5) frame()
+      wr(0x00E843AC, 4, 51400) frame()
+      assert(stops == 1, "he isn't in a shot any more: left alone")
+      F.items.fire.v = true frame() assert(rd(record + 0xEE, 2) == 300)
+      F.items.no_reload.v = false frame() assert(rd(record + 0xEE, 2) == 300)
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 2400)
+      wr(record + 0xEE, 2, 75) F.items.no_reload.v = true frame() assert(rd(record + 0xEE, 2) == 75)
+      F.items.fire.v = true frame() assert(rd(record + 0xEE, 2) == 30)
+      F.items.fire.v = false F.items.no_reload.v = false frame() assert(rd(record + 0xEE, 2) == 75)
+      wml.callx = before
+    end
     -- Soft landing and the resistances: another save's own value isn't replaced by the old one's
     wml.write_f32(p + 0x18B4, 1.0) F.items.landing.v = true frame()
     assert(f32(p + 0x18B4) == 0)
