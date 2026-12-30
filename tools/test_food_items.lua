@@ -21,7 +21,10 @@ for _, r in ipairs(rows) do
   F.items[r.id] = r
   if r.kind == "list" then r.v = r.v or 1 end
 end
-assert(#rows == 2 and by_id.give_item and by_id.give_item_count)
+assert(#rows == 3 and by_id.items and by_id.give_item and by_id.give_item_count)
+local page = by_id.items.open(nil, 1)
+assert(#page.rows == 2 and page.rows[2].run() == "Given: 1 x PCP" and #sent == 1)
+sent = {}
 local list = by_id.give_item
 for i, e in ipairs(list.items) do if e[1] == "bong" then list.v = i end end
 by_id.give_item_count.v = 3

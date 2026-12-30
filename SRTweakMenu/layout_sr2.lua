@@ -34,6 +34,7 @@ local PLACE = {
   { tab = "Emotes", after = "actions", rows = { "all_actions" } },
   { tab = "Weapons", after = "switch_any", rows = { "loadout", "loadout_swap" } },
   { tab = "Weapons", after = "remove_weapon", rows = { "give_item", "give_item_count" } },
+  { tab = "Player", after = "settings_unlocks", rows = { "items" } },
   { tab = "Player", after = "money", rows = { "cash_safe" } },
   { page = "vehicles_toughness", after = "no_fling", rows = { "locked_cars" } },
   { new_page = "style_movement", tab = "Customize", label = "Movement",
