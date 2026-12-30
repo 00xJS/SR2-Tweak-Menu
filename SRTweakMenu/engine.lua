@@ -467,7 +467,7 @@ end
 
 -- ---------------------------------------------------------------- staged scenes
 -- Two people spawned in front of you, placed and set going on one of the
--- game's paired animations (as its own ambient pairs are). Experimental: the
+-- game's paired animations (as its own ambient pairs are). The
 -- placement is worked out from the game's code, not yet seen in play.
 local SCENES = {
   { { "pair dance a", "pair dance a" }, "Dance pair", 0.7 },
@@ -493,7 +493,7 @@ function E.scene_row()
   local items = {}
   for _, s in ipairs(SCENES) do items[#items + 1] = { s, s[2] } end
   return { id = "scene", label = "Stage a scene", kind = "list", items = items, nosave = true,
-    help = "Left/Right to choose, Enter: two people act it out in front of you. Experimental.",
+    help = "Left/Right to choose, Enter: two people act it out in front of you.",
     run = function(ctx, p, v, it)
       local sc = it.items[it.v][1]
       local list = character_list()

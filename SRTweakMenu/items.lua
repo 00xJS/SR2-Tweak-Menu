@@ -230,7 +230,7 @@ function I.setup(features)
 
   F.add_rows("Weapons", nil, {
     { id = "money_gun", label = "Money gun", kind = "toggle",
-      help = "Every shot throws a bill the way you aim; pick them up after. Experimental.",
+      help = "Every shot throws a bill the way you aim; pick them up after.",
       change = function()
         if F.items.money_gun.v and (not wml.gun_shots or wml.gun_shots(false) == nil) then
           F.items.money_gun.v = false

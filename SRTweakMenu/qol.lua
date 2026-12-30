@@ -429,7 +429,7 @@ function Q.setup(features)
       fmt = F.fmtx, v = S("field_of_view", 1.0),
       help = "Widens the normal camera, on foot and driving. Cutscenes keep the game's own." },
     { id = "first_person", label = "First-person view", kind = "toggle", v = S("first_person", false),
-      help = "See through your own eyes on foot: aim, shoot and look about as usual. Experimental. Set the field of view and depth below.",
+      help = "See through your own eyes on foot: aim, shoot and look about as usual. Set the field of view and depth below.",
       update = function(ctx, p, v)
         if v ~= 0 or G.in_cutscene() then first_person_off() return end
         first_person_frame(p, F.items.first_person_depth.v or -0.6)

@@ -23,8 +23,8 @@ function F.page() return {} end
 package.loaded.vehicle_customize = { page = function() end, presets_page = function() end }
 require("physics").setup(F)
 local A, B, C = 0x10000000, 0x11000000, 0x12000000
-for _, id in ipairs({ "bouncy_cars", "soft_spin" }) do
-  local first = id == "bouncy_cars" and 0x12004 or 0x13008
+for _, id in ipairs({ "soft_spin" }) do
+  local first = 0x13008
   car(1, A); car(2, B); car(3, C)
   local own = mem[A + first]
   rows[id].v = true
@@ -44,4 +44,23 @@ for _, id in ipairs({ "bouncy_cars", "soft_spin" }) do
   car(1, A); rows[id].update(); rows[id].off()
   assert(mem[A + first] == own, id .. " puts a living car back")
 end
+
+-- Bouncy cars: a car on its wheels hops, one in the air, on its roof or wrecked is left alone.
+local now = 100
+os.clock = function() return now end
+local D = 0x13000000
+car(3, D); mem[D + 0x30] = 1; mem[D + 0x8C28] = 1000
+local VY = D + 0x14000 + 0x1A4
+local row = rows.bouncy_cars
+local function frames(dt, fall)
+  local before = mem[VY]
+  for _ = 1, 5 do now = now + dt; if fall then mem[VY] = mem[VY] - 9.8 * dt end; row.update() end
+  return before
+end
+row.v, mem[VY] = true, 0; row.update()
+frames(0.05); assert(mem[VY] > 1, "a standing car is thrown up")
+mem[VY] = 3; frames(0.05, true); assert(mem[VY] < 1, "a falling car isn't pushed: " .. mem[VY])
+row.off(); mem[VY], mem[D + 0x30] = 0, -1; frames(0.05); assert(mem[VY] == 0, "not on its roof")
+row.off(); mem[D + 0x30], mem[D + 0x8C28] = 1, 0; frames(0.05); assert(mem[VY] == 0, "not a wreck")
+row.off(); writes = {}; assert(#writes == 0)
 print("car rows restore only cars that are still there")

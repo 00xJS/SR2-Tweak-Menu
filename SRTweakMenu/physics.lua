@@ -46,15 +46,41 @@ local function each_car(fn)
     end
   end
 end
--- The places a row changes in one car. Bouncy: the springs' damping, cut so the road throws cars up. Less stiff: spin
--- damping (normal, in collisions) and the chassis' angular damping.
+-- Bouncy cars: whenever a car stands on the ground it is thrown up again, as SR1's row does with its upward pull. The
+-- speed is written into the car's body (Havok's rigid body, instance + 0x18). In the air a car falls with gravity; one
+-- that doesn't is on its wheels. Nothing has to be put back: switched off, the cars land and drive on.
+local BODY_SPEED = 0x1A0   -- 3 floats, m/s
+local seen, live_cars, listed = {}, {}, -1
+local function bounce_frame(strength)
+  local now = os.clock()
+  if now - listed > 0.25 or now < listed then
+    listed, live_cars = now, {}
+    each_car(function(o) live_cars[#live_cars + 1] = { o, read_u32(o + 0x44) } end)
+    for h, c in pairs(seen) do if now - c.t > 2 then seen[h] = nil end end
+  end
+  local g = read_u32(0x02527D94)
+  local pull = g ~= 0 and math.abs(read_f32(g + 0x14)) or 9.8
+  local push = (0.5 + 0.1 * strength) * math.sqrt(math.max(0.1, math.min(2, pull / 9.8)))
+  for _, e in ipairs(live_cars) do
+    local o, h = e[1], e[2]
+    if read_u32(0x02149C64 + (h & 0xFFF) * 16) == o and read_u32(o + 0x44) == h then
+      local inst = read_u32(o + 0x53C)
+      local body = inst ~= 0 and read_u32(inst + 0x18) or 0
+      -- (not one that lies on its side or roof, nor a wreck)
+      if body ~= 0 and read_f32(o + 0x30) > 0.7 and read_u32(o + 0x8C28) > 0 and read_u32(o + 0x8C28) < 0x80000000 then
+        local vy, c = read_f32(body + BODY_SPEED + 4), seen[h]
+        if not c then seen[h] = { t = now, vy = vy }
+        elseif now - c.t >= 0.08 then
+          local a = (vy - c.vy) / (now - c.t)
+          c.t, c.vy = now, vy
+          if a > -0.4 * pull and vy < 1.5 then write_f32(body + BODY_SPEED + 4, push); c.vy = push end
+        end
+      end
+    end
+  end
+end
+-- The places a row changes in one car. Less stiff: spin damping (normal, in collisions) and the chassis' angular damping.
 local PLACES = {
-  bouncy_cars = function(inst, add)
-    local S = read_u32(inst + 0x34); if S == 0 then return end
-    local arr, n = read_u32(S + 0x14), read_u32(S + 0x18)
-    if arr == 0 or n > 16 then return end
-    for i = 0, n - 1 do add(arr + i * 12 + 4); add(arr + i * 12 + 8) end
-  end,
   soft_spin = function(inst, add)
     local D = read_u32(inst + 0x44)
     if D ~= 0 then add(D + 0x08); add(D + 0x0C) end
@@ -154,18 +180,16 @@ function P.setup(features)
 
   F.add_rows("Vehicles", nil, {
     { id = "bouncy_cars", label = "Bouncy cars", kind = "toggle", needs = "none", v = wml.setting("bouncy_cars", false),
-      help = "Every car on the road bounces along like it's on springs. Experimental.",
+      help = "Every car on the road hops along, yours too.",
       update = function()
-        if F.tick % 30 ~= 0 then return end
-        scale("bouncy_cars", 4 / (F.items.bounce_strength.v or 25))
+        bounce_frame(F.items.bounce_strength.v or 25)
       end,
-      off = function() restore("bouncy_cars") end },
+      off = function() seen, live_cars, listed = {}, {}, -1 end },
     { id = "bounce_strength", label = "Bounce strength", kind = "value", needs = "none", default = 25, min = 5, max = 60, step = 5,
       fmt = F.fmtint, oneshot = true, hidden = function() return not F.items.bouncy_cars.v end,
-      help = "How hard the road throws cars up (from the next time a car is reached: switch Bouncy cars off and on to redo them).",
-      change = function() restore("bouncy_cars") end },
+      help = "How high the cars hop." },
     { id = "soft_spin", label = "Less stiff cars", kind = "toggle", needs = "none", v = wml.setting("less_stiff_cars", false),
-      help = "Cars turn, slide and spin more freely: their spin damping is cut. Experimental.",
+      help = "Cars turn, slide and spin more freely: their spin damping is cut.",
       update = function()
         if F.tick % 30 ~= 0 then return end
         scale("soft_spin", F.items.spin_damping.v or 0.5)

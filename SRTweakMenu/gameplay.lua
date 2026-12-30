@@ -290,7 +290,7 @@ function M.setup(features)
       end,
       off = function() release("sprint_preset") end },
     { id = "run", label = "Run boost", kind = "toggle", v = S("run_boost", false),
-      help = "Run and sprint faster: set the speed below. Experimental: a very high speed can push you into walls.",
+      help = "Run and sprint faster: set the speed below. A very high speed can push you into walls.",
       update = function(ctx, p, v) run_boost(p, v) end,
       off = function() run_last = nil end },
     { id = "run_speed", label = "Run speed", kind = "value", default = 1.0, min = 1, max = 6, step = 0.25, fmt = fmtx, oneshot = true,
@@ -386,7 +386,7 @@ function M.setup(features)
       end,
       off = function() release("acceleration") end },
     { id = "car_grip", label = "Extra car grip", kind = "toggle", needs = "none",
-      help = "Keeps vehicles planted at high speed: more tyre grip. Experimental: from vehicles spawned after you switch it on.",
+      help = "Keeps vehicles planted at high speed: more tyre grip. From vehicles spawned after you switch it on.",
       update = function()
         if held.car_grip then return end
         each_vehicle_info(function(info)
@@ -401,7 +401,7 @@ function M.setup(features)
       end,
       off = function() release("car_grip") end },
     { id = "nitro_all", label = "Nitrous in every vehicle", kind = "toggle", needs = "none",
-      help = "Every vehicle model can use nitrous. Experimental: from vehicles spawned after you switch it on.",
+      help = "Every vehicle model can use nitrous. From vehicles spawned after you switch it on.",
       update = function()
         if held.nitro_all then return end
         each_vehicle_info(function(info) hold("nitro_all", info + 0x5B0, "u8", read_u8(info + 0x5B0) | 0x02) end)

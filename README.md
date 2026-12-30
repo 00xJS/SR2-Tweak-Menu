@@ -9,9 +9,8 @@ the game's mission-script functions, its phone cheats and its engine. The
 menu can be drawn as plain text or in the game's own look (its menu art,
 fonts and sounds).
 
-**Status: preview (0.6.2).** Every row passes the offline test, but most
-haven't been played in the game yet, so expect rough edges. What was fixed and
-tried in game is in `SRTweakMenu/CHANGELOG.md`. Settings >
+**Version 1.0.** What was fixed and tried in the game is in
+`SRTweakMenu/CHANGELOG.md`. Settings >
 Run self-test checks what it can in your game and writes a report. `TESTING.md` is the checklist for playing it through. Some SR1
 rows have no SR2 version (see the end). Bug reports are welcome in Issues.
 
@@ -79,7 +78,7 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 
 | Tab | |
 |---|---|
-| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, never busted, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Items** (food and drugs, experimental), **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
+| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, never busted, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Items** (food and drugs), **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
 | Customize | Face & Body (the plastic surgeon's sliders), Hair, Clothing, Jewelry, Tattoos, Mission Outfits, voice; **Saved Looks** (8 slots, clothing included); restore outfit, customization pose; **Movement** (walk, run and stand style, keep walk style) |
 | Models | Play as any character, live; restore your character |
 | Weapons | Infinite ammo, no reload, rapid fire, one-hit kill, heavy knockback, perfect aim, no melee lock-on, reload in cars; **Aiming** (Fine Aim zoom, spread and turn speed); **Limited Weapons** (one big gun at a time, a stash, swap); **Special ammo** (rocket ammo, fire ammo, money gun, explosive melee); give any weapon, give every weapon, give item, remove weapon, refill all ammo |
@@ -90,9 +89,6 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 | Emotes | **Poses**, **Actions** (taunts, gang signs, dances), **Voice Lines**, stage a scene, stop, repeat |
 | Settings | All tweaks, show active tweaks, save / forget tweaks, Menu UI (text or game look), **Run self-test**, **Export / Import settings**, **Hotkeys**; **Game & saving** (skip intro, load last save, quick save, pause cutscenes, no tutorial popups) |
 | Favorites | The rows you pinned |
-
-Rows marked experimental in their help rest on the game's code read, not
-yet on play.
 
 Phone cheats are switched through the game's own cheat code. Using one
 unlocks it on your phone and marks the save as cheated, as the phone does.

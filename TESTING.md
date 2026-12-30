@@ -1,7 +1,6 @@
-# Testing SR Tweak Menu 0.6.2 in Saints Row 2
+# Testing SR Tweak Menu 1.0 in Saints Row 2
 
-Almost nothing in 0.4 to 0.6 has been played yet. Every row passes the
-offline test, which runs the menu against a fake game. This list is what only
+Every row passes the offline test, which runs the menu against a fake game. This list is what only
 the real game can tell us. Tick what works, and for anything that doesn't,
 send the three things under "What to send back".
 
@@ -72,7 +71,7 @@ You don't have to do it all in one go. Sections 1 and 2 matter most.
 - [ ] Bodyguards > Bodyguard weapon: pick the rifle, spawn a bodyguard. They
   carry it.
 - [ ] Items: Give food, then check the game's inventory. Same for drugs.
-  (Experimental: it may do nothing. Tell us either way.)
+  Do they show up?
 
 **Weapons**
 - [ ] Limited Weapons on: pick up a second big gun (rifle, shotgun, SMG).

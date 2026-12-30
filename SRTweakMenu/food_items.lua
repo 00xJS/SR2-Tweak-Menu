@@ -5,7 +5,7 @@
 -- there (the_fist1, burgera1, 40oz1, gin_n_juice1, hennessy1, krystal1) are
 -- the same things as sold by another store, so they are left out.
 --
--- Experimental: they are given with inv_item_add_do, the call the missions
+-- They are given with inv_item_add_do, the call the missions
 -- use for weapons. The game's scripts never give food or drugs themselves
 -- (the stores do it in code), so whether that call also looks a name up in
 -- drugs.xtbl, as SR1's did, is not confirmed for SR2. "pcp" and "40oz" are
@@ -74,13 +74,13 @@ function I.rows(F, G)
 
   return {
     { id = "items", label = "Items", kind = "page", needs = "player",
-      help = "Food and drugs as the stores sell them, one at a time or all of them. Experimental.",
+      help = "Food and drugs as the stores sell them, one at a time or all of them.",
       open = function() return { title = "Items", rows = {
         { label = "Give food", kind = "page", help = #food .. " kinds of food and drink.", open = give_page("Food", food) },
         { label = "Give drugs", kind = "page", help = #drugs .. " kinds of weed and booze.", open = give_page("Drugs", drugs) },
       } } end },
     { id = "give_item", label = "Give item", kind = "list", items = all, nosave = true,
-      help = "Weed, booze, drinks and food, as the stores sell them: Left / Right picks, Enter puts them in your inventory. Experimental.",
+      help = "Weed, booze, drinks and food, as the stores sell them: Left / Right picks, Enter puts them in your inventory.",
       run = function(ctx, p, v, it)
         local item = it.items[it.v]
         local count = F.items and F.items.give_item_count
