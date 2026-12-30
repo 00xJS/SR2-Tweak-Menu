@@ -15,7 +15,10 @@
 #define COBJMACROS
 #endif
 #include <d3d9.h>
-#include <math.h>
+/* (not math.h: its logf clashes with host.c's own) */
+double __cdecl pow(double, double);
+double __cdecl floor(double);
+double __cdecl sqrt(double);
 
 typedef struct snow_pic {
     IDirect3DTexture9 *tex;
