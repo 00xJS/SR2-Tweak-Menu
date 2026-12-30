@@ -4,6 +4,15 @@ Fixed
 
 - **Bouncy cars** only softened the springs, so nothing bounced. Now every car on its wheels hops, yours too. Bounce strength sets how high.
 - **Paint vehicle** and **Secondary color** said no to some ordinary cars, such as the Zimos and the Bootlegger. They look for the car's own paint slots now.
+- **Nitrous in every vehicle** gave nothing. Now every vehicle you drive speeds up while you hold the game's nitrous button.
+- **Kill Everyone** missed most of the people about.
+- **Less stiff cars** hardly did anything. Its damping can go down to none now.
+
+Removed, because they did nothing in the game
+
+- **Items** (food, drinks and drugs): the game only takes the few that are left in Give item. The stores hand out the rest themselves.
+- **Draw Distance**: the game already draws as far as it has anything to draw.
+- **No screen blur**: the blur it switched off is never on.
 
 # 0.6.2
 

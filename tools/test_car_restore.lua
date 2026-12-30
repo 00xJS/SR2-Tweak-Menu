@@ -58,7 +58,10 @@ local function frames(dt, fall)
   return before
 end
 row.v, mem[VY] = true, 0; row.update()
+local woken
+wml.callx = function(a, r) if a == 0x00D58FF0 then woken = r.esi end return 0 end
 frames(0.05); assert(mem[VY] > 1, "a standing car is thrown up")
+assert(woken == D + 0x14000, "a sleeping car is woken first")
 mem[VY] = 3; frames(0.05, true); assert(mem[VY] < 1, "a falling car isn't pushed: " .. mem[VY])
 row.off(); mem[VY], mem[D + 0x30] = 0, -1; frames(0.05); assert(mem[VY] == 0, "not on its roof")
 row.off(); mem[D + 0x30], mem[D + 0x8C28] = 1, 0; frames(0.05); assert(mem[VY] == 0, "not a wreck")

@@ -81,6 +81,18 @@ local function each_npc(fn)
   return done
 end
 
+-- People the list leaves out (it isn't all of them): every living person in the game's table of objects.
+local function kill_rest(p)
+  local done = 0
+  for i = 0, 0xFFF do
+    local o = read_u32(0x02149C64 + i * 16)
+    if o ~= 0 and o ~= p and (read_u32(o + 0x44) & 0xFFF) == i and read_u32(o + 0x4C) == 1 and read_f32(o + 0x1124) > 0 then
+      set_hp(o, 0); done = done + 1
+    end
+  end
+  return done
+end
+
 -- ---------------------------------------------------------------- the gun in your hand
 -- The weapon record of what you hold (shared with everyone using that gun).
 local function held_weapon(p)
@@ -348,6 +360,7 @@ function M.setup(features)
   local god_on, god_off = car_switch("veh_god", VEH_INVULNERABLE)
   local tank_on, tank_off = car_switch("tank", VEH_HEAVY)
   local speed_cars = {}
+  local BUTTON_DOWN, nitro_on = 0x004FF640, false   -- ecx = control (0x1F: nitrous) -> al
   F.add_rows("Vehicles", nil, {
     { id = "veh_god", label = "Vehicle god mode", kind = "toggle", needs = "vehicle", every = 10,
       help = "The vehicle you're in can't be damaged, and stays repaired.",
@@ -400,19 +413,27 @@ function M.setup(features)
         end)
       end,
       off = function() release("car_grip") end },
+    -- (the model's flag alone gives nothing: the script's own switch on the car does, while the nitrous button is held)
     { id = "nitro_all", label = "Nitrous in every vehicle", kind = "toggle", needs = "none",
-      help = "Every vehicle model can use nitrous. From vehicles spawned after you switch it on.",
-      update = function()
-        if held.nitro_all then return end
-        each_vehicle_info(function(info) hold("nitro_all", info + 0x5B0, "u8", read_u8(info + 0x5B0) | 0x02) end)
+      help = "Every vehicle you drive has nitrous: hold the game's nitrous button.",
+      update = function(ctx, p)
+        if not held.nitro_all then
+          each_vehicle_info(function(info) hold("nitro_all", info + 0x5B0, "u8", read_u8(info + 0x5B0) | 0x02) end)
+        end
+        local veh = vehicle(p)
+        local down = veh ~= nil and (wml.callx(BUTTON_DOWN, { ecx = 0x1F }) & 0xFF) ~= 0
+        if down ~= nitro_on then nitro_on = down; if veh then G.vehicle_lua("vehicle_set_nitro_state(v, %s)", down) end end
       end,
-      off = function() release("nitro_all") end },
+      off = function()
+        if nitro_on then G.vehicle_lua("vehicle_set_nitro_state(v, false)"); nitro_on = false end
+        release("nitro_all")
+      end },
   })
 
   F.add_rows("World", nil, {
     { id = "kill_all", label = "Kill Everyone", kind = "action",
       help = "Everyone around you dies.",
-      run = function() local n = each_npc(function(h) set_hp(h, 0) end) return "Killed " .. n end },
+      run = function(ctx, p) return "Killed " .. (each_npc(function(h) set_hp(h, 0) end) + kill_rest(p)) end },
     { id = "gravity", label = "Gravity", kind = "value", needs = "none", default = 1.0, min = 0.1, max = 2.0, step = 0.1, fmt = fmtx,
       help = "How hard everything falls (x1 = the game's own; the low gravity cheat is x0.25). You jump higher with less.",
       update = function(ctx, p, v, it)
@@ -474,15 +495,15 @@ function M.setup(features)
   -- The rewards' damage resistances (bullet, explosion, vehicle, fire): the
   -- incoming damage multiplier, 0 = none. They're saved with your game, so a
   -- save made while one is on keeps it until you switch it off again.
-  local function resist_row(id, label, src, what)
+  local function resist_row(id, label, src, what, more)
     return { id = id, label = label, kind = "toggle",
-      help = what .. " can't hurt you. Saving while it's on keeps it in that save until you switch it off.",
+      help = what .. " can't hurt you." .. (more or "") .. " Saving while it's on keeps it in that save until you switch it off.",
       update = function(ctx, p) hold_live(id, p + 0x188C + 4 * src, 0.0) end,
       off = function() release_live(id) end }
   end
   F.add_rows("Settings", nil, {
     resist_row("reward_bulletproof", "Bulletproof", 0, "Bullets"),
-    resist_row("reward_blastproof", "Explosion-proof", 1, "Explosions"),
+    resist_row("reward_blastproof", "Explosion-proof", 1, "Explosions", " Being thrown over still hurts: No ragdoll stops that."),
     resist_row("reward_crashproof", "Crash-proof", 2, "Being hit by vehicles"),
     resist_row("reward_fireproof", "Fireproof", 3, "Fire"),
   })

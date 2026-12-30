@@ -50,6 +50,9 @@ end
 -- speed is written into the car's body (Havok's rigid body, instance + 0x18). In the air a car falls with gravity; one
 -- that doesn't is on its wheels. Nothing has to be put back: switched off, the cars land and drive on.
 local BODY_SPEED = 0x1A0   -- 3 floats, m/s
+-- A car that stands still for a while is put to sleep: it keeps a speed that's written, but doesn't move. The game wakes
+-- a body with this before it gives one a push (0x006FCA3A: the body is in esi).
+local BODY_WAKE = 0x00D58FF0
 local seen, live_cars, listed = {}, {}, -1
 local function bounce_frame(strength)
   local now = os.clock()
@@ -76,7 +79,10 @@ local function bounce_frame(strength)
         elseif now - c.t >= 0.08 then
           local a = (vy - c.vy) / (now - c.t)
           c.t, c.vy = now, vy
-          if a > -0.4 * pull and vy < 1.5 then write_f32(body + BODY_SPEED + 4, push); c.vy, c.up = push, now + 0.12 end
+          if a > -0.4 * pull and vy < 1.5 then
+            wml.callx(BODY_WAKE, { esi = body, ecx = body })
+            write_f32(body + BODY_SPEED + 4, push); c.vy, c.up = push, now + 0.12
+          end
         end
       end
     end

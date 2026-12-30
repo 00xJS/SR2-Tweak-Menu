@@ -65,7 +65,7 @@ local TABS = {
     page("world_districts", "Districts", "Who owns each part of Stilwater, and the whole map explored.",
       { "district", "district_owner", "district_apply", "explore_map" }) } },
   { "Visual", {
-    "hide_hud", "map_arrow", "letterbox", "filter", "render_mode", "draw_distance", "saturation",
+    "hide_hud", "map_arrow", "letterbox", "filter", "render_mode", "saturation",
     page("visual_camera", "Camera", "Field of view and camera turn speed.", { "fov", "camera_turn" }),
     page("visual_free_camera", "Free camera", "Fly the camera or leave it on a shot, and freeze the world.",
       { "camera_shortcut", "camera_hide_ui", "free_cam", "cam_mode", "freeze_world" }),

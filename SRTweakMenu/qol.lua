@@ -466,10 +466,6 @@ function Q.setup(features)
       help = "The camera doesn't shake while you sprint.",
       update = function() hold_u32(0x00E997FC, true, 0) end,
       off = function() hold_u32(0x00E997FC, false) end },
-    { id = "no_screen_blur", label = "No screen blur", kind = "toggle", needs = "none", v = S("no_screen_blur", false),
-      help = "Turns off the game's soft blur over the whole picture.",
-      update = function() hold_u8(0x02527297, true, 0) end,
-      off = function() hold_u8(0x02527297, false) end },
     patch_row("no_vignette", "No vignette", "No dark corners on the screen (from the next time the game sets them up).",
       VIGNETTE, S("no_vignette", false)),
   })

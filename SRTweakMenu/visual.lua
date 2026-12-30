@@ -119,10 +119,6 @@ local POSES = { { false, "Off" }, { "Cust Stand", "Stand" }, { "Cust Hair", "Hai
 local POSE_NAMES = {}
 for i, p in ipairs(POSES) do POSE_NAMES[i] = p[2] end
 
--- ---------------------------------------------------------------- draw distance
-local DRAW_STEPS = { { "Game's own", 1.0 }, { "Far", 1.5 }, { "Farther", 2.0 }, { "Very far", 3.0 }, { "Furthest", 4.0 } }
-local draw_base
-
 -- ---------------------------------------------------------------- rows
 function V.setup(features)
   F = features
@@ -135,23 +131,6 @@ function V.setup(features)
     { id = "render_mode", label = "Render mode", kind = "choice", needs = "none", options = { "Normal", "Low detail" }, v = 1,
       help = "Low detail: the game's own debug low-detail rendering and a short draw distance (faster, uglier).",
       change = function(ctx, p, v, it) V.render_mode(it.v) end },
-    -- SR1's Draw Distance, on SR2's draw distance (f32 0x00E98988, the
-    -- value the low-detail render mode shortens): the game's own times a step.
-    { id = "draw_distance", label = "Draw Distance", kind = "value", needs = "none", default = 1, min = 1, max = #DRAW_STEPS, step = 1,
-      fmt = function(n) local step = DRAW_STEPS[n] return step and step[1] or "?" end,
-      help = "How far away buildings, props and scenery still show before they fade out. Default is the game's own.",
-      update = function()
-        if F.items.render_mode and F.items.render_mode.v == 2 then return end   -- (low detail sets its own)
-        local base = draw_base or read_f32(0x00E98988)
-        draw_base = base
-        write_f32(0x00E98988, base * DRAW_STEPS[F.items.draw_distance.v][2])
-      end,
-      off = function()
-        -- (under Low detail the base comes back when Render mode goes back to Normal)
-        local low = F.items.render_mode and F.items.render_mode.v == 2
-        if draw_base and not low then write_f32(0x00E98988, draw_base) end
-        draw_base = nil
-      end },
     { id = "letterbox", label = "Letterbox", kind = "toggle", needs = "player",
       help = "Cutscene black bars in play. Not with No cutscene black bars.",
       change = function(ctx, p, v, it) wml.callx(it.v and 0x0075A4F0 or 0x0075A540, {}, 0) end,
@@ -204,7 +183,7 @@ end
 local saved_draw
 function V.render_mode(n)
   if n == 2 then
-    saved_draw = saved_draw or draw_base or read_f32(0x00E98988)   -- (the game's own, not Draw Distance's)
+    saved_draw = saved_draw or read_f32(0x00E98988)
     write_u8(0x025273B4, 1); write_f32(0x00E98988, 400.0)
   else
     write_u8(0x025273B4, 0)

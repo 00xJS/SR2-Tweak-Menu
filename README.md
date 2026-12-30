@@ -78,7 +78,7 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 
 | Tab | |
 |---|---|
-| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, never busted, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Items** (food and drugs), **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
+| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, never busted, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
 | Customize | Face & Body (the plastic surgeon's sliders), Hair, Clothing, Jewelry, Tattoos, Mission Outfits, voice; **Saved Looks** (8 slots, clothing included); restore outfit, customization pose; **Movement** (walk, run and stand style, keep walk style) |
 | Models | Play as any character, live; restore your character |
 | Weapons | Infinite ammo, no reload, rapid fire, one-hit kill, heavy knockback, perfect aim, no melee lock-on, reload in cars; **Aiming** (Fine Aim zoom, spread and turn speed); **Limited Weapons** (one big gun at a time, a stash, swap); **Special ammo** (rocket ammo, fire ammo, money gun, explosive melee); give any weapon, give every weapon, give item, remove weapon, refill all ammo |
@@ -191,6 +191,8 @@ Juiced Patch's sources were used as a map. No Juiced code is used.
   safe screen or break-ins; a locked car is only the one you're in).
 - **Parked:** the SR1 walk and prone kick import (it overflowed the game's
   animation table), and player-only voice pitch.
+- The Items pages (food, drinks, drugs): the stores hand these out themselves. Give item has the few the game takes.
+- Draw Distance: the game already draws as far as it has anything to draw.
 
 ## Credits
 

@@ -284,15 +284,9 @@ if arg[1] == "--fixes" then
 
   local DD, base = 0x00E98988, 1000.0
   wml.write_f32(DD, base)
-  local dd, rm = F.items.draw_distance, F.items.render_mode
-  dd.v = dd.max
-  frame()
-  assert(wml.read_f32(DD) > base)
+  local rm = F.items.render_mode
   rm.v = 2 rm.change(nil, 0x10000000, 0, rm)
   assert(wml.read_f32(DD) == 400)
-  dd.v = dd.default
-  frame()
-  assert(wml.read_f32(DD) == 400, "Draw Distance's off left Low detail's distance alone")
   rm.v = 1 rm.change(nil, 0x10000000, 0, rm)
   assert(wml.read_f32(DD) == base, "Render mode Normal put the game's own distance back: " .. wml.read_f32(DD))
 
@@ -305,7 +299,7 @@ if arg[1] == "--fixes" then
   assert(last_call("set_time_of_day_scale("):find("(0.0000)", 1, true), "Freeze off keeps the Sky's held clock")
   sky.v = 1 sky.change(nil, 0x10000000, 0, sky)
   assert(last_call("set_time_of_day_scale("):find("(1.0000)", 1, true))
-  print("Saved tweaks applied after a load, draw distance and sky/freeze passed")
+  print("Saved tweaks applied after a load, render mode and sky/freeze passed")
   return
 end
 if arg[1] == "--customize" then
