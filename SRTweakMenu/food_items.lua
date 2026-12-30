@@ -6,7 +6,7 @@
 
 local I = {}
 
-local ITEMS = { { "bong", "Bong" }, { "pcp", "PCP" }, { "the_fist", "The Fist" } }
+local ITEMS = { { "bong", "Bong" }, { "pcp", "PCP" } }
 
 function I.rows(F, G)
   return {

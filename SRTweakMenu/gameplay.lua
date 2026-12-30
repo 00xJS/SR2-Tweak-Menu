@@ -430,10 +430,17 @@ function M.setup(features)
       end },
   })
 
+  local kill_until = 0
+  F.after_updates[#F.after_updates + 1] = function(p)
+    if p ~= 0 and os.clock() < kill_until and F.tick % 10 == 0 then kill_rest(p) end
+  end
   F.add_rows("World", nil, {
     { id = "kill_all", label = "Kill Everyone", kind = "action",
       help = "Everyone around you dies.",
-      run = function(ctx, p) return "Killed " .. (each_npc(function(h) set_hp(h, 0) end) + kill_rest(p)) end },
+      run = function(ctx, p)
+        kill_until = os.clock() + 2      -- (and whoever turns up in the next two seconds)
+        return "Killed " .. (each_npc(function(h) set_hp(h, 0) end) + kill_rest(p))
+      end },
     { id = "gravity", label = "Gravity", kind = "value", needs = "none", default = 1.0, min = 0.1, max = 2.0, step = 0.1, fmt = fmtx,
       help = "How hard everything falls (x1 = the game's own; the low gravity cheat is x0.25). You jump higher with less.",
       update = function(ctx, p, v, it)

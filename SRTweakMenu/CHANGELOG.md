@@ -12,6 +12,8 @@ Removed, because they did nothing in the game
 
 - **Items** (food, drinks and drugs): the game only takes the few that are left in Give item. The stores hand out the rest themselves.
 - **Draw Distance**: the game already draws as far as it has anything to draw.
+- **Crowd density**: the game takes the number, but the streets stay as they are. Clear streets and Traffic density work.
+- **No 100 mph limit**: it lifted nothing. Extra top speed does.
 - **No screen blur**: the blur it switched off is never on.
 
 # 0.6.2
