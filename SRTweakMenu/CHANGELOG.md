@@ -10,6 +10,7 @@ Fixed
 - **Raining pedestrians**: many more people, all around you. The phone's cheat alone drops one every few seconds. The extra ones disappear after a while.
 - **Spawn person**, the crowds and bodyguards: people whose looks weren't loaded yet were there but couldn't be seen. Now they appear after a moment.
 - **Spawn bodyguard** crashed the game. It doesn't any more.
+- **HUD Style** and HUD Settings are gone from the Visual tab for now. They made the health ring disappear until the next start. They come back when they work.
 - Teleport waits until the map or the pause menu has been closed for a moment. Teleporting straight out of them could leave the picture black.
 - The minimap is hidden while the menu is open.
 - After loading another save, tweaks that use the phone's cheats are put on again. Before, the row said on and the cheat was off.
