@@ -69,11 +69,14 @@ local function bounce_frame(strength)
       -- (not one that lies on its side or roof, nor a wreck)
       if body ~= 0 and read_f32(o + 0x30) > 0.7 and read_u32(o + 0x8C28) > 0 and read_u32(o + 0x8C28) < 0x80000000 then
         local vy, c = read_f32(body + BODY_SPEED + 4), seen[h]
-        if not c then seen[h] = { t = now, vy = vy }
+        if not c then seen[h] = { t = now, vy = vy, up = 0 }
+        elseif now < c.up then      -- (kept up for a moment: a car that is being driven is held to the road and loses a single push)
+          c.t, c.vy = now, math.max(vy, push)
+          if vy < push then write_f32(body + BODY_SPEED + 4, push) end
         elseif now - c.t >= 0.08 then
           local a = (vy - c.vy) / (now - c.t)
           c.t, c.vy = now, vy
-          if a > -0.4 * pull and vy < 1.5 then write_f32(body + BODY_SPEED + 4, push); c.vy = push end
+          if a > -0.4 * pull and vy < 1.5 then write_f32(body + BODY_SPEED + 4, push); c.vy, c.up = push, now + 0.12 end
         end
       end
     end
@@ -192,12 +195,12 @@ function P.setup(features)
       help = "Cars turn, slide and spin more freely: their spin damping is cut.",
       update = function()
         if F.tick % 30 ~= 0 then return end
-        scale("soft_spin", F.items.spin_damping.v or 0.5)
+        scale("soft_spin", F.items.spin_damping.v or 0.2)
       end,
       off = function() restore("soft_spin") end },
-    { id = "spin_damping", label = "Spin damping", kind = "value", needs = "none", default = 0.5, min = 0.1, max = 0.9, step = 0.1,
+    { id = "spin_damping", label = "Spin damping", kind = "value", needs = "none", default = 0.2, min = 0, max = 0.9, step = 0.1,
       fmt = fmtx, oneshot = true, hidden = function() return not F.items.soft_spin.v end,
-      help = "How much of the game's spin damping cars keep (0.5 = half).",
+      help = "How much of the game's spin damping cars keep (0.5 = half, 0 = none).",
       change = function() restore("soft_spin") end },
   })
 
