@@ -125,16 +125,8 @@ local function file_size(path)
   f:close()
   return size
 end
-local function ini_version()
-  local f = io.open(wml.mod_folder .. "\\mod.ini", "r")
-  if not f then return "?" end
-  for line in f:lines() do
-    local v = line:match("^%s*version%s*=%s*(.-)%s*$")
-    if v then f:close() return v end
-  end
-  f:close()
-  return "?"
-end
+-- (not from mod.ini: an update keeps the player's old file)
+local function ini_version() return "1.0" end
 
 -- ---------------------------------------------------------------- steps
 local function steps(F)
