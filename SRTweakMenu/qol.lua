@@ -377,7 +377,7 @@ function Q.setup(features)
       MELEE, S("no_melee_lock_on", false)),
     patch_row("car_reload", "Reload in cars", "Reload while driving or riding, with your usual reload button. From the next time you get in.",
       CAR_RELOAD, S("reload_in_cars", false)),
-    patch_row("reload_sprint", "Reload while sprinting", "Reload on the run, as in SR1.", SPRINT_RELOAD, S("reload_while_sprinting", false)),
+    patch_row("reload_sprint", "Reload while sprinting", "A reload you've begun goes on when you start to sprint: press reload, then run.", SPRINT_RELOAD, S("reload_while_sprinting", false)),
     patch_row("switch_any", "Switch weapons any time", "Change weapons while sprinting and in other moves the game blocks.",
       SWITCH_ANY, S("weapon_switch_any_time", false)),
     -- (applied every frame in Q.after_update)
@@ -415,10 +415,6 @@ function Q.setup(features)
       help = "During a drive-by the camera stays where you aim instead of swinging back behind the car. Not with the free camera.",
       update = function() apply("driveby_cam", DRIVEBY, not F.on("car_free_cam")) end,
       off = function() apply("driveby_cam", DRIVEBY, false) end },
-    { id = "higher_max_speed", label = "No 100 mph limit", kind = "toggle", needs = "none", v = S("higher_max_speed", false),
-      saved_now = true,
-      help = "The game caps every vehicle's top speed at 100 mph as it loads them: this lifts the cap. From the next start.",
-      change = function(ctx, p, v, it) F.save_setting("higher_max_speed", it.v) end },
     { id = "speed_fov", label = "Field of view at top speed", kind = "value", needs = "none", default = 90, min = 60, max = 130, step = 5,
       fmt = F.fmtint, v = S("speed_fov", 90),
       help = "How wide the driving camera gets at top speed (game: 90, no change)." },
@@ -429,7 +425,7 @@ function Q.setup(features)
       fmt = F.fmtx, v = S("field_of_view", 1.0),
       help = "Widens the normal camera, on foot and driving. Cutscenes keep the game's own." },
     { id = "first_person", label = "First-person view", kind = "toggle", v = S("first_person", false),
-      help = "See through your own eyes on foot: aim, shoot and look about as usual. Experimental. Set the field of view and depth below.",
+      help = "See through your own eyes on foot: aim, shoot and look about as usual. Set the field of view and depth below.",
       update = function(ctx, p, v)
         if v ~= 0 or G.in_cutscene() then first_person_off() return end
         first_person_frame(p, F.items.first_person_depth.v or -0.6)
@@ -466,10 +462,6 @@ function Q.setup(features)
       help = "The camera doesn't shake while you sprint.",
       update = function() hold_u32(0x00E997FC, true, 0) end,
       off = function() hold_u32(0x00E997FC, false) end },
-    { id = "no_screen_blur", label = "No screen blur", kind = "toggle", needs = "none", v = S("no_screen_blur", false),
-      help = "Turns off the game's soft blur over the whole picture.",
-      update = function() hold_u8(0x02527297, true, 0) end,
-      off = function() hold_u8(0x02527297, false) end },
     patch_row("no_vignette", "No vignette", "No dark corners on the screen (from the next time the game sets them up).",
       VIGNETTE, S("no_vignette", false)),
   })

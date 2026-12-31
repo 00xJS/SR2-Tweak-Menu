@@ -2,7 +2,6 @@
 local G = require("game")
 local B = {}
 local restore
-local preview_skin
 -- Stock player_creation and skin-color display names, resolved from static_US.le_strings.
 local LABELS = {
   [0x008EA690] = "face age",
@@ -252,15 +251,9 @@ function B.update(p)
   for handle, own in pairs(pitched) do
     if not active[handle] then restore_pitch(handle, own) pitched[handle] = nil end
   end
-  if preview_skin then preview_skin() end
   if not restore then return end
   if record(p) ~= restore.owner or p ~= restore.p or wml.read_u32(p + 0x44) ~= restore.actor then restore = nil return end
   if not G.playing(p) or not ready() then return end
-  if restore.skin ~= nil then
-    local ok = G.vint(("pcr_change_skin_color(%d)"):format(restore.skin))
-    if ok then restore = nil end
-    return
-  end
   for i, entry in pairs(restore.values) do
     if not put(entry.set, entry.id, entry.value) then return end
     restore.values[i] = nil
@@ -270,20 +263,18 @@ function B.update(p)
 end
 
 local function catalog(set)
-  local report = set and ("pcr_report_avail_morphs(%q, \"TWK_body_add\")"):format(set)
-    or 'pcr_report_skin_colors("TWK_body_add")'
-  local args = set and "id, crc, name, value" or "id, swatch, crc, name, current"
+  local report = ("pcr_report_avail_morphs(%q, \"TWK_body_add\")"):format(set)
   local _, count = G.vint(([[
     local list, count = {}, 0
-    rawset(_G, "TWK_body_add", function(%s)
+    rawset(_G, "TWK_body_add", function(id, crc, name)
       count = count + 1
-      list[count] = { id, crc or false, name or false, %s }
+      list[count] = { id, crc or false, name or false }
     end)
     %s
     rawset(_G, "TWK_body_add", nil)
     rawset(_G, "TWK_body_list", list)
     tweak_out(count)
-  ]]):format(args, set and "false" or "current == true", report))
+  ]]):format(report))
   if type(count) ~= "number" then return {} end
   local entries = {}
   -- Keep each bridge call below its 128-result limit, including nil labels.
@@ -292,16 +283,16 @@ local function catalog(set)
       local list = rawget(_G, "TWK_body_list")
       for i = %d, %d do
         local row = list[i]
-        tweak_out(row[1], row[2], row[3], row[4])
+        tweak_out(row[1], row[2], row[3])
       end
     ]]):format(first, math.min(first + 29, count))))
-    for i = 2, batch.n, 4 do
-      local id, crc, name, current = batch[i], batch[i + 1], batch[i + 2], batch[i + 3]
+    for i = 2, batch.n, 3 do
+      local id, crc, name = batch[i], batch[i + 1], batch[i + 2]
       if (type(id) == "number" and id >= 0 and id % 1 == 0) or type(id) == "string" then
         local label = type(name) == "string" and name
           or (type(crc) == "number" and LABELS[crc & 0xFFFFFFFF])
-          or ((set and "Control " or "Skin color ") .. tostring(type(id) == "number" and id + 1 or id))
-        entries[#entries + 1] = { id, label, current == true }
+          or ("Control " .. tostring(type(id) == "number" and id + 1 or id))
+        entries[#entries + 1] = { id, label }
       end
     end
   end
@@ -409,63 +400,11 @@ function B.morph_page(p, set, title, entries)
     end }
 end
 
-function B.skin_page(p)
-  local owner = record(p)
-  local actor = wml.read_u32(p + 0x44)
-  if not owner or not G.playing(p) or restore or not ready() then return "Wait until your character is ready" end
-  local entries, kept, cursor = catalog(), nil, 1
-  for i, entry in ipairs(entries) do
-    if entry[3] then kept, cursor = entry[1], i end
-  end
-  if kept == nil then return "Couldn't read the current skin color" end
-  local wanted, submitted, closed = kept, kept, false
-  local function valid()
-    return record(p) == owner and wml.read_u32(p + 0x44) == actor and G.playing(p)
-  end
-  local function preview()
-    if not closed and wanted ~= submitted and valid() and ready() then
-      if G.vint(("pcr_change_skin_color(%d)"):format(wanted)) then submitted = wanted end
-    end
-  end
-  local function accept()
-    preview()
-    if not valid() then return "Can't apply skin color right now" end
-    if wanted ~= submitted or not ready() then return "Wait for the skin color to finish loading" end
-    for _, entry in ipairs(catalog()) do
-      if entry[1] == wanted and entry[3] then kept = wanted return end
-    end
-    return "Couldn't apply this skin color"
-  end
-  local rows = {}
-  for i, entry in ipairs(entries) do
-    local function choose() wanted = entry[1] preview() end
-    rows[i] = { label = entry[2], kind = "action", hover = choose,
-      help = "Up and Down preview. Accept keeps this color. Back offers Save Changes.",
-      run = function() choose() return accept() or "Skin color applied" end }
-  end
-  preview_skin = preview
-  return { title = "Skin Color", rows = rows, cursor = cursor,
-    dirty = function() return wanted ~= kept or submitted ~= kept end,
-    accept = accept,
-    back = function()
-      closed = true
-      if preview_skin == preview then preview_skin = nil end
-      if submitted ~= kept and valid() then
-        restore = { p = p, owner = owner, actor = actor, skin = kept }
-        B.update(p)
-      end
-    end }
-end
-
 function B.type_page(p)
   local page = B.morph_page(p, "global body", "Body Type", {
     { "body gender", "Gender", "global gender" },
     { "body fat", "Fat" }, { "body muscle", "Muscle" }, { "old", "Age" },
   })
-  if type(page) == "table" then
-    page.rows[#page.rows + 1] = { label = "Skin Color", kind = "page", help = "Preview skin colors live.",
-      open = function() return B.skin_page(p) end }
-  end
   return page
 end
 
@@ -503,15 +442,6 @@ function B.morph_values(set)
   G.vint('rawset(_G, "TWK_body_list", nil)')
   return values
 end
-function B.skin_current()
-  for _, entry in ipairs(catalog()) do
-    if entry[3] then return entry[1] end
-  end
-end
-function B.skin_put(id)
-  return G.vint(("pcr_change_skin_color(%d)"):format(id)) and true or false
-end
-
 function B.voice_page(F, p)
   local owner = record(p)
   local actor = wml.read_u32(p + 0x44)

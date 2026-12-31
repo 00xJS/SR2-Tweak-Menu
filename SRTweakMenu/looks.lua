@@ -1,5 +1,5 @@
 -- SR Tweak Menu (Saints Row 2) - saved looks: the character's face and body
--- sliders, skin color, hair (with its colors) and voice, kept in a slot and
+-- sliders, hair (with its colors) and voice, kept in a slot and
 -- put back later. Everything goes through the calls the Customize pages use
 -- (face_body.lua, hair.lua); a look is applied a few changes a frame, waiting
 -- for the game to finish streaming in between.
@@ -82,7 +82,6 @@ function L.capture(p)
     end
   end
   if #look.morphs == 0 then return nil, "Couldn't read your character's face and body" end
-  look.skin = body.skin_current()
   for area = 0, AREAS - 1 do
     local style = barber.current(p, area)
     if style then look.hair[area + 1] = { style.id, style.primary, style.secondary } end
@@ -108,12 +107,6 @@ local function steps(p, look)
   -- Gender first: it decides which body the other controls shape.
   for _, entry in ipairs(look.morphs or {}) do
     if entry[1] == "global gender" then morph(entry) end
-  end
-  if type(look.skin) == "number" then
-    add(function()
-      if body.skin_current() == look.skin then return "same" end
-      return body.skin_put(look.skin) and "changed" or "retry"
-    end)
   end
   for _, entry in ipairs(look.morphs or {}) do
     if entry[1] ~= "global gender" then morph(entry) end
@@ -229,7 +222,7 @@ end
 function L.row(F)
   L.F = F
   return { label = "Saved Looks", kind = "page",
-    help = "Keep your face, body, skin, hair, voice and clothing in a slot and put them back later.",
+    help = "Keep your face, body, hair, voice and clothing in a slot and put them back later.",
     open = function(_, p)
       last = nil
       return presets.page({ title = "Saved Looks", noun = "Look", slots = 8,
@@ -241,7 +234,7 @@ function L.row(F)
         capture = function() return L.capture(G.player()) end,
         apply = function(look) return L.apply(G.player(), look) end,
         status = L.status,
-        save_help = "Saves your face and body sliders, skin color, hair, voice, and the clothing, jewelry and tattoos you wear.",
+        save_help = "Saves your face and body sliders, hair, voice, and the clothing, jewelry and tattoos you wear.",
         load_help = "Puts the saved look on your character, clothes included. It takes a few seconds; stay on foot. Items this body can't wear are skipped.",
       })
     end }

@@ -186,7 +186,7 @@ return function(F, G)
       open = function(_, p) return body.morph_page(p, region:lower(), region) end }
   end
   face[1] = page("Face Shape", "Adjust the shape of each part of the face.", regions)
-  face[2] = { label = "Body Type", kind = "page", help = "Adjust gender, fat, muscle, age and skin color.",
+  face[2] = { label = "Body Type", kind = "page", help = "Adjust gender, fat, muscle and age.",
     open = function(_, p) return body.type_page(p) end }
   face[3] = { label = "Voice", kind = "page", help = "Preview and choose from the six stock voices.",
     open = function(_, p) return body.voice_page(F, p) end }

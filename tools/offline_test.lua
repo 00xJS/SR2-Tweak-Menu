@@ -36,7 +36,7 @@ local function wr(a, n, v)
 end
 -- (mod.ini and saved tweaks are written to a scratch copy, not the repo's)
 local scratch = (os.getenv("TEMP") or ".") .. "\\sr2_tweak_menu_test"
-os.execute('mkdir "' .. scratch .. '" 2>nul')
+os.execute('mkdir "' .. scratch .. '" 2>' .. (package.config:sub(1, 1) == "\\" and "nul" or "/dev/null"))
 do
   local src = io.open(root .. "/mod.ini", "rb"); local data = src:read("a"); src:close()
   local dst = io.open(scratch .. "\\mod.ini", "wb"); dst:write(data); dst:close()
@@ -284,15 +284,9 @@ if arg[1] == "--fixes" then
 
   local DD, base = 0x00E98988, 1000.0
   wml.write_f32(DD, base)
-  local dd, rm = F.items.draw_distance, F.items.render_mode
-  dd.v = dd.max
-  frame()
-  assert(wml.read_f32(DD) > base)
+  local rm = F.items.render_mode
   rm.v = 2 rm.change(nil, 0x10000000, 0, rm)
   assert(wml.read_f32(DD) == 400)
-  dd.v = dd.default
-  frame()
-  assert(wml.read_f32(DD) == 400, "Draw Distance's off left Low detail's distance alone")
   rm.v = 1 rm.change(nil, 0x10000000, 0, rm)
   assert(wml.read_f32(DD) == base, "Render mode Normal put the game's own distance back: " .. wml.read_f32(DD))
 
@@ -305,7 +299,7 @@ if arg[1] == "--fixes" then
   assert(last_call("set_time_of_day_scale("):find("(0.0000)", 1, true), "Freeze off keeps the Sky's held clock")
   sky.v = 1 sky.change(nil, 0x10000000, 0, sky)
   assert(last_call("set_time_of_day_scale("):find("(1.0000)", 1, true))
-  print("Saved tweaks applied after a load, draw distance and sky/freeze passed")
+  print("Saved tweaks applied after a load, render mode and sky/freeze passed")
   return
 end
 if arg[1] == "--customize" then
@@ -517,6 +511,61 @@ if arg[1] == "--native" then
     wr(record + 0x10, 4, 0x149) -- (another flag set meanwhile stays)
     F.items.no_reload.v = false frame()
     assert(rd(record + 0x10, 4) == 0x109)
+    -- No reload with a launcher: shorter wait, and the loading after the shot is ended once; Rapid fire shares the wait
+    do
+      local stops, before = 0, wml.callx
+      wml.callx = function(address, regs, ...)
+        if address == 0x009707C0 then local a, blend, c = ... assert(regs.ecx == p and a == 1 and wml.u2f(blend) > 0.19 and c == 0) stops = stops + 1 return 0 end
+        return before(address, regs, ...)
+      end
+      wr(record + 0xEE, 2, 2400) wr(0x00E843AC, 4, 50000) wr(weapon + 0x38, 4, 50000)
+      wr(p + 0x5E0, 4, 0x14400000) wr(0x14400000 + 0x164, 4, 165) wr(0x00E90E44 + 165 * 12, 4, 0x546)
+      wr(weapon + 8, 4, bat) frame() wr(weapon + 8, 4, record)
+      F.items.no_reload.v = true frame()
+      assert(rd(record + 0xEE, 2) == 600 and stops == 0)
+      wr(0x00E843AC, 4, 50360) frame() frame()
+      assert(stops == 1)
+      wr(0x00E843AC, 4, 51000) wr(weapon + 0x38, 4, 51000) wr(0x14400000 + 0x164, 4, 5) frame()
+      wr(0x00E843AC, 4, 51400) frame()
+      assert(stops == 1, "he isn't in a shot any more: left alone")
+      F.items.fire.v = true frame() assert(rd(record + 0xEE, 2) == 300)
+      F.items.no_reload.v = false frame() assert(rd(record + 0xEE, 2) == 300)
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 2400)
+      wr(record + 0xEE, 2, 75) F.items.no_reload.v = true frame() assert(rd(record + 0xEE, 2) == 75)
+      F.items.fire.v = true frame() assert(rd(record + 0xEE, 2) == 30)
+      F.items.fire.v = false F.items.no_reload.v = false frame() assert(rd(record + 0xEE, 2) == 75)
+      names.tec9 = 0x13020000 wr(names.tec9 + 0xCC, 4, 3) wr(record + 0xCC, 4, 0)
+      F.items.fire.v = true frame() assert(rd(record + 0xCC, 4) == 3)
+      F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 75)
+      wr(record + 0xCC, 4, 2) F.items.fire.v = true frame() assert(rd(record + 0xCC, 4) == 3, "the pause after a shot goes")
+      do -- (the movement after the shot is ended early, only for these guns)
+        local cuts, inner = 0, wml.callx
+        wml.callx = function(address, regs, ...)
+          if address == 0x009707C0 then local n, blend = ... assert(regs.ecx == p and n == 1 and wml.u2f(blend) < 0.06) cuts = cuts + 1 return 0 end
+          return inner(address, regs, ...)
+        end
+        wr(0x14400000 + 0x164, 4, 165) wr(weapon + 0x38, 4, 60000) wr(0x00E843AC, 4, 60040) frame() assert(cuts == 0)
+        wr(0x00E843AC, 4, 60070) frame() assert(cuts == 1)
+        wr(0x14400000 + 0x164, 4, 5) frame() assert(cuts == 1)
+        F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 2)
+        wr(0x14400000 + 0x164, 4, 165) wr(record + 0xCC, 4, 1) F.items.fire.v = true frame() assert(cuts == 1 and rd(record + 0xCC, 4) == 1)
+        wml.callx = inner
+      end
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 75) wr(record + 0xCC, 4, 0)
+      for _, id in ipairs({ "tank", "reward_fireproof", "no_guns", "no_bust", "bulletproof", "never_flat" }) do assert(not F.items[id], id) end
+      -- Perfect aim: the held gun's spread, put back with the gun and with the row; not for shotguns
+      wr(record + 0x19C, 4, 1) wml.write_f32(record + 0x1A0, 0.5) wml.write_f32(record + 0x1A4, 2.0)
+      F.items.perfect_aim.v = true frame() frame()
+      assert(math.abs(f32(record + 0x1A0) - 0.01) < 1e-6 and math.abs(f32(record + 0x1A4) - 0.04) < 1e-6)
+      wr(weapon + 8, 4, bat) frame() assert(f32(record + 0x1A4) == 2.0) wr(weapon + 8, 4, record) frame()
+      F.items.perfect_aim.v = false frame() assert(f32(record + 0x1A0) == 0.5 and f32(record + 0x1A4) == 2.0)
+      wr(record + 0x19C, 4, 8) F.items.perfect_aim.v = true frame() assert(f32(record + 0x1A4) == 2.0)
+      F.items.perfect_aim.v = false frame() wr(record + 0x19C, 4, 0)
+      F.items.fire.v = true wr(record + 0xEE, 2, 2000) wr(weapon + 8, 4, bat) frame() wr(weapon + 8, 4, record) frame()
+      assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 250, "a launcher keeps one rocket per click")
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 2000)
+      wml.callx = before
+    end
     -- Soft landing and the resistances: another save's own value isn't replaced by the old one's
     wml.write_f32(p + 0x18B4, 1.0) F.items.landing.v = true frame()
     assert(f32(p + 0x18B4) == 0)

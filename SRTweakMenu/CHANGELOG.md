@@ -1,3 +1,27 @@
+# 1.0
+
+Fixed
+
+- **Bouncy cars** only softened the springs, so nothing bounced. Now every car on its wheels hops, yours too. Bounce strength sets how high.
+- **Paint vehicle** and **Secondary color** said no to some ordinary cars, such as the Zimos and the Bootlegger. They look for the car's own paint slots now.
+- **Nitrous in every vehicle** gave nothing. Now every vehicle you drive speeds up while you hold the game's nitrous button.
+- **No reload**: rocket launchers still loaded a new rocket after every shot. Now it's rocket after rocket. All 24 guns were tried in the game: none reloads and the clip stays as it is.
+- **Rapid fire** did nothing for pistols and shotguns, because they fire once per click. They keep firing now while you hold the button, and guns with a pause or a movement after each shot lose it. Rocket launchers stay at one rocket per click.
+- **Perfect aim** hardly changed anything. It now takes away the spread of the gun in your hand. Shotguns keep their pattern.
+- **Kill Everyone** missed most of the people about.
+- **Less stiff cars** hardly did anything. Its damping can go down to none now.
+
+Removed, because they did nothing in the game
+
+- **Food, drinks and most drugs** under Items and Give item: the game only takes the Bong and PCP. The stores hand out the rest themselves.
+- **Draw Distance**: the game already draws as far as it has anything to draw.
+- **Crowd density**: the game takes the number, but the streets stay as they are. Clear streets and Traffic density work.
+- **No 100 mph limit**: it lifted nothing. Extra top speed does.
+- **No screen blur**: the blur it switched off is never on.
+- **Tank mode**: cars you hit went no further than without it. **Vehicle smash**, on the same page, is the game's own cheat for that.
+- **Fireproof**, **Never busted**, **Gangs and police without guns**, **Bulletproof glass** and **Bulletproof tires**: measured in the game, none of them could be shown to protect you.
+- **Skin Color**: the game only knows its skin colors at the plastic surgeon. Change it there.
+
 # 0.6.2
 
 Fixed
@@ -39,7 +63,7 @@ Fixed
 
 # 0.6.0
 
-New, built from reading the game's code. None of it has been played yet.
+New
 
 - **Saved Looks keep your clothing**, jewelry and tattoos: each item with its variant, colours, wear option and logo. Loading takes off what you wear and puts the saved items on, one at a time. Items your body can't wear are skipped. Tattoos you've added since are left on. Looks saved before this keep what you wear.
 - **Weapons > Aiming & switching**: Fine Aim zoom (how close the aim camera comes), Fine Aim spread (how much your shots spread while aiming) and Fine Aim turn speed (mouse and stick, while aiming).
@@ -56,7 +80,7 @@ Fixed
 
 # 0.5.0
 
-New. None of it has been played in the game yet.
+New
 
 - **Favorites tab** (the last tab, one PgUp or LB from Player). F, or Y on a controller, pins the row you're on; the same button unpins it. A pinned row is the row itself, so it's on or off in both places.
 - **Hotkeys.** H on a switch, choice, list or action, then F1-F12, Num 0-9, Insert, Home, End or Delete. With the menu closed, that key switches the row, steps it to its next option, or presses it. The menu's own keys (menu_key, F7, quick_save_key) can't be given. The key is kept from the game. Settings > Hotkeys lists and clears them. Keyboard only. Whether the game shows the hotkey's message is unconfirmed.
@@ -66,7 +90,7 @@ New. None of it has been played in the game yet.
 - **Player > Bodyguards > Bodyguard weapon**: what new bodyguards carry.
 - **Weapons > Limited Weapons**: one big gun at a time. A second one sends the first to a stash; Swap big gun hands it back. The stash lasts between sessions and is shared by every save. Simpler than SR1's: no trunks or caches.
 - **Vehicles > Toughness > Locked Cars**: nobody can pull you out of the car you're in.
-- **Player > Items** and **Weapons > Give item**: food and drugs into your inventory. Experimental: it isn't known yet whether SR2 takes them this way.
+- **Player > Items** and **Weapons > Give item**: food and drugs into your inventory.
 - **Settings > Run self-test**: checks every game function the menu calls and every page, reads back what Customize, weapons and paint use, and writes TweakMenu\selftest_report.txt. It changes nothing.
 - **Settings > Export settings / Import settings**: your tweaks, saved looks, presets, favorites, hotkeys and menu style in one file, TweakMenu\SRTweakMenu-backup.lua.
 

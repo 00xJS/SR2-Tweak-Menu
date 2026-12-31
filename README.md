@@ -9,9 +9,8 @@ the game's mission-script functions, its phone cheats and its engine. The
 menu can be drawn as plain text or in the game's own look (its menu art,
 fonts and sounds).
 
-**Status: preview (0.6.2).** Every row passes the offline test, but most
-haven't been played in the game yet, so expect rough edges. What was fixed and
-tried in game is in `SRTweakMenu/CHANGELOG.md`. Settings >
+**Version 1.0.** What was fixed and tried in the game is in
+`SRTweakMenu/CHANGELOG.md`. Settings >
 Run self-test checks what it can in your game and writes a report. `TESTING.md` is the checklist for playing it through. Some SR1
 rows have no SR2 version (see the end). Bug reports are welcome in Issues.
 
@@ -79,20 +78,17 @@ Settings are in `TweakMenu\SRTweakMenu\mod.ini`. The log is
 
 | Tab | |
 |---|---|
-| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, never busted, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Items** (food and drugs, experimental), **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
+| Player | **Health & damage** (god mode, no ragdoll, health multiplier, fall damage, no health regen, refill health, kill yourself), **Movement** (No Clip, sprint, run boost, high jump, jump height, soft landing, crouch while moving, swim speed), **Notoriety** (never wanted, no cops, no gangs, max notoriety, each team's level, join a gang, persistent gang dots), **Bodyguards** (spawn, recruit the nearest gang member, dismiss, their weapon), **Unlocks** (music, collectibles, clothing, rewards), **Items**, **Cash safe** (deposit, withdraw, Limited Cash); +$50,000, +5,000 respect |
 | Customize | Face & Body (the plastic surgeon's sliders), Hair, Clothing, Jewelry, Tattoos, Mission Outfits, voice; **Saved Looks** (8 slots, clothing included); restore outfit, customization pose; **Movement** (walk, run and stand style, keep walk style) |
 | Models | Play as any character, live; restore your character |
 | Weapons | Infinite ammo, no reload, rapid fire, one-hit kill, heavy knockback, perfect aim, no melee lock-on, reload in cars; **Aiming** (Fine Aim zoom, spread and turn speed); **Limited Weapons** (one big gun at a time, a stash, swap); **Special ammo** (rocket ammo, fire ammo, money gun, explosive melee); give any weapon, give every weapon, give item, remove weapon, refill all ammo |
-| Vehicles | Vehicle god mode, repair; **Toughness** (tank mode, bulletproof glass and tires, no explosion fling, Locked Cars), **Handling** (extra grip, nitrous everywhere, top speed, bouncy and less stiff cars), **Look** (customize the car in the menu, **Vehicle Presets** (4 slots per model), paint from all 548 of the game's colours), **Driving camera**; spawn any of 118 vehicles, remove spawned vehicles, garage, destroy |
-| World | Weather, no fog, time of day, freeze time, clear / restore streets; **People** (spawn anyone, crowds, everybody drunk / posing, ragdoll all, kill everyone, gangs without guns), **Drops** (cash, money rain, weapons, cash drop chance), **Districts** (hand any district to a gang, reveal the map) |
+| Vehicles | Vehicle god mode, repair; **Toughness** (vehicle smash, no explosion fling, Locked Cars), **Handling** (extra grip, nitrous everywhere, top speed, bouncy and less stiff cars), **Look** (customize the car in the menu, **Vehicle Presets** (4 slots per model), paint from all 548 of the game's colours), **Driving camera**; spawn any of 118 vehicles, remove spawned vehicles, garage, destroy |
+| World | Weather, no fog, time of day, freeze time, clear / restore streets; **People** (spawn anyone, crowds, everybody drunk / posing, ragdoll all, kill everyone), **Drops** (cash, money rain, weapons, cash drop chance), **Districts** (hand any district to a gang, reveal the map) |
 | Visual | Hide HUD, map arrow, letterbox, filter, render mode, saturation, bloom; **Camera** (field of view, first-person view, turn speed, side offset, height), **Free camera** (fly it or hold the shot, freeze world) |
 | Teleport | Districts, cribs, crib garages, every store chain, mission starts, strongholds; teleport to waypoint |
 | Emotes | **Poses**, **Actions** (taunts, gang signs, dances), **Voice Lines**, stage a scene, stop, repeat |
 | Settings | All tweaks, show active tweaks, save / forget tweaks, Menu UI (text or game look), **Run self-test**, **Export / Import settings**, **Hotkeys**; **Game & saving** (skip intro, load last save, quick save, pause cutscenes, no tutorial popups) |
 | Favorites | The rows you pinned |
-
-Rows marked experimental in their help rest on the game's code read, not
-yet on play.
 
 Phone cheats are switched through the game's own cheat code. Using one
 unlocks it on your phone and marks the save as cheated, as the phone does.
@@ -195,6 +191,8 @@ Juiced Patch's sources were used as a map. No Juiced code is used.
   safe screen or break-ins; a locked car is only the one you're in).
 - **Parked:** the SR1 walk and prone kick import (it overflowed the game's
   animation table), and player-only voice pitch.
+- SR1's food and drinks under Items: the stores hand these out themselves. The Bong and PCP work.
+- Draw Distance: the game already draws as far as it has anything to draw.
 
 ## Credits
 
