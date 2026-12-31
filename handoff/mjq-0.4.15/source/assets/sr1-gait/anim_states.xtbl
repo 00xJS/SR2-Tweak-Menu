@@ -1,0 +1,7398 @@
+<root>
+<Table>
+	<State>
+		<Name>chainsaw tree</Name>
+		<_Editor>
+			<Category>CrowdControl</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Drive Reverse</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Common</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Drunk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Common</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Common</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Books Stand2</Name>
+		<_Editor>
+			<Category>Yakuza</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>talking disrespect</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Talking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driving open door</Name>
+		<_Editor>
+			<Category>Vehicle Enter</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>thrown ride ready</Name>
+		<_Editor>
+			<Category>Pipe Bomb</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>thrown ride l ready</Name>
+		<_Editor>
+			<Category>Pipe Bomb</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>thrown drive right ready</Name>
+		<_Editor>
+			<Category>Pipe Bomb</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>thrown drive left ready</Name>
+		<_Editor>
+			<Category>Pipe Bomb</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>thrown drive ready</Name>
+		<_Editor>
+			<Category>Pipe Bomb</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>riding l ready</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>riding l ready na</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>riding ready</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving reverse right</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving reverse left</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving forward right</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving forward left</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving reverse</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>driving forward</Name>
+		<_Editor>
+			<Category>Driving</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>fall dead</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>back liedown</Name>
+		<_Editor>
+			<Category>Body Carry</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>body ready</Name>
+		<_Editor>
+			<Category>Body Carry</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>prone</Name>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>combat stand</Name>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>panic fall</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>worried fall run</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>worried fall</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>calm fall run state</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>calm fall state</Name>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run on fire</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sprint</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>jog</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>search walk</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react Cheer</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react Over Body</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react car wreck</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>recovery</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch walk</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand draw</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>angry stand</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>surrender</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>blunt smoking</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>blunt smoking walk</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>forty drinking walk</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>forty drinking</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>magazine walk</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>magazine stand</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle A</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle B</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle C</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle D</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle E</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle F</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle G</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Idle H</Name>
+		<_Editor>
+			<Category>Base:Idles</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ready right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Fine Aim Walk</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run left B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run right B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready left B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready right B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch walk left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch walk right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch walk back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy fwd</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wary</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drive ready</Name>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drive ready l</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive ready r</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive ready b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive l ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive l ready l</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive l ready r</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive l ready b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive r ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive r ready l</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive r ready r</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>drive r ready b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>ride ready</Name>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ride ready left</Name>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ride ready right</Name>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ride ready back</Name>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ride l ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>ride l ready left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>ride l ready right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>ride l ready right b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>ride l ready back</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>passenger open door</Name>
+		<_Editor>
+			<Category>Vehicle Enter</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sleep</Name>
+		<_Editor>
+			<Category>Base:Sleep</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sitting</Name>
+		<_Editor>
+			<Category>Base:Sitting</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower stand</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tour Stand</Name>
+		<_Editor>
+			<Category>Tourist</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tour Walk</Name>
+		<_Editor>
+			<Category>Tourist</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tour Take Pictures</Name>
+		<_Editor>
+			<Category>Tourist</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cam Stand</Name>
+		<_Editor>
+			<Category>Cameraman</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cam Walk</Name>
+		<_Editor>
+			<Category>Cameraman</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cam Run</Name>
+		<_Editor>
+			<Category>Cameraman</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>protest Stand</Name>
+		<_Editor>
+			<Category>Protester</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>protest Walk</Name>
+		<_Editor>
+			<Category>Protester</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower stand variant 1</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower stand variant 2</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower stand variant 3</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>swim_slow</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tread</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 1</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 2</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 3</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 4</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 5</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>melee stand</Name>
+		<_Editor>
+			<Category>Melee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>melee walk</Name>
+		<_Editor>
+			<Category>Melee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>melee run</Name>
+		<_Editor>
+			<Category>Melee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ride ready left b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>walk variant 6</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 7</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 8</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 9</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 10</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 11</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 12</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 13</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 14</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>mag walk</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>mag read</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>car Lean</Name>
+		<_Editor>
+			<Category>Base:Lean In Car</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>preacher stand</Name>
+		<_Editor>
+			<Category>Preacher</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>preacher walk</Name>
+		<_Editor>
+			<Category>Preacher</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run variant 1</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run variant 2</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run variant 3</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run variant 4</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run variant 1</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run variant 2</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run variant 3</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>dance a</Name>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>dance b</Name>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>dance c</Name>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>dance d</Name>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stage stand</Name>
+		<_Editor>
+			<Category>Stripper</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>pole stand</Name>
+		<_Editor>
+			<Category>Stripper</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Jogger Stand</Name>
+		<_Editor>
+			<Category>Jogger</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sunbather laying</Name>
+		<_Editor>
+			<Category>Sunbather</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>carry stand</Name>
+		<_Editor>
+			<Category>Base:Carry</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>carry walk</Name>
+		<_Editor>
+			<Category>Base:Carry</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>guitar stand</Name>
+		<_Editor>
+			<Category>Guitar Player</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>guitar walk</Name>
+		<_Editor>
+			<Category>Guitar Player</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>breakdancer stand</Name>
+		<_Editor>
+			<Category>Breakdancer</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drunk stand</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drunk walk</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drunk run</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drunk passed out</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Jogger Jog</Name>
+		<_Editor>
+			<Category>Jogger</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>head get</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>head give</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>pose</Name>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sprint left</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sprint right</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sprint back</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sleep b</Name>
+		<_Editor>
+			<Category>Base:Sleep</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>bj give</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>bj get</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sex give</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>sex get</Name>
+		<_Editor>
+			<Category>Base:Sex</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>swim-breastroke</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>swim-crawl</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk left B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk right B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk back B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready left B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready right B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready back B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run back B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready back B</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			<Flag>Non-Strafe Variation</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>riding ready na</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>pant</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>heli driver drive</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>heli passback ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli dpassback ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli passflr ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli dpassflr ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli passflr rdy</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli dpassflr rdy</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>surrender walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Basic</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>carry run</Name>
+		<_Editor>
+			<Category>Base:Carry</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tag stand</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lounge</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Lounge</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Lean</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Lean</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>rear driver hostage a</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>rear driver hostage b</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>rear driver hostage c</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>pass hostage a</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>pass hostage b</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>pass hostage c</Name>
+		<_Editor>
+			<Category>Riding</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Passenger</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>stand cover ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>talking long</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Talking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>talking dunno</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Talking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>talking yes</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Talking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>swim_fast</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>flip fall</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Fall</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>interrogation vehicle hang high</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		<_Editor>
+			<Category>Interrogation</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>interrogation vehicle hang low</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		<_Editor>
+			<Category>Interrogation</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand shldr ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>walk shldr ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>racer stand</Name>
+		<_Editor>
+			<Category>Racergirl</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drug</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cellphone arm</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Jackhammer</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>mourn</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ready b</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ready c</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cell walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell crouch</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand b</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand c</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand d</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>barstool sit</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>browse jewelry</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>browse gun</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>multi blunt b</Name>
+		<Anim_Flags>
+			<Flag>Drug Use Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>block</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Controller Block Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>browse wine</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>browse clothing</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs stand</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs walk forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs walk back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg walk left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs walk right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs run forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs run back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs run left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs run right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim walk forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim walk back</Name>
+		<Anim_Flags>
+			<Flag>Drug Use Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim walk left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim walk right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim run forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>flashing open stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Flashing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>streaking stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Streaking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>streaking run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Streaking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>streaking sprint</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Streaking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Cust Shoes</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cust Legs</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cust Hair</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cust Wrist R</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>swim surface</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>dial safe combo</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>crouch eat</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>eating</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>read paper</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>read book</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hose stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Cleansweep</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hose sprayed</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Cleansweep</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hose walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Cleansweep</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hose run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Cleansweep</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple hold</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple hold victim</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple holding A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple holding B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee strafe right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee strafe left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee walk back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Cust Wrist L</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>vidcam van sit</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>camera shooting</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>car bat leaning</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vandalism</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>pooping</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vandalism</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>arrest cuffed</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>bartable pulling 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>bartable pulling 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>carpush pushing 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>carpush pushing 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>jukebox pushing 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>jukebox pushing 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>trafficsign pulling 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>trafficsign pulling 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Disorderly Conduct</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>atm using</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Extortion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib flinch facedown</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib flinch faceup</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Cust Rings</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Beer Stand</Name>
+		<_Editor>
+			<Category>Beer</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>motorcycle stopped</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle reverse</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle steer left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle steer right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>rascal forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Rascal</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>rascal steer left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Rascal</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>rascal steer right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Rascal</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>rascal panic</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Rascal</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>holding racing sign</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Racergirl</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>gambling shake dice</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Gambling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>gambling 3CM stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Gambling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>pair dance a</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>pair dance b</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>pair dance d</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>pair dance c</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base:Dance</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>warm hands</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Body Carry Walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hitman</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Body Carry Stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hitman</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>gambling TXH sit</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Gambling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver sprint</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready walk back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready walk3</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready walk right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready run back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready run left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready run right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>driver ready stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Driver</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>panhandle stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Panhandling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>panhandle walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Panhandling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee grab hold</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Melee Grab</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee grab hold receive</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Melee Grab</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee grab away hold receive</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Melee Grab</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>holding racing sign left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Racergirl</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf lean right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf lean left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Flee Walk A</Name>
+		<_Editor>
+			<Category>Flee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Flee Walk B</Name>
+		<_Editor>
+			<Category>Flee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Flee Walk C</Name>
+		<_Editor>
+			<Category>Flee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Tear Gas Move</Name>
+		<_Editor>
+			<Category>TearGas</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>motorcycle riding forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle wheelie</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle endo</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle forward fast</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle ready L</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle ready R</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle ready B</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle thrown ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding turn left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding turn right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding reverse</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding forward fast</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding wheelie</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding endo</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding ready L</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding ready R</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding ready B</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding thrown ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle 1h ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>motorcycle riding 1h ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Motorcycle Riding</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>spray resist</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish1 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish1 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim run back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim run left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim run right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>melee grab away hold</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Melee Grab</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf handstand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf handstand lean right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vehicle surf handstand lean left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicle Surfing</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Free Fall</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Nose Dive</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chute Fall</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chute Turn Left</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chute Turn Right</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chute Brakes</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>yakuza martial arts ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Yakuza</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>tribal brute ready</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Tribal</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>walk alt female</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Cheer Routine A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cheer Routine B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Books Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Books Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Books Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>HackeySack Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Clipboard Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Clipboard Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Construction Hammer Kneel</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Construction Saw Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Fishing Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>HedgeTrimmer Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>HedgeTrimmer Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Bars Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Curl Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Curl Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Dig Kneel</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Harmonica Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Scrub Kneel</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Carve Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Write Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Janitor Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Janitor Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lifeguard Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Limbo Pole Stand Left</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Limbo Pole Stand Right</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Limbo Dance A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Limbo Dance B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lawnchair Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Mechanic Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Metal Detector Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Metal Detector Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Artist Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Picnic Sit A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Picnic Sit B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Pond Scoop Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Pond Scoop Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Security Scan Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Skateboard Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Skateboard Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Skateboard Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>SuitCase Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>SuitCase Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Hotdog Vendor Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>WaterBottle Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>WaterBottle Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>WaterBottle Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>WaterCan Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>WaterCan Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Juggle</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>O2Tank Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>O2Tank Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Blunt Sit Left</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Blunt Sit Right</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>vidcam stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready run back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready run left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready run right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready walk left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready walk back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam sprint</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>vidcam ready walk right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Video Camera</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Buy hotdog</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>purse snatch run</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FUZZ</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>purse snatch walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FUZZ</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>purse snatch stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FUZZ</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>zombie grab biting</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Zombie</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>zombie grab biting victim</Name>
+		<Anim_Flags>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Zombie</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>zombie grab B biting</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Zombie</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Firing State</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>celebrity stand musician</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity stand pornstar</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity stand athlete</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity walk athlete</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity stand moviestar</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity walk moviestar</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity walk pornstar</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity stand reporter</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>security flinch stungun</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>celebrity walk musician</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>camera shooting B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Security</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Drive</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Drive</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Ride</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Ride Ready Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Ride Ready Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Ride Ready Forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Left Ride Ready Back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Ride Ready Back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Ride Ready Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Ride Ready Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Right Ride Ready Forward</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>new_Vehicle</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cpr crouch state 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cpr crouch state 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cpr liedown</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cpr crouch pressing</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom state</Name>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>attack stand</Name>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>attack walk</Name>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>attack run</Name>
+		<_Editor>
+			<Category>Combat</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Umbrella Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Drive B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Endo</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Fast</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Stopped</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Umbrella Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Drive Turn Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Turn Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Wheelie</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Endo</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Fast</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Umbrella Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride Reverse</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Turn Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Turn Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Wheelie</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>ShoppingBag Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Back Alt</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Forward Alt</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>ShoppingBag Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Left Alt</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Right Alt</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Throw</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>ShoppingBag Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride REady Throw</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Left Reverse Drunk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>react PepperSpray Stand</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride Left Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Window Left Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Window Right Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left Hostage C</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>react PepperSpray Move</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react shocked</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride Left Hostage B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Left Hostage A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Hostage A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Hostage B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Hostage C</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>drunk flee walk A</Name>
+		<_Editor>
+			<Category>Flee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>drunk flee walk B</Name>
+		<_Editor>
+			<Category>Flee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>defib crouch charging</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib crouch charge left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib crouch charge right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib stand charge left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>defib stand charge right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Ambulance Diversion</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand ready lowered</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Comedian Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>FireBreather Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Megaphone Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Megaphone Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>pyrobox ready</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ready left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Doorman stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Construction RoadSign Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Construction Jackhammer</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Rap Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Hydrant Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Yoga Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>TaiChi Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Quartet Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Tap Dancer Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Singer Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Piano Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Slot Machine Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>RPS Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Sketchpad Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>RPS Vampire</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Head Cover Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Head Cover Run</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Head Cover Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Laundry Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Laundry Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Tourist Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Tourist Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>support walk</Name>
+		<_Editor>
+			<Category>Support Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>support victim walk</Name>
+		<_Editor>
+			<Category>Support Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>support victim stand</Name>
+		<_Editor>
+			<Category>Support Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>support stand</Name>
+		<_Editor>
+			<Category>Support Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>support laying</Name>
+		<_Editor>
+			<Category>Support Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>heliasslt rescue</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>HeliAssault Activity</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Inmate Love Poster</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>hb stand shock A</Name>
+		<Anim_Flags>
+			<Flag>Idle Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb stand shock B</Name>
+		<Anim_Flags>
+			<Flag>Idle Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim stand shock A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim stand to shock A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim shock to stand A</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim shock to stand B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim stand shock B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hb victim stand to shock B</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hospital Bed</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>drunk walk b</Name>
+		<_Editor>
+			<Category>Drunk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>hsg stand</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg walk forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg walk back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs walk left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg walk right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg run forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg run back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg run left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hsg run right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>crouch plant bomb</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand injured</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Poker Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BlackJack Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BlackJack Dealer Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Roulette Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Gambling Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>GroundReading Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>zombie grab B biting victim</Name>
+		<Anim_Flags>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Zombie</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>react helicopter</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>hs reorient left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs reorient right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim reorient left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>hs victim reorient right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Human Shield</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>BeachTowel Lay A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BeachTowel Lay B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BeachChair Lay</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>heli Rifle Ready A</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>heli Rifle Ready B</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Helicopter</Category>
+			</_Editor>
+		<Vehicle_Anim_Seat>Rear Driver</Vehicle_Anim_Seat>
+		</State>
+	<State>
+		<Name>Smoking</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Helmet Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>YKZA Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Drive Listen To Music</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Free Fall Turn Left</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Free Fall Turn Right</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Watch Rain</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>CRIB Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>CRIB Sit Ground</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BRO Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Beer Can Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cooler Lean</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cooler Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cooler Tattoo A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cooler Tattoo B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>ShoppingBag Flee Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Carrying Item</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Umbrella Flee Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>InLine Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>grapple finish3 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish3 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Alt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Motorcycles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>tag stand UR</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tag stand UL</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tag stand LL</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>police call talk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Free Fall Flip</Name>
+		<_Editor>
+			<Category>BaseJump</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand ga</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride Left Back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Right Back</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>attack prep left</Name>
+		<_Editor>
+			<Category>Melee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>attack prep right</Name>
+		<_Editor>
+			<Category>Melee</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Fine Aim Stand</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready back left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready back left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk ready back right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy back left</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>crouch wlk rdy back right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run ready back right</Name>
+		<_Editor>
+			<Category>Weapon</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react sitting shocked</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Pool Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Pool Watch</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Craps Crouch</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lawnchair Lounge</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bum sleep</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bum Cart Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bum Cart Walk</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bench Beverage</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bench Cellphone</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bench Newspaper</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bench Lean</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Bench Laptop</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Laptop</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Newspaper</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Cellphone</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Beverage</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Ride Leftback Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Leftback Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Leftback Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Leftback Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Rightback Ready Back</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Rightback Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Rightback Ready Left</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Ride Rightback Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Lookout Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Arcade Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Pinball Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Protest Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Warmhands Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>News Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lover Sit A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lover Sit B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lapdance Sit Get</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Lapdance Stand Give</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Inmate Bang Cup</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>CameraMan Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>LGear Open</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>LGear Close</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Flyer Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Stool Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Stool Beer</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Stool Cig</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Laptop Ground</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Domino Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Guitar Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Cower A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Cower B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Cower C</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>PicnicTable Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>PicnicTable Eat</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>PicnicTable Drink</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Drink</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Chair Eat</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Sofa Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Martial Arts Practice</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>YKZA Sword Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>BeachChair Sit</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Junkie Ground</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Begger Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Suicide Stand</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Gurney Sleep A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Gurney Sleep B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>CRIB Steel Drums</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>FlashBanged</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Controller Block Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>face angry</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face death a</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face happy</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face haughty</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face inebriated</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face insane</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face joyful</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face mellow</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face pain a</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face pain b</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face death b</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face disgusted</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face evil</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face fearful</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face grumpy</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face pain c</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face quizzical</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face roguish</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face sad</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face scared</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face sleepy</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face smarmy</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face sneer</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face surprised</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand gang cust female 2</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand gang cust male 1</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand gang cust male 2</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand gang cust female 1</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cust Wrist</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Gat Injured</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Gat Injured inCar</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 3 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 3 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 2 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 2 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 1 B</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>grapple finish2 1 A</Name>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			<Flag>Use Camera Position Bone</Flag>
+			<Flag>Use Camera Lookat Bone</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Grappling</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>tag stand LR</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tag shake up</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>tag shake down</Name>
+		<_Editor>
+			<Category>Base:Tagging</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cell stand txt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell crouch walk</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Mourn Crouch</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Gardner Kneel</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk alt female 2</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Cust Stand</Name>
+		<_Editor>
+			<Category>Cust</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cell walk txt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell crouch txt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell run txt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>cell crouch walk txt</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Base</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>face blank</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>FacialExpressions</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>react Cheer 2</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>react melee watch</Name>
+		<_Editor>
+			<Category>Base:Reactions</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Backhoe Drive Ready Forward</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Reverse Turn Left</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Common</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Reverse Turn Right</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Common</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>blunt smoking B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Smoking B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>forty drinking B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run variant 4</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>cower run variant 5</Name>
+		<_Editor>
+			<Category>Base:Cower</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Blocking Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>run variant 5</Name>
+		<_Editor>
+			<Category>Run</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>stand Hacking</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hacking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Walk Hacking</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hacking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Run Hacking</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hacking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>stand ready Hacking</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Hacking</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>Drive Window Left Ready Right</Name>
+		<Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Vehicles:Automobiles</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>walk variant 16</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk alt male</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>walk variant 17</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>walk variant 15</Name>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		<Anim_Flags>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Sofa Cower A</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>Sofa Cower B</Name>
+		<_Editor>
+			<Category>LIFE</Category>
+			</_Editor>
+		<Anim_Flags>
+			<Flag>Sitting Anim</Flag>
+			</Anim_Flags>
+		</State>
+	<State>
+		<Name>custom walk male 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk male 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk male 3</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk male 4</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk male 5</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk male 6</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 7</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 3</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 4</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 5</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk female 6</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 10</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 1</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 2</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 3</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 4</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 5</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 6</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 7</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 8</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>custom walk extra 9</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Walk</Category>
+			</_Editor>
+		</State>
+	<State>
+		<Name>talk stand</Name>
+		<Anim_Flags>
+			</Anim_Flags>
+		<_Editor>
+			<Category>Talking</Category>
+			</_Editor>
+		</State>
+	<State><Name>ready sprint</Name><Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State><State><Name>pimp sprint</Name><Anim_Flags>
+			<Flag>Ready Anim</Flag>
+			</Anim_Flags>
+		</State></Table>
+
+<TableTemplates>
+	</TableTemplates>
+
+<TableDescription>
+	<Name>State</Name>
+	<Type>TableDescription</Type>
+	<Display_Name>Animation State</Display_Name>
+	<Element>
+		<Name>Name</Name>
+		<Type>String</Type>
+		<Display_Name>State Name</Display_Name>
+		<Unique>true</Unique>
+		</Element>
+	<Element>
+		<Name>Anim_Flags</Name>
+		<Type>Flags</Type>
+		<Display_Name>Animation Flags</Display_Name>
+		<Flag>Blocking Anim</Flag>
+		<Flag>Controller Block Anim</Flag>
+		<Flag>Ready Anim</Flag>
+		<Flag>Idle Anim</Flag>
+		<Flag>Flinch Anim</Flag>
+		<Flag>Turn Anim</Flag>
+		<Flag>Throw Anim</Flag>
+		<Flag>Fire Anim</Flag>
+		<Flag>Reload Anim</Flag>
+		<Flag>Drug Use Anim</Flag>
+		<Flag>Jump Anim</Flag>
+		<Flag>Takeoff/Land Anim</Flag>
+		<Flag>Failed Pulled Out Anim</Flag>
+		<Flag>Non-Strafe Variation</Flag>
+		<Flag>Failed Pullout Anim</Flag>
+		<Flag>Allow Swimming</Flag>
+		<Flag>Sitting Anim</Flag>
+		<Flag>Carrying Item</Flag>
+		<Flag>Use Camera Position Bone</Flag>
+		<Flag>Use Camera Lookat Bone</Flag>
+		</Element>
+	<Element>
+		<Name>Vehicle_Anim_Seat</Name>
+		<Type>Selection</Type>
+		<Display_Name>Vehicle Animation</Display_Name>
+		<Required>false</Required>
+		<Choice>Driver</Choice>
+		<Choice>Passenger</Choice>
+		<Choice>Rear Driver</Choice>
+		</Element>
+	<ReferencedBy>GML1.xtbl</ReferencedBy>
+	<ReferencedBy>GML4.xtbl</ReferencedBy>
+	<ReferencedBy>PFL1.xtbl</ReferencedBy>
+	<ReferencedBy>PML1.xtbl</ReferencedBy>
+	<ReferencedBy>CML1.xtbl</ReferencedBy>
+	</TableDescription>
+
+<EntryCategories>
+	<Category>
+		<Name>Ambulance Diversion</Name>
+		</Category>
+	<Category>
+		<Name>Base</Name>
+		<Category>
+			<Name>Carry</Name>
+			</Category>
+		<Category>
+			<Name>Cleansweep</Name>
+			</Category>
+		<Category>
+			<Name>Cower</Name>
+			</Category>
+		<Category>
+			<Name>Dance</Name>
+			</Category>
+		<Category>
+			<Name>Flashing</Name>
+			</Category>
+		<Category>
+			<Name>Idles</Name>
+			</Category>
+		<Category>
+			<Name>Lean</Name>
+			</Category>
+		<Category>
+			<Name>Lean In Car</Name>
+			</Category>
+		<Category>
+			<Name>Lounge</Name>
+			</Category>
+		<Category>
+			<Name>Reactions</Name>
+			</Category>
+		<Category>
+			<Name>Sex</Name>
+			</Category>
+		<Category>
+			<Name>Sitting</Name>
+			</Category>
+		<Category>
+			<Name>Sleep</Name>
+			</Category>
+		<Category>
+			<Name>Streaking</Name>
+			</Category>
+		<Category>
+			<Name>Tagging</Name>
+			</Category>
+		</Category>
+	<Category>
+		<Name>BaseJump</Name>
+		</Category>
+	<Category>
+		<Name>Basic</Name>
+		</Category>
+	<Category>
+		<Name>Beer</Name>
+		</Category>
+	<Category>
+		<Name>Body Carry</Name>
+		</Category>
+	<Category>
+		<Name>Breakdancer</Name>
+		</Category>
+	<Category>
+		<Name>Cameraman</Name>
+		</Category>
+	<Category>
+		<Name>Combat</Name>
+		</Category>
+	<Category>
+		<Name>CrowdControl</Name>
+		</Category>
+	<Category>
+		<Name>Cust</Name>
+		</Category>
+	<Category>
+		<Name>Disorderly Conduct</Name>
+		</Category>
+	<Category>
+		<Name>Driver</Name>
+		</Category>
+	<Category>
+		<Name>Driving</Name>
+		</Category>
+	<Category>
+		<Name>Drunk</Name>
+		</Category>
+	<Category>
+		<Name>Extortion</Name>
+		</Category>
+	<Category>
+		<Name>FacialExpressions</Name>
+		</Category>
+	<Category>
+		<Name>Fall</Name>
+		</Category>
+	<Category>
+		<Name>Flee</Name>
+		</Category>
+	<Category>
+		<Name>FUZZ</Name>
+		</Category>
+	<Category>
+		<Name>Gambling</Name>
+		</Category>
+	<Category>
+		<Name>Grappling</Name>
+		</Category>
+	<Category>
+		<Name>Guitar Player</Name>
+		</Category>
+	<Category>
+		<Name>Hacking</Name>
+		</Category>
+	<Category>
+		<Name>HeliAssault Activity</Name>
+		</Category>
+	<Category>
+		<Name>Helicopter</Name>
+		</Category>
+	<Category>
+		<Name>Hitman</Name>
+		</Category>
+	<Category>
+		<Name>Hospital Bed</Name>
+		</Category>
+	<Category>
+		<Name>Human Shield</Name>
+		</Category>
+	<Category>
+		<Name>Interrogation</Name>
+		</Category>
+	<Category>
+		<Name>Jogger</Name>
+		</Category>
+	<Category>
+		<Name>LIFE</Name>
+		</Category>
+	<Category>
+		<Name>Melee</Name>
+		</Category>
+	<Category>
+		<Name>Melee Grab</Name>
+		</Category>
+	<Category>
+		<Name>Motorcycle</Name>
+		</Category>
+	<Category>
+		<Name>Motorcycle Riding</Name>
+		</Category>
+	<Category>
+		<Name>new_Vehicle</Name>
+		</Category>
+	<Category>
+		<Name>Panhandling</Name>
+		</Category>
+	<Category>
+		<Name>Pipe Bomb</Name>
+		</Category>
+	<Category>
+		<Name>Preacher</Name>
+		</Category>
+	<Category>
+		<Name>Protester</Name>
+		</Category>
+	<Category>
+		<Name>Racergirl</Name>
+		</Category>
+	<Category>
+		<Name>Rascal</Name>
+		</Category>
+	<Category>
+		<Name>Riding</Name>
+		</Category>
+	<Category>
+		<Name>Run</Name>
+		</Category>
+	<Category>
+		<Name>Security</Name>
+		</Category>
+	<Category>
+		<Name>Stripper</Name>
+		</Category>
+	<Category>
+		<Name>Sunbather</Name>
+		</Category>
+	<Category>
+		<Name>Support Walk</Name>
+		</Category>
+	<Category>
+		<Name>Talking</Name>
+		</Category>
+	<Category>
+		<Name>TearGas</Name>
+		</Category>
+	<Category>
+		<Name>Tourist</Name>
+		</Category>
+	<Category>
+		<Name>Tribal</Name>
+		</Category>
+	<Category>
+		<Name>Vandalism</Name>
+		</Category>
+	<Category>
+		<Name>Vehicle Enter</Name>
+		</Category>
+	<Category>
+		<Name>Vehicle Surfing</Name>
+		</Category>
+	<Category>
+		<Name>Vehicles</Name>
+		<Category>
+			<Name>Automobiles</Name>
+			</Category>
+		<Category>
+			<Name>Common</Name>
+			</Category>
+		<Category>
+			<Name>Motorcycles</Name>
+			</Category>
+		</Category>
+	<Category>
+		<Name>Video Camera</Name>
+		</Category>
+	<Category>
+		<Name>Walk</Name>
+		</Category>
+	<Category>
+		<Name>Weapon</Name>
+		</Category>
+	<Category>
+		<Name>Yakuza</Name>
+		</Category>
+	<Category>
+		<Name>Zombie</Name>
+		</Category>
+	</EntryCategories>
+</root>
