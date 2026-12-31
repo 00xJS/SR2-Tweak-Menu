@@ -134,6 +134,8 @@ end
 -- loading is part of the shot's own movement, not a reload, so the record's flag doesn't stop it.
 local SLOW, BETWEEN = 1000, 600
 local delay_rec, slow
+-- Do this kind of gun, pistols and shotguns, wait after a shot by themselves? (Their own trigger: 0 or 2.)
+local function pauses(rec) return (original("shot_delay", rec + 0xCC) or read_u32(rec + 0xCC)) % 2 == 0 end
 local function shot_delay(p)
   local rec = held_weapon(p)
   if rec ~= delay_rec then
@@ -146,17 +148,30 @@ local function shot_delay(p)
   if want and want ~= own then hold("shot_delay", rec + 0xEE, "u16", want) else release("shot_delay") end
   -- The trigger (record + 0xCC): 0 fires once per click, and 0 and 2 both make you wait 0.3 s more after a shot
   -- (0x009C0867). With Rapid fire it is the machine pistol's, which has neither. Not the launchers.
-  if want and not slow and F.on("fire") and (original("shot_delay", rec + 0xCC) or read_u32(rec + 0xCC)) % 2 == 0 then
+  if want and not slow and F.on("fire") and pauses(rec) then
     local auto = weapon_record("tec9")
     if auto and read_u32(auto + 0xCC) ~= 0 then hold("shot_delay", rec + 0xCC, "u32", read_u32(auto + 0xCC)) end
   end
-  return slow
+  return slow or false
 end
 -- The movement he is in (animation object at human + 0x5E0, its number at + 0x164) is a shot: 0x546 in the game's table.
 local function in_a_shot(p)
   local anim = read_u32(p + 0x5E0)
   local n = anim ~= 0 and read_u32(anim + 0x164) or 0xFFFFFFFF
   return n < 0x400 and read_u32(0x00E90E44 + n * 12) == 0x546
+end
+-- Rapid fire's other half: guns with that pause also play a movement after each shot (pump, bolt, recoil) that keeps the
+-- next one waiting, and some even fire less with the machine pistol's trigger alone. It ends 60 ms after the shot.
+local function fire_row()
+  return { id = "fire", label = "Rapid fire", kind = "toggle",
+    help = "The gun in your hand fires as fast as it can. Hold the button: pistols and shotguns keep firing too (and everyone's of the same kind).",
+    update = function(ctx, p)
+      if shot_delay(p) ~= false or not pauses(delay_rec) then return end
+      local w = read_u32(read_u32(p + 0x10CC) + 0xC4)
+      local ago = read_u32(0x00E843AC) - read_u32(w + 0x38)
+      if ago >= 60 and ago < 3000 and in_a_shot(p) then wml.callx(0x009707C0, { ecx = p }, 1, wml.f2u(0.05), 0) end
+    end,
+    off = function(ctx, p) shot_delay(p) end }
 end
 local function no_reload_row()
   local row = gun_flag_row("no_reload", "No reload",
@@ -177,6 +192,23 @@ local function no_reload_row()
   end
   row.off = function(ctx, p) flag_off(ctx, p); shot_delay(p); cut_for = nil end
   return row
+end
+
+-- Perfect aim: the game's own switch, and the spread of the gun in your hand (record + 0x1A0 smallest, + 0x1A4 widest;
+-- PlayerWeaponSpread, so only yours) down to a fiftieth. Shotguns (several pellets, + 0x19C) keep their pattern.
+local function perfect_aim_row()
+  local on_rec, due = nil, 0
+  return { id = "perfect_aim", label = "Perfect aim", kind = "toggle",
+    help = "Every bullet goes where you aim, on the run and in long bursts too. Shotguns keep their pattern.",
+    update = function(ctx, p)
+      if F.tick >= due then due = F.tick + 300; G.lua("set_perfect_aim(LOCAL_PLAYER, true)") end
+      local rec = held_weapon(p)
+      if rec == on_rec then return end
+      release("perfect_aim"); on_rec = rec
+      if not rec or read_u32(rec + 0x19C) > 1 then return end
+      for _, at in ipairs({ rec + 0x1A0, rec + 0x1A4 }) do hold("perfect_aim", at, "f32", read_f32(at) * 0.02) end
+    end,
+    off = function() G.lua("set_perfect_aim(LOCAL_PLAYER, false)") release("perfect_aim"); on_rec, due = nil, 0 end }
 end
 
 -- An explosion at x, y, z, of the kind the named weapon makes: put into the game's own list of waiting explosions, as
@@ -370,11 +402,10 @@ function M.setup(features)
         G.lua('local w = inv_item_get_equipped_item(LOCAL_PLAYER) if w and w ~= "" then inv_item_add_ammo(LOCAL_PLAYER, w, 9999) end')
       end },
     no_reload_row(),
-    { id = "fire", label = "Rapid fire", kind = "toggle",
-      help = "The gun in your hand fires as fast as it can. Hold the button: pistols and shotguns keep firing too (and everyone's of the same kind).",
-      update = function(ctx, p) shot_delay(p) end, off = function(ctx, p) shot_delay(p) end },
+    fire_row(),
     gun_row("one_hit", "One-hit kill", "The gun in your hand kills people in one hit (everyone's of the same kind too).",
       function(rec) hold("one_hit", rec + 0x108, "f32", 100000); hold("one_hit", rec + 0x114, "f32", 100000) end),
+    perfect_aim_row(),
     gun_row("harder_hits", "Heavy knockback", "Shots knock people down and throw them further.",
       function(rec) hold("harder_hits", rec + 0x228, "f32", read_f32(rec + 0x228) * 8) end),
     { id = "rocket_ammo", label = "Rocket ammo", kind = "toggle",
@@ -544,7 +575,7 @@ function M.setup(features)
       off = function() release("freeze_world") end },
   })
 
-  -- The rewards' damage resistances (bullet, explosion, vehicle, fire): the
+  -- The rewards' damage resistances (bullet, explosion, vehicle): the
   -- incoming damage multiplier, 0 = none. They're saved with your game, so a
   -- save made while one is on keeps it until you switch it off again.
   local function resist_row(id, label, src, what, more)
@@ -557,7 +588,6 @@ function M.setup(features)
     resist_row("reward_bulletproof", "Bulletproof", 0, "Bullets"),
     resist_row("reward_blastproof", "Explosion-proof", 1, "Explosions", " Being thrown over still hurts: No ragdoll stops that."),
     resist_row("reward_crashproof", "Crash-proof", 2, "Being hit by vehicles"),
-    resist_row("reward_fireproof", "Fireproof", 3, "Fire"),
   })
   -- Rocket ammo: a rocket's explosion where a bullet ended, at most eight a second. A bullet that hit nothing ends at
   -- the gun's range (record + 0xE0): no blast there.

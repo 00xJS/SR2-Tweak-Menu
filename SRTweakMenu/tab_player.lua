@@ -102,11 +102,6 @@ return function(F, G)
         for _, team in ipairs(G.GANGS) do G.lua("notoriety_force_no_spawn(%s, false)", team) end
         G.lua("ambient_gang_spawn_enable(true)")
       end },
-    { id = "no_bust", label = "Never busted", kind = "toggle", every = 300,
-      help = "The police can't arrest you.",
-      update = function() G.lua("set_player_can_be_busted(LOCAL_PLAYER, false)") end,
-      off = function() G.lua("set_player_can_be_busted(LOCAL_PLAYER, true)") end },
-
     F.page("player_bodyguards", "Bodyguards", "Bodyguards and homies: spawn them, dismiss them, how many you can have.", {
       ENGINE.bodyguard_row(),
       ENGINE.bodyguard_weapon_row(),
@@ -122,10 +117,6 @@ return function(F, G)
       help = "You don't get knocked down.",
       update = function() G.lua("character_allow_ragdoll(LOCAL_PLAYER, false)") end,
       off = function() G.lua("character_allow_ragdoll(LOCAL_PLAYER, true)") end },
-    { id = "perfect_aim", label = "Perfect aim", kind = "toggle", every = 300,
-      help = "Every shot goes where you aim.",
-      update = function() G.lua("set_perfect_aim(LOCAL_PLAYER, true)") end,
-      off = function() G.lua("set_perfect_aim(LOCAL_PLAYER, false)") end },
     { id = "walk_variant", label = "Walk style", kind = "list", items = variant_list(VARIANTS.WALK), nosave = true,
       help = "How you walk. Enter puts it on.",
       run = function(ctx, p, v, it)

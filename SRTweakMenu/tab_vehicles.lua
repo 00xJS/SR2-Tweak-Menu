@@ -17,10 +17,6 @@ return function(F, G)
   end
 
   F.category("Vehicles", {
-    car_toggle("bulletproof", "Bulletproof glass", "Bullets don't go through your windows.",
-      "vehicle_set_bulletproof_glass(v, true)", "vehicle_set_bulletproof_glass(v, false)"),
-    car_toggle("never_flat", "Bulletproof tires", "Your tires never go flat.",
-      "vehicle_never_flatten_tires(v, true)", "vehicle_never_flatten_tires(v, false)"),
     car_toggle("no_fling", "No explosion fling", "Explosions don't throw your vehicle.",
       "vehicle_prevent_explosion_fling(v, true)", "vehicle_prevent_explosion_fling(v, false)"),
     { id = "sirens", label = "Sirens", kind = "toggle", needs = "vehicle",

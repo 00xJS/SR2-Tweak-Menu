@@ -18,7 +18,6 @@ local PLACE = {
   { page = "vehicles_look", rows = { "sirens" } },
   { page = "vehicles_handling", rows = { "acceleration" } },
   { tab = "World", after = "low_gravity", rows = { "gravity", "game_speed" } },
-  { page = "settings_unlocks", rows = { "reward_fireproof" } },
   { tab = "Vehicles", after = "spawn_vehicle", rows = { "vehicle_cheats" } },
   { tab = "Vehicles", after = "garage", rows = { "garage_this" } },
   { page = "world_people", rows = { "traffic_density", "ped_war", "drunk", "evil_cars", "raining_peds", "super_saints", "bushwick" } },

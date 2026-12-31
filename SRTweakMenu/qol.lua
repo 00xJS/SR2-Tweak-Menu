@@ -377,7 +377,7 @@ function Q.setup(features)
       MELEE, S("no_melee_lock_on", false)),
     patch_row("car_reload", "Reload in cars", "Reload while driving or riding, with your usual reload button. From the next time you get in.",
       CAR_RELOAD, S("reload_in_cars", false)),
-    patch_row("reload_sprint", "Reload while sprinting", "Reload on the run, as in SR1.", SPRINT_RELOAD, S("reload_while_sprinting", false)),
+    patch_row("reload_sprint", "Reload while sprinting", "A reload you've begun goes on when you start to sprint: press reload, then run.", SPRINT_RELOAD, S("reload_while_sprinting", false)),
     patch_row("switch_any", "Switch weapons any time", "Change weapons while sprinting and in other moves the game blocks.",
       SWITCH_ANY, S("weapon_switch_any_time", false)),
     -- (applied every frame in Q.after_update)

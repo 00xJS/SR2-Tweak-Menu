@@ -202,10 +202,6 @@ local function steps(F)
     local _, voice = G.vint("tweak_out(pcr_get_current_voice_number())")
     say("  voice: %s", tostring(voice))
     if type(voice) ~= "number" then problem("the voice number couldn't be read") end
-    local skin = body.skin_current()
-    local colors = body.skin_count()
-    say("  skin color: %s of %d", skin == nil and "none" or tostring(skin), colors)
-    if colors == 0 then problem("the skin colors couldn't be read") end
     local total = 0
     for _, set in ipairs({ "global gender", "global body", "crown", "forehead", "brow", "eyes", "nose",
       "cheekbones", "ears", "chin", "mouth", "jaw" }) do

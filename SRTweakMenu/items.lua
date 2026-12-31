@@ -189,20 +189,6 @@ function I.setup(features)
         hold("cash_drop", 0x0279770C, "f32", it.v / 100); hold("cash_drop", 0x02797710, "f32", it.v / 100)
       end,
       off = function() release("cash_drop") end },
-    { id = "no_guns", label = "Gangs and police without guns", kind = "toggle", needs = "none",
-      help = "Gang members and police come at you with bats, knives and nightsticks. People already out keep what they have.",
-      update = function()
-        if held.no_guns then return end
-        local n = read_u32(0x02526C78)
-        if n > 200 then return end
-        for i = 0, n - 1 do
-          local r = 0x00F60D90 + i * 0x674
-          for _, team in ipairs({ 1, 2, 3, 5, 6 }) do
-            for _, cat in ipairs({ 1, 2 }) do hold("no_guns", r + 0x14 + team * 0xCC + cat * 0x44, "u8", 0) end
-          end
-        end
-      end,
-      off = function() release("no_guns") end },
     { id = "gang_civ_cars", label = "Gangs drive ordinary cars", kind = "toggle", needs = "none",
       help = "Gang members drive ordinary cars, not their gang rides. Cars already on the road keep theirs.",
       update = function()

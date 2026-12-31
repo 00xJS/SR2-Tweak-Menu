@@ -11,11 +11,11 @@ local function rd(a, n) local v = 0 for i = n - 1, 0, -1 do v = (v << 8) | (mem[
 local function wr(a, n, v) for i = 0, n - 1 do mem[a + i] = v & 0xFF; v = v >> 8 end end
 local function wide(a, text) for i = 1, #text do wr(a + (i - 1) * 2, 2, text:byte(i)) end wr(a + #text * 2, 2, 0) end
 
--- The character: morphs by set, skin, hair by area, voice.
+-- The character: morphs by set, hair by area, voice.
 local SETS = { nose = { "bridge width", "nose depth" }, jaw = { 7 } }
 local morphs = { ["global gender/body gender"] = 0.2, ["global body/body fat"] = 0.4, ["global body/body muscle"] = 0.6,
   ["global body/old"] = 0.1, ["nose/bridge width"] = 0.3, ["nose/nose depth"] = 0.7, ["jaw/7"] = 0.5 }
-local skin, voice, listed = 2, 1, {}
+local voice, listed = 1, {}
 local hair = { [0] = { 4, 1, 2 }, { -2, -1, -1 }, { 3, 5, 5 }, { -2, -1, -1 }, { 1, 0, 0 } }
 local buffers = {}
 -- What each customization slot wears: { item, variant, colours, c0, c1, c2, wear, logo, logo colour }.
@@ -122,12 +122,6 @@ wml = {
     local value
     s, id, value = code:match('^pcr_apply_morph_value%("([^"]+)", "?([^",]+)"?, ([%d.]+)%)$')
     if s then morphs[s .. "/" .. id] = tonumber(value) return true end
-    if code:find("pcr_report_skin_colors", 1, true) then return true, 3 end
-    if code:find("tweak_out(row[1], row[2], row[3], row[4])", 1, true) then
-      return true, 0, false, "A", skin == 0, 1, false, "B", skin == 1, 2, false, "C", skin == 2
-    end
-    id = code:match("^pcr_change_skin_color%((%d+)%)$")
-    if id then skin = tonumber(id) return true end
     local area = code:match("pcr_get_hair_info%((%d+)%)")
     if area then return true, table.unpack(hair[tonumber(area)]) end
     local a, b, c, d = code:match("^pcr_change_hair%((%d+), (%-?%d+), (%d+), (%d+)%)")
@@ -158,7 +152,7 @@ assert(row(page, "Save to this slot").run():find("^Saved"))
 assert(page.rows[1].options[1]:find("saved"))
 -- Change everything, then load the slot.
 for key in pairs(morphs) do morphs[key] = 0.9 end
-skin, voice, hair[0], hair[2] = 0, 3, { 9, 9, 9 }, { -2, -1, -1 }
+voice, hair[0], hair[2] = 3, { 9, 9, 9 }, { -2, -1, -1 }
 worn[8], worn[14], worn[20] = { 5, 0, 0, -1, -1, -1, 0, -1, -1 }, nil, { 2, 0, 0, -1, -1, -1, 0, -1, -1 }
 assert(row(page, "Save to this slot").run():find("Press again"))   -- a filled slot asks first
 page.rows[1].v = 2; page.rows[1].change()
@@ -168,7 +162,7 @@ for _ = 1, 200 do looks.update(P) end
 assert(looks.status() == "DONE", looks.status())
 assert(math.abs(morphs["global gender/body gender"] - 0.2) < 0.001 and math.abs(morphs["nose/nose depth"] - 0.7) < 0.001
   and math.abs(morphs["jaw/7"] - 0.5) < 0.001 and math.abs(morphs["global body/old"] - 0.1) < 0.001)
-assert(skin == 2 and voice == 1 and hair[0][1] == 4 and hair[0][2] == 1 and hair[2][1] == 3)
+assert(voice == 1 and hair[0][1] == 4 and hair[0][2] == 1 and hair[2][1] == 3)
 -- The clothes came back, with the coat's colours; the chain put on since is gone.
 assert(worn[8] and worn[8][1] == 3 and worn[8][3] == 2 and worn[8][4] == 4 and worn[8][5] == 5 and worn[8][6] == -1, "coat")
 assert(worn[14] and worn[14][1] == 7 and worn[14][7] == 1, "shoes and their wear option")

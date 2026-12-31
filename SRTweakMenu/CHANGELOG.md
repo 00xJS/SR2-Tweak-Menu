@@ -6,8 +6,8 @@ Fixed
 - **Paint vehicle** and **Secondary color** said no to some ordinary cars, such as the Zimos and the Bootlegger. They look for the car's own paint slots now.
 - **Nitrous in every vehicle** gave nothing. Now every vehicle you drive speeds up while you hold the game's nitrous button.
 - **No reload**: rocket launchers still loaded a new rocket after every shot. Now it's rocket after rocket. All 24 guns were tried in the game: none reloads and the clip stays as it is.
-- **Rapid fire** did nothing for pistols and shotguns, because they fire once per click. They keep firing now while you hold the button, and guns with a pause after each shot lose it. Rocket launchers stay at one rocket per click.
-- **Skin Color** couldn't be opened with some characters.
+- **Rapid fire** did nothing for pistols and shotguns, because they fire once per click. They keep firing now while you hold the button, and guns with a pause or a movement after each shot lose it. Rocket launchers stay at one rocket per click.
+- **Perfect aim** hardly changed anything. It now takes away the spread of the gun in your hand. Shotguns keep their pattern.
 - **Kill Everyone** missed most of the people about.
 - **Less stiff cars** hardly did anything. Its damping can go down to none now.
 
@@ -19,6 +19,8 @@ Removed, because they did nothing in the game
 - **No 100 mph limit**: it lifted nothing. Extra top speed does.
 - **No screen blur**: the blur it switched off is never on.
 - **Tank mode**: cars you hit went no further than without it. **Vehicle smash**, on the same page, is the game's own cheat for that.
+- **Fireproof**, **Never busted**, **Gangs and police without guns**, **Bulletproof glass** and **Bulletproof tires**: measured in the game, none of them could be shown to protect you.
+- **Skin Color**: the game only knows its skin colors at the plastic surgeon. Change it there.
 
 # 0.6.2
 

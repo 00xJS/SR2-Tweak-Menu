@@ -538,8 +538,29 @@ if arg[1] == "--native" then
       F.items.fire.v = true frame() assert(rd(record + 0xCC, 4) == 3)
       F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 75)
       wr(record + 0xCC, 4, 2) F.items.fire.v = true frame() assert(rd(record + 0xCC, 4) == 3, "the pause after a shot goes")
-      F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 2) wr(record + 0xCC, 4, 0)
-      assert(not F.items.tank)
+      do -- (the movement after the shot is ended early, only for these guns)
+        local cuts, inner = 0, wml.callx
+        wml.callx = function(address, regs, ...)
+          if address == 0x009707C0 then local n, blend = ... assert(regs.ecx == p and n == 1 and wml.u2f(blend) < 0.06) cuts = cuts + 1 return 0 end
+          return inner(address, regs, ...)
+        end
+        wr(0x14400000 + 0x164, 4, 165) wr(weapon + 0x38, 4, 60000) wr(0x00E843AC, 4, 60040) frame() assert(cuts == 0)
+        wr(0x00E843AC, 4, 60070) frame() assert(cuts == 1)
+        wr(0x14400000 + 0x164, 4, 5) frame() assert(cuts == 1)
+        F.items.fire.v = false frame() assert(rd(record + 0xCC, 4) == 2)
+        wr(0x14400000 + 0x164, 4, 165) wr(record + 0xCC, 4, 1) F.items.fire.v = true frame() assert(cuts == 1 and rd(record + 0xCC, 4) == 1)
+        wml.callx = inner
+      end
+      F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 75) wr(record + 0xCC, 4, 0)
+      for _, id in ipairs({ "tank", "reward_fireproof", "no_guns", "no_bust", "bulletproof", "never_flat" }) do assert(not F.items[id], id) end
+      -- Perfect aim: the held gun's spread, put back with the gun and with the row; not for shotguns
+      wr(record + 0x19C, 4, 1) wml.write_f32(record + 0x1A0, 0.5) wml.write_f32(record + 0x1A4, 2.0)
+      F.items.perfect_aim.v = true frame() frame()
+      assert(math.abs(f32(record + 0x1A0) - 0.01) < 1e-6 and math.abs(f32(record + 0x1A4) - 0.04) < 1e-6)
+      wr(weapon + 8, 4, bat) frame() assert(f32(record + 0x1A4) == 2.0) wr(weapon + 8, 4, record) frame()
+      F.items.perfect_aim.v = false frame() assert(f32(record + 0x1A0) == 0.5 and f32(record + 0x1A4) == 2.0)
+      wr(record + 0x19C, 4, 8) F.items.perfect_aim.v = true frame() assert(f32(record + 0x1A4) == 2.0)
+      F.items.perfect_aim.v = false frame() wr(record + 0x19C, 4, 0)
       F.items.fire.v = true wr(record + 0xEE, 2, 2000) wr(weapon + 8, 4, bat) frame() wr(weapon + 8, 4, record) frame()
       assert(rd(record + 0xCC, 4) == 0 and rd(record + 0xEE, 2) == 250, "a launcher keeps one rocket per click")
       F.items.fire.v = false frame() assert(rd(record + 0xEE, 2) == 2000)
