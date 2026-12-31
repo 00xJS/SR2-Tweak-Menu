@@ -3,7 +3,7 @@
 -- cash_add / cash_remove, owned cribs, and a death with Limited Cash on.
 package.path = "SRTweakMenu/?.lua"
 local scratch = (os.getenv("TEMP") or ".") .. "\\sr2_tweak_menu_test"
-os.execute('mkdir "' .. scratch .. '" 2>nul')
+os.execute('mkdir "' .. scratch .. '" 2>' .. (package.config:sub(1, 1) == "\\" and "nul" or "/dev/null"))
 os.remove(scratch .. "\\saved_presets.lua")
 
 local mem = {}

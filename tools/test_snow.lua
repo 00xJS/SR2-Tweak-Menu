@@ -5,7 +5,7 @@ package.path = "SRTweakMenu/?.lua"
 local mem, sent = {}, {}
 local function rd(a, n) local v = 0 for i = n - 1, 0, -1 do v = v << 8 | (mem[a + i] or 0) end return v end
 local function wr(a, n, v) for i = 0, n - 1 do mem[a + i] = v & 255; v = v >> 8 end end
-local held, refs = {}, {}
+local held, refs, drawn = {}, {}, 0
 wml = {
   log = function() end, mod_folder = ".",
   read_u8 = function(a) return rd(a, 1) end, read_u16 = function(a) return rd(a, 2) end, read_u32 = function(a) return rd(a, 4) end,
@@ -14,12 +14,17 @@ wml = {
   write_f32 = function(a, v) wr(a, 4, (string.unpack("<I4", string.pack("<f", v)))) end,
   read_string = function(a, max) local t = {} for i = 0, max - 1 do local c = rd(a + i, 1) if c == 0 then break end t[#t + 1] = string.char(c) end return table.concat(t) end,
   patch = function(a, b) for i = 1, #b do mem[a + i - 1] = b:byte(i) end end,
-  script = function(code) sent[#sent + 1] = code return true end,
+  script = function(code)
+    sent[#sent + 1] = code
+    local n = code:match("set_weather%((%-?%d+)")
+    if n then wr(0x02526E14, 4, n == "-1" and 0 or 0x400000 + n * 0xD8) end
+    return true
+  end,
   snow = function(what, t, v)
     if what == "white" or what == "flakes" then
       if held[t] then return nil, "already changed" end
       if refs[t] == "video" then return nil, "only in video memory" end
-      assert(refs[t], "a texture that isn't there"); held[t] = what .. (what == "white" and v or "") return true
+      assert(refs[t], "a texture that isn't there"); held[t] = what .. (what == "white" and v or ""); drawn = what == "flakes" and v or drawn return true
     end
     local n = 0
     for k in pairs(held) do if what == "back" and (not t or k == t) or what == "sweep" and not refs[k] then held[k] = nil; n = n + 1 end end
@@ -36,7 +41,7 @@ for i = 0, 2 do
   for _, c in ipairs({ 4, 24, 44 }) do for k = 0, 3 do wml.write_f32(0x500000 + i * 64 + c + k * 4, 1 + i + k) end wr(0x500000 + i * 64 + c + 16, 4, i) end
 end
 wr(A.SPLASHES[1], 4, 11); wr(A.SPLASHES[2], 4, 12)
-for a, op in pairs({ [0x47393A] = 0x05D9, [0x47444A] = 0x05D9, [0x47725E] = 0x1DD8 }) do wr(a, 2, op); wr(a + 2, 4, 0x02526D74) end
+for a, op in pairs({ [0x47393A] = 0x05D9, [0x47444A] = 0x05D9, [0x47725E] = 0x1DD8, [0x435A4F] = 0x1DD8, [0x913EEC] = 0x1DD8, [0x9365F8] = 0x1DD8, [0x943BB7] = 0x1DD8 }) do wr(a, 2, op); wr(a + 2, 4, 0x02526D74) end
 -- pictures: 0..2 rain, then the city's
 local LIST = { "rain_light.tga", "rain_med.tga", "rain_heavy.tga", "ter_asphalt01_co.tga", "gegrass01_gs.tga", "brick_wall_co.tga", "ter_asphalt01_n.tga", "ter_whitestrp_co.tga", "sr2_sidewalk_co.tga", "unloaded_road_co.tga" }
 wr(A.PICTURES, 4, #LIST); wr(A.PICTURE_TABLE, 4, 0x600000)
@@ -80,7 +85,15 @@ wr(0x610000 + 6 * 256 + 0x2C, 4, tex["brick_wall_co.tga0"]); wr(0x610000 + 5 * 2
 -- ground off: only the flakes stay
 F.items.snow_air_only.v = true run(40)
 local n = 0 for t, what in pairs(held) do n = n + 1 assert(what == "flakes") end assert(n == 1)
-F.items.snow_air_only.v = false F.items.snow_amount.v = 3 run(60) assert(held[gone] and wml.read_f32(A.RAIN_HOLD) == 1)
+F.items.snow_air_only.v = false F.items.snow_amount.v = 3 run(60) assert(drawn == 1100 and held[tex["rain_heavy.tga0"]] == "flakes" and held[gone] and wml.read_f32(A.RAIN_HOLD) == 1)
+-- a save is loaded: the game's own weather is back, ours follows; a mission's or the World tab's stays
+local asked = #sent wr(A.FORCED, 4, 0) run(60) assert(#sent == asked + 1 and sent[#sent] == "set_weather(5, true)") run(200) assert(#sent == asked + 1)
+wr(A.FORCED, 4, 0) F.items.weather.v = 3 run(120) assert(#sent == asked + 1) F.items.weather.v = 1 run(60)
+assert(rd(0x435A51, 4) == A.ZERO and rd(0x943BB9, 4) == A.ZERO)
+for n, w in pairs({ ["tt_sdwalkbrick01d_co.tga"] = 1, ["tt_sdwalkbrick01n_co.tga"] = 0, ["ttbricktrmsdwlkd_co.tga"] = 1, ["ter_btoppatchsewer_co.tga"] = 0.8,
+  ["ter_btoppatchsewer_n_co.tga"] = 0, ["parklinediag_co.tga"] = 0.8, ["sq_brick_blocks_s.tga"] = 0, ["redbricka01_co.tga"] = 0 }) do
+  assert(M.weight(n) == w, n .. " " .. M.weight(n))
+end
 -- off: all as it was
 it.off() assert(not next(held) and sent[#sent] == "set_weather(-1, false)")
 wr(A.RAIN_HOLD, 4, 0)

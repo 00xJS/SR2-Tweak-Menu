@@ -125,16 +125,8 @@ local function file_size(path)
   f:close()
   return size
 end
-local function ini_version()
-  local f = io.open(wml.mod_folder .. "\\mod.ini", "r")
-  if not f then return "?" end
-  for line in f:lines() do
-    local v = line:match("^%s*version%s*=%s*(.-)%s*$")
-    if v then f:close() return v end
-  end
-  f:close()
-  return "?"
-end
+-- (not from mod.ini: an update keeps the player's old file)
+local function ini_version() return "1.0" end
 
 -- ---------------------------------------------------------------- steps
 local function steps(F)
@@ -211,8 +203,9 @@ local function steps(F)
     say("  voice: %s", tostring(voice))
     if type(voice) ~= "number" then problem("the voice number couldn't be read") end
     local skin = body.skin_current()
-    say("  skin color: %s", tostring(skin))
-    if skin == nil then problem("the skin color couldn't be read") end
+    local colors = body.skin_count()
+    say("  skin color: %s of %d", skin == nil and "none" or tostring(skin), colors)
+    if colors == 0 then problem("the skin colors couldn't be read") end
     local total = 0
     for _, set in ipairs({ "global gender", "global body", "crown", "forehead", "brow", "eyes", "nose",
       "cheekbones", "ears", "chin", "mouth", "jaw" }) do

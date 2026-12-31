@@ -21,11 +21,14 @@ local A = {
   RAIN_HELD = 0x02526D78, RAIN_HOLD = 0x02526D7C,     -- u8: use this density, whatever the weather says
   SPLASHES = { 0x00F99904, 0x00F99908 },              -- the effects rain makes on the ground and round you
   PICTURES = 0x02348908, PICTURE_TABLE = 0x0234890C,
+  FORCED = 0x02526E14,                                -- the weather set_weather holds, 0 when the game picks its own
   ZERO = 0x00DD2750,                                  -- a 0.0 among the game's constants
 }
 M.A = A
 -- Where the game's sound reads how hard it rains: `at` holds the address it reads.
-local HEARD = { { 0x0047393A, "\xD9\x05" }, { 0x0047444A, "\xD9\x05" }, { 0x0047725E, "\xD8\x1D" } }
+local HEARD = { { 0x0047393A, "\xD9\x05" }, { 0x0047444A, "\xD9\x05" }, { 0x0047725E, "\xD8\x1D" },
+  -- and where people ask whether it rains (over 0.25: umbrellas up, running for a roof)
+  { 0x00435A4F, "\xD8\x1D" }, { 0x00913EEC, "\xD8\x1D" }, { 0x009365F8, "\xD8\x1D" }, { 0x00943BB7, "\xD8\x1D" } }
 local RAIN_NOW = 0x02526D74
 
 local function ptr(a) return a >= 0x10000 and a < 0xFFFF0000 and a & 3 == 0 end
@@ -43,6 +46,10 @@ local NO = { "wall", "light", "lamp", "sign", "pole", "sewer", "window", "door",
   "int_", "_int", "interior", "ceil", "carpet", "rug", "broad", "roofund", "roofedge", "barrier", "cone_", "guard", "snowman", "minimap", "map_" }
 -- (normal maps, shine and the like aren't colours)
 local OTHER = { n = 1, nm = 1, nrm = 1, norm = 1, normal = 1, sp = 1, spec = 1, s = 1, gl = 1, glow = 1, b = 1, bump = 1, refl = 1, env = 1, mask = 1, r = 1 }
+-- Seen dark in the snow in the first test: brick and tile walks, parking marks. Their bumps and shine
+-- end in 01n / 01s before the kind (_co), and stay.
+local ALSO = { "sdwa?lk", "sdwlk", "^al_pave", "groundbrick", "groundtest", "asphault", "^plot_", "parkline", "dirtrock", "dirtgrowth", "woodchips",
+  "toppatchsewer", "^sq_redwalk", "^ct_ground" }
 local LIGHTER = { "crack", "grime", "stain", "line", "strip", "decal", "dash", "patch", "skid" }
 local function any(list, s) for _, p in ipairs(list) do if s:find(p) then return true end end return false end
 function M.weight(name)
@@ -53,6 +60,7 @@ function M.weight(name)
   local last = stem:match("_(%a+)%d*$")
   if ext == "tgn" or (last and OTHER[last]) then return 0 end
   local sand = (stem:find("^sand") or stem:find("_sand")) and not stem:find("sandstone") and not stem:find("sandbl")
+  if any(ALSO, stem) and not stem:find("%d[ns]_%a+$") and not stem:find("sewer_[ns]_") then return any(LIGHTER, stem) and 0.8 or 1.0 end
   if not (sand or any(YES, stem)) or any(NO, stem) then return 0 end
   return any(LIGHTER, stem) and 0.8 or 1.0
 end
@@ -127,9 +135,14 @@ local function ground_off()
 end
 
 -- ---------------------------------------------------------------- falling snow
-M.FALL = { speed = 0.02, scale = 1.0, length = 0.15, opacity = 1.0 }
+-- Light, Steady, Heavy: how much shows by the number of flakes in the picture and their speed.
+-- (The density alone changes next to nothing: it picks a level, and all levels fall as snow.)
+M.FALL = {
+  { speed = 0.016, scale = 1.0, length = 0.15, opacity = 0.9, flakes = 130 },
+  { speed = 0.02, scale = 1.0, length = 0.15, opacity = 1.0, flakes = 420 },
+  { speed = 0.032, scale = 1.0, length = 0.15, opacity = 1.0, flakes = 1100 },
+}
 M.DENSITY = { 0.35, 0.65, 1.0 }
-M.FLAKES = 420
 M.amount = 2
 local CONES = { 4, 24, 44 }
 local kept, splashes, heard
@@ -142,33 +155,37 @@ end
 local function fall_on()
   local base, n = rain_table()
   if not base then return false end
+  local fall = M.FALL[M.amount] or M.FALL[2]
   if not kept or kept.base ~= base or read_u32(base + 4) ~= kept.first then
     kept = { base = base, n = n, was = {} }
     for i = 0, n - 1 do
       for _, c in ipairs(CONES) do for k = 0, 4 do local a = base + i * 64 + c + k * 4; kept.was[a] = read_u32(a) end end
     end
     local pic = kept.was[base + (n - 1) * 64 + 60]      -- (the levels are in order: the heaviest one's)
-    local handle = pic
+    kept.picture = pic
+    log("%d levels of rain fall as snow, picture %d", n, pic)
+  end
+  if kept.fall ~= fall then
+    kept.fall = fall
     for i = 0, n - 1 do
       for k, c in ipairs(CONES) do
         local a = base + i * 64 + c
-        write_f32(a, M.FALL.speed * (0.85 + 0.15 * k)); write_f32(a + 4, M.FALL.scale)
-        write_f32(a + 8, M.FALL.length); write_f32(a + 12, M.FALL.opacity); write_u32(a + 16, handle)
+        write_f32(a, fall.speed * (0.85 + 0.15 * k)); write_f32(a + 4, fall.scale)
+        write_f32(a + 8, fall.length); write_f32(a + 12, fall.opacity); write_u32(a + 16, kept.picture)
       end
     end
-    kept.first, kept.picture = read_u32(base + 4), handle
-    log("%d levels of rain fall as snow, picture %d", n, handle)
+    kept.first = read_u32(base + 4)
   end
   -- The drops' picture becomes flakes (it's loaded with the city's own).
   local h, total = kept.picture, read_u32(A.PICTURES)
   if h < total and ptr(read_u32(A.PICTURE_TABLE)) then
     for _, t in ipairs(textures(read_u32(read_u32(A.PICTURE_TABLE) + h * 12 + 4))) do
-      if done[t] ~= "flakes" then
-        if done[t] == "white" then wml.snow("back", t) end
-        local ok, why = wml.snow("flakes", t, M.FLAKES)
+      if done[t] ~= fall then
+        if done[t] then wml.snow("back", t) end
+        local ok, why = wml.snow("flakes", t, fall.flakes)
         ok = ok or why == "already changed"
         if M.flakes ~= (ok or why) then log("flakes: %s", ok and "drawn" or why) end
-        done[t], M.flakes = "flakes", ok or why
+        done[t], M.flakes = fall, ok or why
       end
     end
   end
@@ -176,7 +193,7 @@ local function fall_on()
     splashes = {}
     for i, a in ipairs(A.SPLASHES) do splashes[i] = read_u32(a); write_u32(a, 0xFFFFFFFF) end
   end
-  -- Snow makes no sound.
+  -- Snow makes no sound, and nobody opens an umbrella.
   if not heard then
     heard = {}
     for _, h2 in ipairs(HEARD) do
@@ -184,7 +201,7 @@ local function fall_on()
       for i = 1, 2 do if wml.read_u8(a + i - 1) ~= h2[2]:byte(i) then same = false end end
       if same and read_u32(a + 2) == RAIN_NOW then wml.patch(a + 2, string.pack("<I4", A.ZERO)); heard[#heard + 1] = a + 2 end
     end
-    if #heard < #HEARD then log("rain sound: only %d of %d places are as expected", #heard, #HEARD) end
+    if #heard < #HEARD then log("rain heard and seen: only %d of %d places are as expected", #heard, #HEARD) end
   end
   return true
 end
@@ -202,8 +219,13 @@ end
 -- ---------------------------------------------------------------- on and off
 M.ground = true
 local started, tick = false, 0
+-- Overcast, unless the World tab picked one or a mission holds its own. The game forgets it when a save is
+-- loaded: then the sun came out over the snow, so this is asked again and again.
+local function overcast()
+  if M.weather() == 1 and read_u32(A.FORCED) == 0 then G.lua("set_weather(5, true)") end
+end
 function M.start()
-  if M.weather() == 1 then G.lua("set_weather(5, true)") end      -- Overcast, unless the World tab picked one
+  overcast()
   -- (no rain for a moment: splashes that are there end)
   write_f32(A.RAIN_HOLD, 0); wml.write_u8(A.RAIN_HELD, 1)
   started, tick = true, 0
@@ -225,8 +247,9 @@ function M.update()
   tick = tick + 1
   if tick < 5 then return end
   if tick % 15 == 0 then
-    fall_on()
     sweep()
+    fall_on()
+    if tick % 60 == 0 then overcast() end
     write_f32(A.RAIN_HOLD, M.DENSITY[M.amount] or 0.65); wml.write_u8(A.RAIN_HELD, 1)
   end
   if M.ground then M.ground_on = true ground() elseif M.ground_on then ground_off() end
@@ -238,7 +261,7 @@ function M.report()
     local w, t = weight_at(name), textures(entry)
     if #t > 0 then
       local line = string.format("%s %dx%d kind %d copies %d: %s", names[name], read_u16(entry + 4), read_u16(entry + 6), read_u16(entry + 8), #t,
-        tostring(done[t[1]] or "as it was"))
+        type(done[t[1]]) == "table" and "flakes" or done[t[1]] or "as it was")
       if w > 0 then on[#on + 1] = line else off[#off + 1] = line end
     end
   end)

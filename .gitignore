@@ -4,3 +4,4 @@ SRTweakMenu/saved_presets.lua
 SRTweakMenu-backup.lua
 selftest_report.txt
 nul
+*.whl

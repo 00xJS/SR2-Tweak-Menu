@@ -40,7 +40,7 @@ setmetatable(game, { __newindex = function(_, k) error("new global " .. tostring
 
 local P = 0x10000000
 local scratch = (os.getenv("TEMP") or ".") .. "\\sr2_tweak_menu_test"
-os.execute('mkdir "' .. scratch .. '" 2>nul')
+os.execute('mkdir "' .. scratch .. '" 2>' .. (package.config:sub(1, 1) == "\\" and "nul" or "/dev/null"))
 os.remove(scratch .. "\\saved_presets.lua")
 wml = {
   mod_folder = scratch,

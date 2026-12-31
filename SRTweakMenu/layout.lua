@@ -47,8 +47,8 @@ local TABS = {
     "give_weapons", "give_weapon", "remove_weapon", "all_weapons", "ammo_all" } },
   { "Vehicles", {
     "veh_god", "veh_repair",
-    page("vehicles_toughness", "Toughness", "Tank mode, bulletproof glass and tires, no explosion fling.",
-      { "tank", "bulletproof", "never_flat", "no_fling" }),
+    page("vehicles_toughness", "Toughness", "Bulletproof glass and tires, no explosion fling.",
+      { "bulletproof", "never_flat", "no_fling" }),
     page("vehicles_handling", "Handling", "Extra grip, nitrous everywhere, extra top speed, bouncy and less stiff cars.",
       { "car_grip", "nitro_all", "max_speed", "bouncy_cars", "bounce_strength", "soft_spin", "spin_damping" }),
     page("vehicles_look", "Look", "Customize the car, paint it, and brake lights when stopped.",

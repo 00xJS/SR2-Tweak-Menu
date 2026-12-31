@@ -417,7 +417,19 @@ function B.skin_page(p)
   for i, entry in ipairs(entries) do
     if entry[3] then kept, cursor = entry[1], i end
   end
-  if kept == nil then return "Couldn't read the current skin color" end
+  if #entries == 0 then return "Couldn't read the skin colors" end
+  -- The color you have now isn't one of the list's: there's nothing to go back to, so no previews, only Enter.
+  if kept == nil then
+    local rows = {}
+    for i, entry in ipairs(entries) do
+      rows[i] = { label = entry[2], kind = "action", help = "Enter puts this color on.",
+        run = function()
+          if record(p) ~= owner or wml.read_u32(p + 0x44) ~= actor or not G.playing(p) or not ready() then return "Wait for the skin color to finish loading" end
+          return B.skin_put(entry[1]) and "Skin color applied" or "Couldn't apply this skin color"
+        end }
+    end
+    return { title = "Skin Color", rows = rows }
+  end
   local wanted, submitted, closed = kept, kept, false
   local function valid()
     return record(p) == owner and wml.read_u32(p + 0x44) == actor and G.playing(p)
@@ -508,6 +520,7 @@ function B.skin_current()
     if entry[3] then return entry[1] end
   end
 end
+function B.skin_count() return #catalog() end
 function B.skin_put(id)
   return G.vint(("pcr_change_skin_color(%d)"):format(id)) and true or false
 end
