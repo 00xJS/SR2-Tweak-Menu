@@ -203,8 +203,9 @@ local function steps(F)
     say("  voice: %s", tostring(voice))
     if type(voice) ~= "number" then problem("the voice number couldn't be read") end
     local skin = body.skin_current()
-    say("  skin color: %s", tostring(skin))
-    if skin == nil then problem("the skin color couldn't be read") end
+    local colors = body.skin_count()
+    say("  skin color: %s of %d", skin == nil and "none" or tostring(skin), colors)
+    if colors == 0 then problem("the skin colors couldn't be read") end
     local total = 0
     for _, set in ipairs({ "global gender", "global body", "crown", "forehead", "brow", "eyes", "nose",
       "cheekbones", "ears", "chin", "mouth", "jaw" }) do

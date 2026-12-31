@@ -144,9 +144,9 @@ local function shot_delay(p)
   local own = original("shot_delay", rec + 0xEE) or read_u16(rec + 0xEE)
   local want = F.on("fire") and math.min(own, math.max(30, own // 8)) or F.on("no_reload") and slow and math.min(own, BETWEEN)
   if want and want ~= own then hold("shot_delay", rec + 0xEE, "u16", want) else release("shot_delay") end
-  -- One shot per click (trigger, record + 0xCC, is 0): with Rapid fire it keeps firing while you hold the button, as
-  -- the game's own machine pistol does. Not the launchers.
-  if want and not slow and F.on("fire") and (original("shot_delay", rec + 0xCC) or read_u32(rec + 0xCC)) == 0 then
+  -- The trigger (record + 0xCC): 0 fires once per click, and 0 and 2 both make you wait 0.3 s more after a shot
+  -- (0x009C0867). With Rapid fire it is the machine pistol's, which has neither. Not the launchers.
+  if want and not slow and F.on("fire") and (original("shot_delay", rec + 0xCC) or read_u32(rec + 0xCC)) % 2 == 0 then
     local auto = weapon_record("tec9")
     if auto and read_u32(auto + 0xCC) ~= 0 then hold("shot_delay", rec + 0xCC, "u32", read_u32(auto + 0xCC)) end
   end
@@ -233,7 +233,6 @@ local function vehicle(p)
 end
 local VEH_SET_HP = 0x00ABB6B0         -- thiscall ecx = vehicle, (i32 hp), ret 4
 local VEH_INVULNERABLE = 0x00AB91C0   -- stdcall (vehicle, bool), ret 8
-local VEH_HEAVY = 0x00AB9BE0          -- stdcall (vehicle, bool), ret 8
 local function repair(veh) wml.callx(VEH_SET_HP, { ecx = veh }, read_u32(veh + 0x8C24)) end
 -- Is the vehicle at this address still the one with this handle? (Its memory gets used again once it's gone.)
 local function same_vehicle(veh, h)
@@ -408,7 +407,6 @@ function M.setup(features)
   })
 
   local god_on, god_off = car_switch("veh_god", VEH_INVULNERABLE)
-  local tank_on, tank_off = car_switch("tank", VEH_HEAVY)
   local speed_cars = {}
   local BUTTON_DOWN, nitro_on = 0x004FF640, false   -- ecx = control (0x1F: nitrous) -> al
   F.add_rows("Vehicles", nil, {
@@ -427,9 +425,6 @@ function M.setup(features)
         G.vehicle_lua("vehicle_repair(v, 1.0)")
         return "Repaired"
       end },
-    { id = "tank", label = "Tank mode", kind = "toggle", needs = "vehicle", every = 10,
-      help = "The vehicle you drive is immovable in collisions: you bulldoze traffic.",
-      update = tank_on, off = tank_off },
     { id = "max_speed", label = "Extra top speed (mph)", kind = "value", needs = "vehicle", default = 0, min = 0, max = 250, step = 10,
       fmt = function(v) return v == 0 and "game's" or string.format("%d", v) end, every = 30,
       help = "The top speed of the vehicle you drive, in mph (0 = the game's own). Above 100 the engine may not get there.",
