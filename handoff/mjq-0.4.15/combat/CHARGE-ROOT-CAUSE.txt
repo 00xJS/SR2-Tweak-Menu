@@ -1,0 +1,23 @@
+Charge root cause, confirmed from installed Juiced binary, not an input guess.
+
+Installed juiced.ini sets SR1MovingAttacks=1.
+DFEngine.dll reads Gameplay/SR1MovingAttacks at1007F613..1007F627.
+If nonzero it installs all three following patches:
+  1007F635..1007F641: game981EE5 = EB10 (skip early native checks).
+  1007F65F..1007F673: game981F40 = JMP EDI.
+  1007F690..1007F6A8: game982380 = JMP EDI.
+EDI was set1007F1B9 to1001E3C0 and is not changed before this option block.
+DFEngine1001E3C0 = XOR EAX,EAX; RET (always false).
+Native charge setup982080 calls981F40 at9820A5 then aborts on false9820AC.
+Consequently this installed option unconditionally prevents native charge setup.
+982380, also replaced with false, is a native charge-state predicate (checks
+human+C4 low bits at982389). This independently removes charged-state visibility.
+
+Concrete remedy staged: juiced.ini, exactly SR1MovingAttacks=1 ->0, all other
+settings retained. On next game launch Juiced will leave the three original
+native charge/control functions intact. Do not add charge imitation code or
+force-call97EEF0; restoring the native path is the correction.
+No external file was modified. Live validation still needed after restart:
+hold/release ordinary unarmed triggers, stationary and moving, with kick on/off.
+Moving attack behavior reverts to normal SR2 as the necessary consequence of
+removing Juiced's mutually exclusive SR1MovingAttacks behavior.

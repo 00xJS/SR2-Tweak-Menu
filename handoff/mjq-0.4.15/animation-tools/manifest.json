@@ -1,0 +1,1671 @@
+{
+  "tables": {
+    "Anim_Files.xtbl": {
+      "pack": "m_pat.vpp_pc",
+      "sha256": "1d8d46096fb43a4414e1ac773939d906ace325a7f5704664a36ec1440c6342bb"
+    },
+    "GML1.xtbl": {
+      "pack": "m_pat.vpp_pc",
+      "sha256": "148872cf6600795a6cb6516314bd430fa2231442fdec61ed38b207e6b9b6229e"
+    },
+    "GFL1.xtbl": {
+      "pack": "common.vpp_pc",
+      "sha256": "48f4dbb82bf1338d807ff5c51c4a427f275755dfbba19f5600816612def7a1e2"
+    },
+    "anim_states.xtbl": {
+      "pack": "m_pat.vpp_pc",
+      "sha256": "f882677ed9017f3015602d6d6ce88a7d155e801066f89ad17a5dac77c6a59188"
+    }
+  },
+  "enum_count": 676,
+  "routes": {
+    "walk": {
+      "channel": "custom state",
+      "id": 0
+    },
+    "run": {
+      "channel": "run variant 5",
+      "id": 90
+    },
+    "sprint": {
+      "channel": "search walk",
+      "id": 78
+    },
+    "walk ready": {
+      "channel": "sprint left",
+      "id": 93
+    },
+    "walk ready back": {
+      "channel": "sprint right",
+      "id": 94
+    },
+    "walk ready left": {
+      "channel": "sprint back",
+      "id": 95
+    },
+    "walk ready right": {
+      "channel": "ready sprint",
+      "id": 96
+    },
+    "run ready": {
+      "channel": "pimp sprint",
+      "id": 97
+    },
+    "run ready back": {
+      "channel": "attack stand",
+      "id": 481
+    },
+    "run ready left": {
+      "channel": "attack walk",
+      "id": 482
+    },
+    "run ready right": {
+      "channel": "attack run",
+      "id": 483
+    }
+  },
+  "clips": [
+    {
+      "name": "gml1_bs_run",
+      "source_sha256": "642b42cbb704a6fb9e49fcd3c917f4647e2fa3935c892fce22f40d210039494b",
+      "output_sha256": "d1a950cf017d4b1509a3e3418f5273ba3422ab33feee29a19d3d41503d360697",
+      "frames_60hz": 40,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          5
+        ],
+        [
+          "right-foot",
+          15
+        ]
+      ]
+    },
+    {
+      "name": "gml1_bs_sprint",
+      "source_sha256": "fdb0eac7f882986a70d405ce4a63108db98023441af1134fba872532bcaca5a4",
+      "output_sha256": "61a3eeb435be4018d8bad8bf09eccea67b204dc77241c22d80b167a517a0ddf6",
+      "frames_60hz": 32,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_mc_rd_walk",
+      "source_sha256": "14cac35d1d0d5699280109e6df927045441f643683434cee6ed26767e8ae81f1",
+      "output_sha256": "139ac022bfb2c90d5bfc73f7427f0e4fc5ff57cc0c88c62bbde74b103c1bf49b",
+      "frames_60hz": 74,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    },
+    {
+      "name": "gml1_bs_walk",
+      "source_sha256": "bfd3573260b6544c5df75a4c9d9658b29fbbeec27bf9ae8e35d19facc4a946eb",
+      "output_sha256": "740b7480ae191799e4ae7ea3d9f008823e0c1f74a2a4e480062cf2073e274044",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          17
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_walk",
+      "source_sha256": "f20af62a053e760a517a5aafc00aaae7188e3d3bed8f3df1a956826031e8de70",
+      "output_sha256": "13174b29667b087125a406b531643ff2613776e766bc4668a17281b2b4c0f495",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_walk",
+      "source_sha256": "a0624a3e53286244f775fe5dcf05dda2ab45f8dbefa2eeb4bac5710fd8387c74",
+      "output_sha256": "58b7521b47c2f09839c9cfddb733d409c2ad3dd8db83536a6a0003b6f2e1252f",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_walk_lft",
+      "source_sha256": "3246beebd09b19077314a5564961808701f305f54739cbd253ac8ca0f1a90db4",
+      "output_sha256": "8dacecb2acc608f242e14468a7dc602ba570ad8a0008c29f75a50d85b322e632",
+      "frames_60hz": 78,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          20
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_walk_rgt",
+      "source_sha256": "e1c21adbb8a283ba3be6d85d6fe77fc751f2024e0799ebd18668d27b1dbde571",
+      "output_sha256": "9daa4884a21140e90d04dae118486680277c38bd966e623251c3b06cf8bfa295",
+      "frames_60hz": 74,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          28
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_walk_bck",
+      "source_sha256": "50da9a5e8c7b57a90b74be07a581ba2e03f76a7ef39b07fbf73c87383784f0a1",
+      "output_sha256": "f22f55df23ddd047fa0139b72687ea1282596074074e25f20813f6303b260a18",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          18
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_jog",
+      "source_sha256": "d9e4cbb3a61dae8a56798cc5e9f8db5d9d2fdba6a41b743e974fbb1175cc0e2e",
+      "output_sha256": "95ad3c5af883169c9663f74fe60690a7a3f6640471a824e8d6994ce91939e750",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_jog",
+      "source_sha256": "c1ccf8bc1d1593d24b3c9faf86517937ade70f20d7cebaedcdc6682c1b00ae9e",
+      "output_sha256": "754c881b92897ff07931a022a0d5612ca40b5af5853ad36de4d66393181dde07",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_jog_lft",
+      "source_sha256": "f930ee3448d07db7daead71c4e268c045e0ef0a5fbc41adac4e5bf609fe443f3",
+      "output_sha256": "05f9faa782f6478b8663fa819c53e64eafaaa59e7c3b749b6468faf675ce8131",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_jog_rgt",
+      "source_sha256": "78f006e87ed45629e47a050510934855029cad7e7375b862189fac35197a3c69",
+      "output_sha256": "f74631e160b253b71a670dcd964d19875d5c41ac8bfaa40f3725e2e1afe7b461",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_rd_jog_bck",
+      "source_sha256": "07f74dd52e85b81dabfe3b88472f35a48ee6a38351f75316e63518d31fb5cff8",
+      "output_sha256": "d2ea35169b30a3d15684246492c14224db45f6f7c89b027e40c6df5e718b24bc",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ak_sprint",
+      "source_sha256": "e30b246b51aa56d415e5c1053f0cd8223bc85d3a79949744085e4290672d1ace",
+      "output_sha256": "69e214dbe0fea2658ed45eee42a85bb05a7b364d914c1e6391023fab603ca9d1",
+      "frames_60hz": 32,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_walk",
+      "source_sha256": "c196d15ac7c25bd134851c52c14c2134ddee501c55f8757347b1eda5a2960d98",
+      "output_sha256": "c9a6ae9c3f7901c6775ff671fed3d82f9f42a9f5a9ea5b60bd7aab802b19c07e",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_walk",
+      "source_sha256": "2513236f8c707a89ccc97de704f453ddda176b54328951411dd8e3465394fd1c",
+      "output_sha256": "cc44a84c6d949869270c030d5e4c3fce4acbd03a5f9d8d84d9b541ad4a7159d2",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          23
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_walk_lft",
+      "source_sha256": "48b52bab718c6306ee49ae890835331c2e0f2d68a18b0709cfdb306d102de0ba",
+      "output_sha256": "88c2724e1edec5e137a7ef75718c04c79f91949af7bcee5c42045bd4665e5d5a",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          24
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_walk_rgt",
+      "source_sha256": "2f447ad246d5b6a02aeecfb17ba60febaa72545fc26953e444bfc51d7b2b88e4",
+      "output_sha256": "09783acca7f569b80846ac0da677b7f736473c0a15105ef2384c6c5b2ae23144",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          23
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_walk_bck",
+      "source_sha256": "ef99c28873876af3d2cdfb618415493fb81510ed30518d72e1fe293b09a2d851",
+      "output_sha256": "b5d79378c588a876896c3c3626442b45a1ad53a5253ef3a7aa0005d86981a9e7",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_jog",
+      "source_sha256": "ea9ca7fbdce177d0453cb2d3754a76faf1dc0d297f44eeea588955c1e420b86a",
+      "output_sha256": "bea5c136b7d9fa41878871860e76fd93d1028d1b6b15064fee4e768c28154a69",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          2
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_jog",
+      "source_sha256": "e3ee10d55c55fc35a3fb77e7c5f3daa656da90fb6a7525e94ea7d04a080eabf4",
+      "output_sha256": "00888123d7bdb360404c0defc52a88dd67b9622f703908fc2ebce9c4b9423977",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          13
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_jog_lft",
+      "source_sha256": "508f316632a2a02701984c2bb88fd4d40f485563fac99aa30cd0c2ef5f17a835",
+      "output_sha256": "9fd62bd2f4dc3870d0dfe94437cdd8b5757bb6d2c5982eb1e7afa38ac459dd7c",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_jog_rgt",
+      "source_sha256": "04c9af310ade6affed86a859ba7cae80cebf25c0da0ea25cb9b3d5b7ea4fcaff",
+      "output_sha256": "92998034aec2167a525e23c16db9289bce1a6babd4447a533acbeef8739e6609",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          10
+        ]
+      ]
+    },
+    {
+      "name": "gml1_ps_rd_jog_bck",
+      "source_sha256": "023453cc527eeb8e5207ecde9961e150786cb3b7aa2062d01db35d6a6391212b",
+      "output_sha256": "11c3c6e7876903781aebb9b45e2c8e37a422159492f2564df6bcbac5d25d3734",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          10
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_walk",
+      "source_sha256": "c64850b3264db62e3d09025f45696960ab5cb489a647d6945ee8f5b22fb9024b",
+      "output_sha256": "bb2d176857b6f9248caf44ea02fd02dc5750d7519048e0fc8f95392ccffafd0a",
+      "frames_60hz": 70,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_rd_walk",
+      "source_sha256": "e92596761a4794c03c4c4136f17e40f827a3b374ce4e43a16b07216d3f8c41ca",
+      "output_sha256": "ec21e789a2cda3c75242b8041cafe1b92edcc34de079cc7714fed079274a206d",
+      "frames_60hz": 70,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_rd_walk_lft",
+      "source_sha256": "098b285dfc8c7740a2d75f1fe2230eedc6a6192c3a122710fe2404e60e5f9180",
+      "output_sha256": "4b2d5fd0d2da1b95fc4c72096c274040b616c132e7df8a9f777e655761638bca",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          30
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_rd_walk_rgt",
+      "source_sha256": "5618a888843d541105ccbd26dd4ff547323b15dcf4000ce6a353aaf599f4976b",
+      "output_sha256": "0316ea164b347d579804ff8b19fa5c5bd0b5188c75d5bb4bd530c33f552b0080",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_rd_walk_bck",
+      "source_sha256": "7755f0520ef86ac508d983857e7f46b6f17221c431668598591b391c4380e36a",
+      "output_sha256": "8d601f98a04d549237409931fbd5253d061052fe8b4fdfdae5d6a744e2fc0afc",
+      "frames_60hz": 82,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_jog",
+      "source_sha256": "bcbf2b3af1705d698188615e4ce358c91d1343d0bc4de0a5aab02c2aa0479248",
+      "output_sha256": "9443b924f54d5aa2b0e5a9c8400229d011d08e12dd6ebcca380a221ae62dece6",
+      "frames_60hz": 44,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_rd_jog",
+      "source_sha256": "3e30a9cd93aeea594a9ea2fca4c7cccf8b72cef90a282a7e92a045c21a8fd8e8",
+      "output_sha256": "7edbe73df316428918c12021e00495056bfca31d8ef62b083e2ec03bb22152d4",
+      "frames_60hz": 44,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_jog_lft",
+      "source_sha256": "8e94c1d241807048a1aca019dbad912e7c06a6cef73470397aee1b9362b34ecc",
+      "output_sha256": "f50f11abdcdbe8c0cca649dd68561ccfcf73f416af959d61970bed03aea5047f",
+      "frames_60hz": 46,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_jog_rgt",
+      "source_sha256": "820c266b2d12abaec7de0a5acb3455b4b2cb9c3ea3a8147b1e85bb02126bdde6",
+      "output_sha256": "11c3286385ce38fc7a13a10526c0ec0947b0462d3bd5feafa8802a10861fd5b8",
+      "frames_60hz": 42,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          13
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_jog_bck",
+      "source_sha256": "b372bb3075a85635084d7375da49d61167d84b8caf14078f309656b7f747e7f2",
+      "output_sha256": "1d1599968f370c1db7d002a557a2b0435bd8615a669a3620d79a1dee9988195a",
+      "frames_60hz": 48,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          14
+        ]
+      ]
+    },
+    {
+      "name": "gml1_rl_sprint",
+      "source_sha256": "1ba5df646ed1712eeb54807ac3851c2f2b626644e899edbdfe90df371ebf6345",
+      "output_sha256": "0c986aab409ea990f3fa35c87198b519976a52b87464b0a06b7d9d652a69cd22",
+      "frames_60hz": 32,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_rd_walk",
+      "source_sha256": "848817c58114fdc7f225a1b0af0cd31ca4982f9ee4eb9b94d07a45f7eaad34ec",
+      "output_sha256": "b14c4193460b1c3e693c3ee67a15467223e0be9ef5e61f5b96d756109396b3b2",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          13
+        ],
+        [
+          "right-foot",
+          30
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_rd_walk_bck",
+      "source_sha256": "57a92eb3d7fb7d4c5d441fb61e8914e0c721f7eeeb2c31e2e1a5c91aa8bc42ae",
+      "output_sha256": "0ae19c19c1dd9576640a171c0d4ca44eb4bed97d1c04e03b3016328250bac8f6",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          20
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_rd_walk_lft",
+      "source_sha256": "d2dc1399c0d736159f6af5593188b3c05712d1b934566217d59fa1bfde1eebe8",
+      "output_sha256": "cf35f77c4ad7db6c76ff7e3984b1f7465c3c96d59c088547646dcadfbbd43c07",
+      "frames_60hz": 76,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          14
+        ],
+        [
+          "right-foot",
+          33
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_rd_walk_rgt",
+      "source_sha256": "97c35c7cf7c37697e28ab2d3c401170b129d271a2531cceb7b1be0572371cb94",
+      "output_sha256": "c8f2147866fb261b7eae651f3d416d58f4019f47e51e9b48b3df5ebf4430aaf8",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          13
+        ],
+        [
+          "right-foot",
+          31
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_jog",
+      "source_sha256": "1138158142d33150db460f3a8af1de29a0cabf7b4ba27d3a3fd94ffa334a9387",
+      "output_sha256": "0fba1ad47238ce6b3e250ade79f6e17260e0aacbc6223562e4bfe21ea79d2191",
+      "frames_60hz": 36,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    },
+    {
+      "name": "gml1_sr_sprint",
+      "source_sha256": "e6ede3eb6934f89d42fb71266727d74bdeacede1facec33892b8cbb944364389",
+      "output_sha256": "6ebd819518d40a05987f93d384b7f27431d550927c20dcdbc2750c554b2d7b48",
+      "frames_60hz": 32,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_1h_walk",
+      "source_sha256": "c3f0c354f884cf11ea81eae972f9fb21b102e7bafffd85a353c9e4a28fec77c1",
+      "output_sha256": "aa34d9b685c48d300f3bcf07e9f7825722a1aecb540636bed7537aecfebaf3a2",
+      "frames_60hz": 72,
+      "triggers_30hz": [
+        [
+          "right-foot",
+          2
+        ],
+        [
+          "left-foot",
+          23
+        ]
+      ]
+    },
+    {
+      "name": "gml1_1h_jog",
+      "source_sha256": "1f8f6485cc09098deefea40c9b06d3294448ab8f4246784f8b5212c1d3ab2a69",
+      "output_sha256": "128c0066b1e3d2a9572e15a824d6149dd2228be1bda081f6fab8df9dd84fc7a5",
+      "frames_60hz": 40,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          5
+        ],
+        [
+          "right-foot",
+          15
+        ]
+      ]
+    },
+    {
+      "name": "gml1_1h_rd_walk",
+      "source_sha256": "33375a1a3871031897c41853e88374f5adc04cb503f26e00a02c2dad5bb566bb",
+      "output_sha256": "44be0cc2b23dfaa4467f716031c7108f7528bcd2dc975c563df4fe4ec4122a69",
+      "frames_60hz": 74,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          2
+        ],
+        [
+          "right-foot",
+          23
+        ]
+      ]
+    },
+    {
+      "name": "gml1_1h_sprint",
+      "source_sha256": "9c1e33e01d23fca750d241c7750981910a7a2c05111ee5b4538cbae1f584c2c1",
+      "output_sha256": "b32eeacec009fca73b606bbef66cee2f6ad90a9b96ac47547e2cbc651ab9bdc6",
+      "frames_60hz": 32,
+      "triggers_30hz": [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    },
+    {
+      "name": "gml1_pimp_walk",
+      "source_sha256": "251ecc148ea7b4e0493b0638c0a818811a2c3ac7953b2eadc4b833ea7618b0be",
+      "output_sha256": "b27f3b01104a5c401307c36164eee994bf6e0721fc59cd7b14e832f482f8ea15",
+      "frames_60hz": 94,
+      "triggers_30hz": []
+    },
+    {
+      "name": "gml1_mc_rd_atkpk_b",
+      "source_sha256": "4380ff4500db1903c03493e62d951fdf1d9cc33c3817ffc06c7b85ed1894df82",
+      "output_sha256": "70ee38b388ab1e6eb9159df0d2f2e4546217d7ff5cb385f8a7fc8b49044c3f99",
+      "frames_60hz": 80,
+      "triggers_30hz": [
+        [
+          "impact start",
+          6
+        ],
+        [
+          "impact end",
+          13
+        ],
+        [
+          "combo window start",
+          14
+        ],
+        [
+          "start combo",
+          26
+        ]
+      ]
+    }
+  ],
+  "mappings": [
+    [
+      "Default",
+      "run",
+      "gml1_bs_run"
+    ],
+    [
+      "Default",
+      "sprint",
+      "gml1_bs_sprint"
+    ],
+    [
+      "Default",
+      "walk ready",
+      "gml1_mc_rd_walk"
+    ],
+    [
+      "Default",
+      "walk",
+      "gml1_bs_walk"
+    ],
+    [
+      "Default",
+      "run ready",
+      "gml1_bs_run"
+    ],
+    [
+      "Shot Gun",
+      "walk",
+      "gml1_ak_walk"
+    ],
+    [
+      "Shot Gun",
+      "walk ready",
+      "gml1_ak_rd_walk"
+    ],
+    [
+      "Shot Gun",
+      "walk ready left",
+      "gml1_ak_rd_walk_lft"
+    ],
+    [
+      "Shot Gun",
+      "walk ready right",
+      "gml1_ak_rd_walk_rgt"
+    ],
+    [
+      "Shot Gun",
+      "walk ready back",
+      "gml1_ak_rd_walk_bck"
+    ],
+    [
+      "Shot Gun",
+      "run",
+      "gml1_ak_jog"
+    ],
+    [
+      "Shot Gun",
+      "run ready",
+      "gml1_ak_rd_jog"
+    ],
+    [
+      "Shot Gun",
+      "run ready left",
+      "gml1_ak_rd_jog_lft"
+    ],
+    [
+      "Shot Gun",
+      "run ready right",
+      "gml1_ak_rd_jog_rgt"
+    ],
+    [
+      "Shot Gun",
+      "run ready back",
+      "gml1_ak_rd_jog_bck"
+    ],
+    [
+      "AK",
+      "walk",
+      "gml1_ak_walk"
+    ],
+    [
+      "AK",
+      "walk ready",
+      "gml1_ak_rd_walk"
+    ],
+    [
+      "AK",
+      "walk ready left",
+      "gml1_ak_rd_walk_lft"
+    ],
+    [
+      "AK",
+      "walk ready right",
+      "gml1_ak_rd_walk_rgt"
+    ],
+    [
+      "AK",
+      "walk ready back",
+      "gml1_ak_rd_walk_bck"
+    ],
+    [
+      "AK",
+      "run",
+      "gml1_ak_jog"
+    ],
+    [
+      "AK",
+      "run ready",
+      "gml1_ak_rd_jog"
+    ],
+    [
+      "AK",
+      "run ready left",
+      "gml1_ak_rd_jog_lft"
+    ],
+    [
+      "AK",
+      "run ready right",
+      "gml1_ak_rd_jog_rgt"
+    ],
+    [
+      "AK",
+      "run ready back",
+      "gml1_ak_rd_jog_bck"
+    ],
+    [
+      "AK",
+      "sprint",
+      "gml1_ak_sprint"
+    ],
+    [
+      "Pistol",
+      "walk",
+      "gml1_ps_walk"
+    ],
+    [
+      "Pistol",
+      "walk ready",
+      "gml1_ps_rd_walk"
+    ],
+    [
+      "Pistol",
+      "walk ready left",
+      "gml1_ps_rd_walk_lft"
+    ],
+    [
+      "Pistol",
+      "walk ready right",
+      "gml1_ps_rd_walk_rgt"
+    ],
+    [
+      "Pistol",
+      "walk ready back",
+      "gml1_ps_rd_walk_bck"
+    ],
+    [
+      "Pistol",
+      "run",
+      "gml1_ps_jog"
+    ],
+    [
+      "Pistol",
+      "run ready",
+      "gml1_ps_rd_jog"
+    ],
+    [
+      "Pistol",
+      "run ready left",
+      "gml1_ps_rd_jog_lft"
+    ],
+    [
+      "Pistol",
+      "run ready right",
+      "gml1_ps_rd_jog_rgt"
+    ],
+    [
+      "Pistol",
+      "run ready back",
+      "gml1_ps_rd_jog_bck"
+    ],
+    [
+      "RPG",
+      "walk",
+      "gml1_rl_walk"
+    ],
+    [
+      "RPG",
+      "walk ready",
+      "gml1_rl_rd_walk"
+    ],
+    [
+      "RPG",
+      "walk ready left",
+      "gml1_rl_rd_walk_lft"
+    ],
+    [
+      "RPG",
+      "walk ready right",
+      "gml1_rl_rd_walk_rgt"
+    ],
+    [
+      "RPG",
+      "walk ready back",
+      "gml1_rl_rd_walk_bck"
+    ],
+    [
+      "RPG",
+      "run",
+      "gml1_rl_jog"
+    ],
+    [
+      "RPG",
+      "run ready",
+      "gml1_rl_rd_jog"
+    ],
+    [
+      "RPG",
+      "run ready left",
+      "gml1_rl_jog_lft"
+    ],
+    [
+      "RPG",
+      "run ready right",
+      "gml1_rl_jog_rgt"
+    ],
+    [
+      "RPG",
+      "run ready back",
+      "gml1_rl_jog_bck"
+    ],
+    [
+      "RPG",
+      "sprint",
+      "gml1_rl_sprint"
+    ],
+    [
+      "Sniper",
+      "walk ready",
+      "gml1_sr_rd_walk"
+    ],
+    [
+      "Sniper",
+      "walk ready back",
+      "gml1_sr_rd_walk_bck"
+    ],
+    [
+      "Sniper",
+      "walk ready left",
+      "gml1_sr_rd_walk_lft"
+    ],
+    [
+      "Sniper",
+      "walk ready right",
+      "gml1_sr_rd_walk_rgt"
+    ],
+    [
+      "Sniper",
+      "run",
+      "gml1_sr_jog"
+    ],
+    [
+      "Sniper",
+      "sprint",
+      "gml1_sr_sprint"
+    ],
+    [
+      "Melee 2h",
+      "walk",
+      "gml1_1h_walk"
+    ],
+    [
+      "Melee 2h",
+      "run",
+      "gml1_1h_jog"
+    ],
+    [
+      "Melee 2h",
+      "run ready",
+      "gml1_1h_jog"
+    ],
+    [
+      "Melee 2h",
+      "walk ready",
+      "gml1_1h_rd_walk"
+    ],
+    [
+      "Melee 2h",
+      "sprint",
+      "gml1_1h_sprint"
+    ],
+    [
+      "Melee 1h",
+      "walk",
+      "gml1_1h_rd_walk"
+    ],
+    [
+      "Melee 1h",
+      "run",
+      "gml1_1h_jog"
+    ],
+    [
+      "Melee 1h",
+      "run ready",
+      "gml1_1h_jog"
+    ],
+    [
+      "Melee 1h",
+      "walk ready",
+      "gml1_1h_rd_walk"
+    ],
+    [
+      "Pimp",
+      "walk",
+      "gml1_pimp_walk"
+    ]
+  ],
+  "file_registration_count": 4771,
+  "event_aliases": [
+    [
+      "gml1_bs_walk",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          17
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_walk",
+      [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_walk",
+      [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_walk_lft",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          20
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_walk_rgt",
+      [
+        [
+          "left-foot",
+          11
+        ],
+        [
+          "right-foot",
+          28
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_walk_bck",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          18
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_jog",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_jog",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_jog_rgt",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_ak_rd_jog_bck",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_walk",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_walk",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          23
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_walk_lft",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          24
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_walk_rgt",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          23
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_walk_bck",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_jog",
+      [
+        [
+          "left-foot",
+          2
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_jog",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          13
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_jog_lft",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_jog_rgt",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          10
+        ]
+      ]
+    ],
+    [
+      "gml1_ps_rd_jog_bck",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          10
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_walk",
+      [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_rd_walk",
+      [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_rd_walk_lft",
+      [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          30
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_rd_walk_rgt",
+      [
+        [
+          "left-foot",
+          12
+        ],
+        [
+          "right-foot",
+          29
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_rd_walk_bck",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          22
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_jog",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_rd_jog",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_jog_lft",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_jog_rgt",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          13
+        ]
+      ]
+    ],
+    [
+      "gml1_rl_jog_bck",
+      [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          14
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_rd_walk",
+      [
+        [
+          "left-foot",
+          13
+        ],
+        [
+          "right-foot",
+          30
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_rd_walk_bck",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          20
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_rd_walk_lft",
+      [
+        [
+          "left-foot",
+          14
+        ],
+        [
+          "right-foot",
+          33
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_rd_walk_rgt",
+      [
+        [
+          "left-foot",
+          13
+        ],
+        [
+          "right-foot",
+          31
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_jog",
+      [
+        [
+          "left-foot",
+          1
+        ],
+        [
+          "right-foot",
+          11
+        ]
+      ]
+    ],
+    [
+      "gml1_sr_sprint",
+      [
+        [
+          "left-foot",
+          3
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ],
+    [
+      "gml1_1h_walk",
+      [
+        [
+          "right-foot",
+          2
+        ],
+        [
+          "left-foot",
+          23
+        ]
+      ]
+    ],
+    [
+      "gml1_1h_jog",
+      [
+        [
+          "left-foot",
+          5
+        ],
+        [
+          "right-foot",
+          15
+        ]
+      ]
+    ],
+    [
+      "gml1_1h_sprint",
+      [
+        [
+          "left-foot",
+          4
+        ],
+        [
+          "right-foot",
+          12
+        ]
+      ]
+    ]
+  ],
+  "allocated_event_count": 3183,
+  "emote_preload_changes": [
+    "gml1_bs_sd_comp_b.animx",
+    "gml1_bs_sd_taunt_a.animx",
+    "gml1_bs_sd_taunt_b.animx",
+    "gml1_bs_sd_taunt_c.animx"
+  ],
+  "preload_count": 3053
+}

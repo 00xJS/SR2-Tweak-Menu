@@ -1,0 +1,35 @@
+Combat staging, offline evidence (SR2_pc.exe)
+
+prone_kick.lua replaces NPC wrapper with native selected-move start. The exact
+native sequence is 97EDCA (push selected action), 97EDD1 call97EA80 with ESI human
+and EDI victim, 97EDE7 store kind at human+B20, 97EDED call960A80(1,0).
+97EA80 delegates to97FAF0, retaining native animation/damage/combo ownership.
+Standing kick uses style table215FEF8+48*style+2 and no victim. Prone short/long
+uses slots7/9; 9CC540 confirms prone slots7,8,9 versus alternate10,11,12.
+No temporary animation, freeze, script-mode lock, or paired grapple action.
+97EDA8..97EDB6 supplies zero B2C/B30/B34 before selected move starts. Previous
+code let NPC wrapper construct a world-space endpoint +1m high at97ED11 before
+clearing after entering state; revised path never constructs that endpoint.
+Removed 1.2-second blanket grab cancellation that cancelled intentional Y grabs.
+Combo counts accepted native starts, not failed LB presses. Actual damage hits
+cannot be established without a native damage callback tied to attacker/victim;
+this is three successful strikes, not a proven two-damage-hit counter.
+
+Charge audit: 982080 (EAX human; stack bool primary,float input) writes p+AFC,
+sets C4 low bits, calls96CB70, returns1. Called95FB50 before97EEF0 fallback.
+97EEF0 chooses via9C37E0 from equipped weapon context then native97EA80: it is
+not safely callable as an assumed charged punch. No patch added there.
+981EE0/981F40 guard charge by actor state, equipped weapon and ongoing move.
+Preview host hook96FCA0 only filters when g_block_idle=true and ECX is player;
+main calls preview_mode(open and F.enabled, ...) each frame and resets on stop.
+Thus closed-menu charge cannot be attributed to idle hook from source alone.
+Menu trigger filter only drops LT/RT for g_pad_all or hide10000/20000; ordinary
+closed-menu kick mask is100, not either trigger. The input leak path can clear
+all87 actions when hidden LB remains after polling: plausible concurrent-LB
+charge loss, but no evidence this explains charge failures WITHOUT LB.
+SUPERSEDED: See CHARGE-ROOT-CAUSE.txt and verify_charge.py. Further installed Juiced binary inspection proved SR1MovingAttacks unconditionally replaces both native charge guards with an always-false stub. Staged juiced.ini disables exactly that option.
+
+Verification: build/lua.exe test_combat.lua passes: native starter/victim,
+stationary sentinel, intentional grab preserved, sprint rejected, failure does
+not advance combo, third long, recycled target identity resets. Game not run.
+
