@@ -9,7 +9,7 @@ local L = {}
 -- after that row instead of at the end.
 local PLACE = {
   { tab = "Visual", after = "hide_hud", rows = { "hud_style", "hud_settings" } },
-  { tab = "World", after = "weather", rows = { "sky_type" } },
+  { tab = "World", after = "weather", rows = { "christmas_snow", "snow_amount", "snow_air_only", "sky_type" } },
   { page = "player_notoriety", after = "wanted_police", rows = { "wanted_brotherhood", "wanted_ronin", "wanted_samedi", "wanted_ultor" } },
   { page = "settings_unlocks", after = "unlock_reward_clothing", rows = { "crib_ammo", "unlock_cribs" } },
   { page = "weapons_special", rows = { "super_explosions", "milk_bones" } },

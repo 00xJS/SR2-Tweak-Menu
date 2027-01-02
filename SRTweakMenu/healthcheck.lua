@@ -126,7 +126,7 @@ local function file_size(path)
   return size
 end
 -- (not from mod.ini: an update keeps the player's old file)
-local function ini_version() return "1.0" end
+local function ini_version() return "1.1" end
 
 -- ---------------------------------------------------------------- steps
 local function steps(F)

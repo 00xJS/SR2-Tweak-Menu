@@ -1,4 +1,4 @@
-# Testing SR Tweak Menu 1.0 in Saints Row 2
+# Testing SR Tweak Menu 1.1 in Saints Row 2
 
 Every row passes the offline test, which runs the menu against a fake game. This list is what only
 the real game can tell us. Tick what works, and for anything that doesn't,

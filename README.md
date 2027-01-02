@@ -9,7 +9,7 @@ the game's mission-script functions, its phone cheats and its engine. The
 menu can be drawn as plain text or in the game's own look (its menu art,
 fonts and sounds).
 
-**Version 1.0.** What was fixed and tried in the game is in
+**Version 1.1.** What was fixed and tried in the game is in
 `SRTweakMenu/CHANGELOG.md`. Settings >
 Run self-test checks what it can in your game and writes a report. `TESTING.md` is the checklist for playing it through. Some SR1
 rows have no SR2 version (see the end). Bug reports are welcome in Issues.
